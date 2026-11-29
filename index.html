@@ -11,7 +11,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <script>document.documentElement.classList.add('js');try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme')||'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
+  <script>document.documentElement.classList.add('js','is-booting');try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme')||'light'}catch(e){document.documentElement.dataset.theme='light'}setTimeout(function(){document.documentElement.classList.remove('is-booting')},600);</script>
   <link rel="stylesheet" href="css/styles.css">
   <script defer src="config/portfolio.config.js"></script>
   <script defer src="js/diagrams.js"></script>
@@ -24,12 +24,22 @@
     <main class="page-content" id="main-content">
       <div class="container" data-page-content>
         <section class="intro-sheet">
-          <div>
+          <div class="intro-main">
             <p class="overline">About</p>
             <h1>Phan Phuc Dat</h1>
             <p class="role">IT Business Analyst &amp; System Architecture · UEH</p>
+            <p class="hero-summary">Pairing BABOK-aligned system specifications directly with working FinTech payment prototypes and analytical SQL pipelines.</p>
+            <div class="hero-actions">
+              <a class="btn-pop" href="works.html">Explore system works <span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="btn-ghost" href="notes.html">Read field notes <span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
           </div>
-          <img class="avatar" src="assets/profile.jpg" width="104" height="104" alt="Phan Phuc Dat">
+          <div class="intro-aside">
+            <div class="avatar-frame">
+              <img class="avatar" src="assets/profile.jpg" width="120" height="120" alt="Phan Phuc Dat">
+            </div>
+            <p class="avatar-meta">UEH · Ho Chi Minh City</p>
+          </div>
         </section>
       </div>
     </main>

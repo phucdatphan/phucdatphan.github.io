@@ -52,6 +52,8 @@ window.PORTFOLIO_CONFIG = {
         metaTitle: "Phan Phuc Dat — IT Business Analyst & System Architecture",
         metaDescription: "Portfolio of Phan Phuc Dat — IT Business Analyst, Digital Transformation, and FinTech System Architecture.",
         overline: "About",
+        heroSummary: "Pairing BABOK-aligned system specifications directly with working FinTech payment prototypes and analytical SQL pipelines.",
+        heroLocation: "UEH · Ho Chi Minh City",
         greeting: "Hi there.",
         introduction: [
           "I am an Innovation and Technology graduate (**High Distinction**) from the **University of Economics Ho Chi Minh City (UEH)**, based in Vietnam.",
@@ -94,6 +96,8 @@ window.PORTFOLIO_CONFIG = {
         metaTitle: "Phan Phúc Đạt — IT Business Analyst & Kiến Trúc Hệ Thống",
         metaDescription: "Hồ sơ năng lực của Phan Phúc Đạt — Phân tích nghiệp vụ CNTT (ITBA), Chuyển đổi số và Kiến trúc hệ thống FinTech.",
         overline: "Giới thiệu",
+        heroSummary: "Kết hợp đặc tả hệ thống chuẩn BABOK trực tiếp với bản mẫu thanh toán FinTech chạy thực tế và truy vấn đối soát SQL.",
+        heroLocation: "UEH · TP. Hồ Chí Minh",
         greeting: "Xin chào.",
         introduction: [
           "Tôi tốt nghiệp loại **Xuất sắc (High Distinction)** ngành Công nghệ và Đổi mới sáng tạo tại **Đại học Kinh tế TP. Hồ Chí Minh (UEH)**.",

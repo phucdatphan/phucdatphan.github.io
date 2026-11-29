@@ -169,18 +169,31 @@
             { label: "SQL · Recon", tone: "sand" }
           ];
 
+    const heroActions = (page.introductionLinks || [])
+      .map((l, idx) => {
+        const ext = l.external ? ' target="_blank" rel="noreferrer"' : "";
+        const cls = idx === 0 ? "btn-pop" : "btn-ghost";
+        return `<a class="${cls}" href="${escapeHTML(l.href)}"${ext}>${escapeHTML(l.label)} ${arrow}</a>`;
+      })
+      .join("");
+
     return `
       <section class="intro-sheet">
-        <div>
+        <div class="intro-main">
           <p class="overline">${escapeHTML(page.overline)}</p>
           <h1>${escapeHTML(site.name)}</h1>
           <p class="role">${escapeHTML(pick(site.role, lang))}</p>
+          ${page.heroSummary ? `<p class="hero-summary">${escapeHTML(page.heroSummary)}</p>` : ""}
           <div class="intro-pills">
             ${heroPills.map((p) => `<span class="meta-pill meta-pill--${p.tone}">${escapeHTML(p.label)}</span>`).join("")}
           </div>
+          ${heroActions ? `<div class="hero-actions">${heroActions}</div>` : ""}
         </div>
-        <div class="avatar-frame">
-          <img class="avatar" src="${escapeHTML(site.profileImage)}" width="104" height="104" alt="${escapeHTML(site.name)}">
+        <div class="intro-aside">
+          <div class="avatar-frame">
+            <img class="avatar" src="${escapeHTML(site.profileImage)}" width="120" height="120" alt="${escapeHTML(site.name)}">
+          </div>
+          <p class="avatar-meta">${escapeHTML(page.heroLocation || pick(site.location, lang))}</p>
         </div>
       </section>
 
@@ -190,7 +203,6 @@
           <span class="section-count">01 · ${lang === "vi" ? "Hồ sơ" : "Profile"}</span>
         </div>
         ${renderParagraphs(page.introduction)}
-        ${renderLinks(page.introductionLinks, true)}
       </section>
 
       <section class="paper-sheet">
@@ -540,7 +552,7 @@
     const links = (config.navigation || [])
       .map((item) => {
         const current = item.key === effectiveKey ? ' aria-current="page"' : "";
-        return `<a href="${escapeHTML(item.href)}"${current}>${escapeHTML(pick(item.label, lang))}</a>`;
+        return `<a href="${escapeHTML(item.href)}" data-nav-key="${escapeHTML(item.key)}"${current}>${escapeHTML(pick(item.label, lang))}</a>`;
       })
       .join("");
 
@@ -570,10 +582,29 @@
       </header>`;
   }
 
+  function updateHeaderActiveState(pageKey) {
+    const activeMap = { dossier: "works", note: "notes" };
+    const effectiveKey = activeMap[pageKey] || pageKey || "about";
+    document.querySelectorAll(".main-nav a").forEach((a) => {
+      if (a.dataset.navKey === effectiveKey) {
+        a.setAttribute("aria-current", "page");
+      } else {
+        a.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  function syncHeaderHeight() {
+    const header = document.getElementById("siteHeader");
+    if (!header) return;
+    root.style.setProperty("--header-height", `${header.offsetHeight}px`);
+  }
+
   function renderHeader() {
     const mount = document.querySelector("[data-site-header]") || document.getElementById("siteHeader");
     if (!mount) return;
     mount.outerHTML = buildHeaderHTML();
+    syncHeaderHeight();
     updateThemeButton();
     bindHeaderControls();
   }
@@ -833,6 +864,7 @@
           if (window.PORTFOLIO_DIAGRAMS) {
             window.PORTFOLIO_DIAGRAMS.bind(mount, getLang);
           }
+          initScrollReveals();
         }
       });
     });
@@ -881,9 +913,445 @@
         if (nextLang === getLang()) return;
         setLang(nextLang);
         renderHeader();
+        updateHeaderActiveState(document.body.dataset.page || "about");
         mountCurrentPage();
       });
     });
+  }
+
+  /* ============================
+     Smooth 7-Page Route Loader
+     ============================ */
+  const ROUTES = {
+    "": { key: "about", containerClass: "container", slug: "/about" },
+    "index.html": { key: "about", containerClass: "container", slug: "/about" },
+    "practice.html": { key: "practice", containerClass: "container", slug: "/practice" },
+    "works.html": { key: "works", containerClass: "container", slug: "/works" },
+    "notes.html": { key: "notes", containerClass: "container", slug: "/notes" },
+    "stack.html": { key: "stack", containerClass: "container", slug: "/stack" },
+    "dossier.html": { key: "dossier", containerClass: "article-container", slug: "/dossier" },
+    "note.html": { key: "note", containerClass: "article-container", slug: "/note" }
+  };
+
+  let navSeq = 0;
+  let navTimers = [];
+  let currentRouteSig = getRouteSignature(window.location.href);
+
+  function getRouteSignature(href) {
+    try {
+      const u = new URL(href, window.location.href);
+      const rawFile = u.pathname.split("/").pop() || "index.html";
+      const file = rawFile === "" ? "index.html" : rawFile;
+      return `${file}${u.search}`;
+    } catch (_) {
+      return "index.html";
+    }
+  }
+
+  function clearNavTimers() {
+    navTimers.forEach((id) => clearTimeout(id));
+    navTimers = [];
+  }
+
+  function scheduleNavTimer(fn, delay) {
+    const id = setTimeout(fn, delay);
+    navTimers.push(id);
+    return id;
+  }
+
+  function resolveInternalRoute(rawHref) {
+    if (!rawHref) return null;
+    const trimmed = String(rawHref).trim();
+    if (!trimmed || trimmed.startsWith("#") || /^(mailto:|tel:|javascript:)/i.test(trimmed)) {
+      return null;
+    }
+    let url;
+    try {
+      url = new URL(trimmed, window.location.href);
+    } catch (_) {
+      return null;
+    }
+    if (url.protocol !== window.location.protocol) return null;
+    if (url.origin !== "null" && url.origin !== window.location.origin) return null;
+
+    const currentDir = window.location.pathname.replace(/[^/]*$/, "");
+    const targetDir = url.pathname.replace(/[^/]*$/, "");
+    if (targetDir !== currentDir) return null;
+
+    const rawFile = url.pathname.split("/").pop() || "index.html";
+    const file = rawFile === "" ? "index.html" : rawFile;
+    const route = ROUTES[file];
+    if (!route) return null;
+
+    return { url, file, route };
+  }
+
+  function getRouteDisplayMeta(urlObj, route, lang) {
+    const statusLabel = lang === "vi" ? "Đang chuyển trang" : "Loading view";
+
+    if (route.key === "dossier") {
+      const id = urlObj.searchParams.get("id") || "stage-1";
+      const entry = config.dossiers?.[id] || config.dossiers?.["stage-1"];
+      const doc = entry ? entry[lang] || entry.en : null;
+      return {
+        statusLabel,
+        routeChip: `dossier · ${id}`,
+        title: doc?.title || "System Dossier",
+        subtitle: doc?.meta || ""
+      };
+    }
+
+    if (route.key === "note") {
+      const notes = config.notes || [];
+      const id = urlObj.searchParams.get("id") || notes[0]?.id;
+      const note = notes.find((n) => n.id === id) || notes[0];
+      const doc = note ? note[lang] || note.en : null;
+      return {
+        statusLabel,
+        routeChip: note ? `note · #${note.number}` : "note",
+        title: doc?.title || "Field Note",
+        subtitle: doc?.meta || ""
+      };
+    }
+
+    const navItem = (config.navigation || []).find((n) => n.key === route.key);
+    const pageGroup = config.pages?.[route.key];
+    const pageCfg = pageGroup ? pageGroup[lang] || pageGroup.en : null;
+
+    return {
+      statusLabel,
+      routeChip: route.slug,
+      title: pick(navItem?.label, lang) || config.site.name,
+      subtitle:
+        route.key === "about"
+          ? pick(config.site.role, lang)
+          : pageCfg?.title || pageCfg?.description || ""
+    };
+  }
+
+  function ensurePageLoader() {
+    let routeProgress = document.getElementById("routeProgress");
+    if (!routeProgress) {
+      routeProgress = document.createElement("div");
+      routeProgress.id = "routeProgress";
+      routeProgress.className = "route-progress";
+      routeProgress.setAttribute("aria-hidden", "true");
+      document.body.prepend(routeProgress);
+    }
+
+    let loader = document.getElementById("pageLoader");
+    if (!loader) {
+      loader = document.createElement("div");
+      loader.id = "pageLoader";
+      loader.className = "page-loader";
+      loader.setAttribute("role", "status");
+      loader.setAttribute("aria-live", "polite");
+      loader.setAttribute("aria-hidden", "true");
+      loader.innerHTML = `
+        <div class="page-loader__card">
+          <div class="page-loader__top">
+            <span class="page-loader__status">
+              <span class="page-loader__dot" aria-hidden="true"></span>
+              <span class="page-loader__status-text"></span>
+            </span>
+            <span class="page-loader__route"></span>
+          </div>
+          <div class="page-loader__title"></div>
+          <div class="page-loader__sub"></div>
+          <div class="page-loader__bar" aria-hidden="true">
+            <div class="page-loader__fill"></div>
+          </div>
+          <div class="page-loader__foot">
+            <div class="page-loader__pips" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="page-loader__sig"></span>
+          </div>
+        </div>`;
+      document.body.appendChild(loader);
+    }
+
+    return { routeProgress, loader };
+  }
+
+  let revealObserver = null;
+
+  function revealAllRemaining() {
+    document.querySelectorAll(".reveal-pending:not(.is-revealed)").forEach((el) => {
+      el.classList.add("is-revealed");
+      revealObserver?.unobserve(el);
+    });
+  }
+
+  function collectRevealTargets() {
+    const content = document.querySelector("[data-page-content]");
+    if (!content) return [];
+    const pageKey = document.body.dataset.page || "about";
+    const items = [];
+
+    const pushGroup = (nodes, stepDelay) => {
+      Array.from(nodes || []).forEach((el, idx) => {
+        if (!el || el.classList.contains("is-revealed")) return;
+        const delay = stepDelay > 0 ? Math.min(idx * stepDelay, 180) : 0;
+        items.push({ el, delay });
+      });
+    };
+
+    if (pageKey === "about") {
+      Array.from(content.children).forEach((child) => {
+        if (child.classList.contains("paper-sheet")) {
+          const grid = child.querySelector(".now-grid");
+          if (grid) {
+            pushGroup([child.querySelector(".section-head")], 0);
+            pushGroup(grid.querySelectorAll(".now-tile"), 55);
+          } else {
+            pushGroup([child], 0);
+          }
+        } else if (child.classList.contains("about-split")) {
+          pushGroup(child.querySelectorAll(":scope > .paper-sheet"), 70);
+        } else if (child.classList.contains("site-footer")) {
+          pushGroup([child], 0);
+        }
+      });
+    } else if (pageKey === "practice") {
+      Array.from(content.children).forEach((child) => {
+        if (child.classList.contains("paper-sheet")) {
+          const dirGrid = child.querySelector(".directions-grid");
+          const worksStack = child.querySelector(".works-stack");
+          if (dirGrid) {
+            pushGroup([child.querySelector(".section-head")], 0);
+            pushGroup(dirGrid.querySelectorAll(".direction-card"), 60);
+          } else if (worksStack) {
+            pushGroup([child.querySelector(".section-head")], 0);
+            pushGroup(worksStack.querySelectorAll(".work-card"), 0);
+          } else {
+            pushGroup([child], 0);
+          }
+        } else if (child.classList.contains("site-footer")) {
+          pushGroup([child], 0);
+        }
+      });
+    } else if (pageKey === "works") {
+      pushGroup(content.querySelectorAll("#worksMount .work-card"), 0);
+      pushGroup(content.querySelectorAll(":scope > .site-footer"), 0);
+    } else if (pageKey === "notes") {
+      const sheet = content.querySelector(".paper-sheet");
+      if (sheet) {
+        pushGroup([sheet.querySelector(".section-head")], 0);
+        pushGroup(sheet.querySelectorAll(".note-card"), 60);
+      }
+      pushGroup(content.querySelectorAll(":scope > .site-footer"), 0);
+    } else if (pageKey === "stack") {
+      const sheet = content.querySelector(".paper-sheet");
+      if (sheet) {
+        pushGroup([sheet.querySelector(".section-head")], 0);
+        pushGroup(sheet.querySelectorAll(".stack-card"), 55);
+      }
+      pushGroup(content.querySelectorAll(":scope > .site-footer"), 0);
+    } else if (pageKey === "dossier" || pageKey === "note") {
+      const sheet = content.querySelector(".article-sheet");
+      if (sheet) {
+        pushGroup(sheet.querySelectorAll(":scope > .diagram-stage"), 0);
+        pushGroup(
+          sheet.querySelectorAll(
+            ".article-body > h2, .article-body > p, .article-body > .callout, .article-body > ul, .article-body > .code-window"
+          ),
+          0
+        );
+        pushGroup(sheet.querySelectorAll(":scope > .article-neighbors"), 0);
+      }
+      pushGroup(content.querySelectorAll(":scope > .site-footer"), 0);
+    }
+
+    return items;
+  }
+
+  function initScrollReveals() {
+    if (revealObserver) {
+      revealObserver.disconnect();
+      revealObserver = null;
+    }
+    if (typeof IntersectionObserver === "undefined") return;
+
+    const candidates = collectRevealTargets();
+    if (!candidates.length) return;
+
+    const foldY = window.innerHeight - 40;
+    const pending = [];
+
+    candidates.forEach(({ el, delay }) => {
+      if (el.getBoundingClientRect().top < foldY) return;
+      el.style.setProperty("--reveal-delay", `${delay}ms`);
+      el.classList.add("reveal-pending");
+      pending.push(el);
+    });
+
+    if (!pending.length) return;
+
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 28) {
+      pending.forEach((el) => el.classList.add("is-revealed"));
+      return;
+    }
+
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-revealed");
+          revealObserver?.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -60px 0px" }
+    );
+
+    pending.forEach((el) => revealObserver.observe(el));
+  }
+
+  function resetScrollChrome() {
+    const scrollProgress = document.querySelector(".scroll-progress");
+    if (scrollProgress) scrollProgress.style.transform = "scaleX(0)";
+    const header = document.getElementById("siteHeader");
+    if (header?.classList.contains("is-scrolled")) {
+      header.classList.remove("is-scrolled");
+    }
+    document.querySelector(".back-top")?.classList.remove("is-shown");
+  }
+
+  function navigateToPage(rawHref, options) {
+    const push = options?.push !== false;
+    const resolved = resolveInternalRoute(rawHref);
+    if (!resolved) {
+      if (rawHref && push) window.location.href = rawHref;
+      return;
+    }
+
+    const { url, file, route } = resolved;
+    const targetSig = `${file}${url.search}`;
+    const nav = document.querySelector(".main-nav");
+    const menuBtn = document.querySelector(".menu-toggle");
+
+    nav?.classList.remove("is-open");
+    menuBtn?.setAttribute("aria-expanded", "false");
+    closeSearchModal();
+
+    if (targetSig === currentRouteSig) {
+      if (url.hash) {
+        const hashTarget = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+        if (hashTarget) {
+          hashTarget.scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    const seq = ++navSeq;
+    clearNavTimers();
+
+    const lang = getLang();
+    const meta = getRouteDisplayMeta(url, route, lang);
+    const { routeProgress, loader } = ensurePageLoader();
+    const mainContent = document.getElementById("main-content");
+    const statusTextEl = loader.querySelector(".page-loader__status-text");
+    const routeChipEl = loader.querySelector(".page-loader__route");
+    const titleEl = loader.querySelector(".page-loader__title");
+    const subEl = loader.querySelector(".page-loader__sub");
+    const sigEl = loader.querySelector(".page-loader__sig");
+
+    if (statusTextEl) statusTextEl.textContent = meta.statusLabel;
+    if (routeChipEl) routeChipEl.textContent = meta.routeChip;
+    if (titleEl) titleEl.textContent = meta.title;
+    if (subEl) subEl.textContent = meta.subtitle;
+    if (sigEl) {
+      sigEl.textContent =
+        lang === "vi" ? "Đặc tả · Kiến trúc · Dữ liệu" : "Specification · Architecture · Data";
+    }
+
+    updateHeaderActiveState(route.key);
+    syncHeaderHeight();
+
+    routeProgress.classList.remove("is-animating");
+    loader.classList.remove("is-animating");
+    if (mainContent) mainContent.classList.remove("is-switching");
+    void loader.offsetWidth;
+
+    routeProgress.classList.add("is-animating");
+    loader.classList.add("is-animating");
+    loader.setAttribute("aria-hidden", "false");
+    if (mainContent) {
+      mainContent.classList.add("is-switching");
+      mainContent.setAttribute("aria-busy", "true");
+    }
+
+    const reduced =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const swapDelay = reduced ? 110 : 950;
+    const cleanupDelay = reduced ? 280 : 2040;
+
+    // Failsafe guarantees overlay and busy flag always recover
+    scheduleNavTimer(() => {
+      if (seq !== navSeq) return;
+      routeProgress.classList.remove("is-animating");
+      loader.classList.remove("is-animating");
+      loader.setAttribute("aria-hidden", "true");
+      if (mainContent) {
+        mainContent.classList.remove("is-switching");
+        mainContent.setAttribute("aria-busy", "false");
+      }
+    }, 3200);
+
+    scheduleNavTimer(() => {
+      if (seq !== navSeq) return;
+      const nextRelativeUrl = file + url.search + url.hash;
+      try {
+        if (push) {
+          history.pushState({ pageKey: route.key }, "", nextRelativeUrl);
+        }
+      } catch (_) {
+        try {
+          sessionStorage.setItem("portfolio-transition", "1");
+        } catch (__) {}
+        window.location.href = url.href;
+        return;
+      }
+
+      currentRouteSig = targetSig;
+      document.body.dataset.page = route.key;
+      const contentMount = document.querySelector("[data-page-content]");
+      if (contentMount) {
+        contentMount.className = route.containerClass;
+      }
+
+      if (!url.hash) {
+        window.scrollTo(0, 0);
+      }
+      mountCurrentPage();
+
+      if (url.hash) {
+        const hashTarget = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+        if (hashTarget) {
+          hashTarget.scrollIntoView();
+          revealAllRemaining();
+        } else {
+          window.scrollTo(0, 0);
+        }
+      }
+
+      resetScrollChrome();
+    }, swapDelay);
+
+    scheduleNavTimer(() => {
+      if (seq !== navSeq) return;
+      routeProgress.classList.remove("is-animating");
+      loader.classList.remove("is-animating");
+      loader.setAttribute("aria-hidden", "true");
+      if (mainContent) {
+        mainContent.classList.remove("is-switching");
+        mainContent.setAttribute("aria-busy", "false");
+      }
+    }, cleanupDelay);
   }
 
   function mountCurrentPage() {
@@ -903,6 +1371,7 @@
     mount.innerHTML = fn();
     renderFooter();
     bindDynamicPageControls();
+    initScrollReveals();
   }
 
   function setupChromeExtras() {
@@ -930,9 +1399,27 @@
             progress.style.transform = `scaleX(${max > 0 ? Math.min(Math.max(y / max, 0), 1) : 0})`;
             document.getElementById("siteHeader")?.classList.toggle("is-scrolled", y > 14);
             backTop.classList.toggle("is-shown", y > 320);
+            if (window.innerHeight + y >= document.documentElement.scrollHeight - 28) {
+              revealAllRemaining();
+            }
             scrollTick = false;
           });
           scrollTick = true;
+        }
+      },
+      { passive: true }
+    );
+
+    let resizeTick = false;
+    window.addEventListener(
+      "resize",
+      () => {
+        if (!resizeTick) {
+          requestAnimationFrame(() => {
+            syncHeaderHeight();
+            resizeTick = false;
+          });
+          resizeTick = true;
         }
       },
       { passive: true }
@@ -963,7 +1450,7 @@
           if (item?.href) {
             e.preventDefault();
             closeSearchModal();
-            window.location.href = item.href;
+            navigateToPage(item.href, { push: true });
           }
         }
         return;
@@ -986,15 +1473,54 @@
         nav.classList.remove("is-open");
         menuBtn?.setAttribute("aria-expanded", "false");
       }
+
+      const anchor = target.closest("a[href]");
+      if (anchor) {
+        if (
+          e.defaultPrevented ||
+          e.button !== 0 ||
+          e.metaKey ||
+          e.ctrlKey ||
+          e.shiftKey ||
+          e.altKey ||
+          anchor.hasAttribute("download") ||
+          (anchor.target && anchor.target !== "_self")
+        ) {
+          return;
+        }
+        const rawHref = anchor.getAttribute("href");
+        const resolved = resolveInternalRoute(rawHref);
+        if (resolved) {
+          e.preventDefault();
+          navigateToPage(rawHref, { push: true });
+        }
+      }
+    });
+
+    window.addEventListener("popstate", () => {
+      navigateToPage(window.location.href, { push: false });
     });
   }
 
   function init() {
-    root.lang = getLang();
-    renderHeader();
-    mountCurrentPage();
-    setupChromeExtras();
-    bindGlobalNavigation();
+    try {
+      try {
+        if (sessionStorage.getItem("portfolio-transition") === "1") {
+          sessionStorage.removeItem("portfolio-transition");
+        }
+      } catch (_) {}
+      root.lang = getLang();
+      renderHeader();
+      syncHeaderHeight();
+      ensurePageLoader();
+      mountCurrentPage();
+      setupChromeExtras();
+      bindGlobalNavigation();
+    } finally {
+      requestAnimationFrame(() => {
+        root.classList.remove("is-booting");
+      });
+    }
   }
 
   if (document.readyState === "loading") {
