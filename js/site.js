@@ -85,6 +85,7 @@
   }
 
   function stagePillTone(id) {
+    if (id === "dinesync") return "mint";
     if (id === "stage-1") return "green";
     if (id === "stage-2") return "sand";
     return "violet";
@@ -99,15 +100,58 @@
           .map((t) => `<span class="tag-badge">${escapeHTML(t)}</span>`)
           .join("");
         const mechLabel = lang === "vi" ? "Cơ chế cốt lõi" : "Core Mechanism";
-        const dossierLabel = lang === "vi" ? "Hồ sơ hệ thống" : "System Dossier";
+        const dossierLabel = loc.ctaLabel || (lang === "vi" ? "Hồ sơ hệ thống" : "System Dossier");
         const codeLabel = lang === "vi" ? "Mã nguồn" : "Source Code";
         const diagramHtml =
           includeDiagram && window.PORTFOLIO_DIAGRAMS
             ? window.PORTFOLIO_DIAGRAMS.renderStage(work.id, lang, { step: 1, compact: true })
             : "";
 
-        return `
-          <article class="work-card" data-category="${escapeHTML(work.category)}">
+        let bodyHtml = "";
+        if (work.layout === "product") {
+          const highlightsHtml = (loc.highlights || [])
+            .map(
+              (h) => `
+              <li class="product-step-item">
+                <span class="product-step-num">${escapeHTML(h.num)}</span>
+                <div>
+                  <strong>${escapeHTML(h.title)}</strong>
+                  <p>${escapeHTML(h.text)}</p>
+                </div>
+              </li>`
+            )
+            .join("");
+
+          const sprintsHtml = (loc.sprints || [])
+            .map(
+              (s) => `
+              <span class="sprint-chip is-${escapeHTML(s.state)}">
+                <b>${escapeHTML(s.id)}</b> ${escapeHTML(s.label)}
+              </span>`
+            )
+            .join("");
+
+          bodyHtml = `
+            <div class="work-meta">
+              <span class="meta-pill meta-pill--${stagePillTone(work.id)}">${escapeHTML(loc.stage)} · ${escapeHTML(loc.status)}</span>
+              <span class="work-domain">${escapeHTML(work.domain)}</span>
+            </div>
+            <h3 class="work-title">
+              <a href="dossier.html?id=${encodeURIComponent(work.id)}">${escapeHTML(loc.title)}</a>
+            </h3>
+            ${loc.storyHook ? `<blockquote class="product-hook">${escapeHTML(loc.storyHook)}</blockquote>` : ""}
+            <p class="work-abstract">${escapeHTML(loc.abstract)}</p>
+            ${highlightsHtml ? `<ul class="product-steps">${highlightsHtml}</ul>` : ""}
+            ${sprintsHtml ? `<div class="sprint-strip" aria-label="Agile sprint progress">${sprintsHtml}</div>` : ""}
+            <div class="work-footer">
+              <div class="tag-list">${tags}</div>
+              <div class="work-actions">
+                <a class="btn-pop" href="dossier.html?id=${encodeURIComponent(work.id)}">${escapeHTML(dossierLabel)} ${arrow}</a>
+                <a class="btn-ghost" href="${escapeHTML(work.codeUrl)}" target="_blank" rel="noreferrer">${escapeHTML(codeLabel)} ${arrow}</a>
+              </div>
+            </div>`;
+        } else {
+          bodyHtml = `
             <div class="work-meta">
               <span class="meta-pill meta-pill--${stagePillTone(work.id)}">${escapeHTML(loc.stage)} · ${escapeHTML(loc.status)}</span>
               <span class="work-domain">${escapeHTML(work.domain)}</span>
@@ -116,7 +160,6 @@
               <a href="dossier.html?id=${encodeURIComponent(work.id)}">${escapeHTML(loc.title)}</a>
             </h3>
             <p class="work-abstract">${escapeHTML(loc.abstract)}</p>
-            ${diagramHtml}
             ${
               loc.mechanism
                 ? `<div class="mechanism-box">
@@ -134,10 +177,56 @@
                 <a class="btn-pop" href="dossier.html?id=${encodeURIComponent(work.id)}">${escapeHTML(dossierLabel)} ${arrow}</a>
                 <a class="btn-ghost" href="${escapeHTML(work.codeUrl)}" target="_blank" rel="noreferrer">${escapeHTML(codeLabel)} ${arrow}</a>
               </div>
-            </div>
+            </div>`;
+        }
+
+        const extraCls = work.layout === "product" ? " work-card--product" : "";
+        if (diagramHtml) {
+          return `
+          <article class="work-card work-card--split${extraCls}" data-category="${escapeHTML(work.category)}">
+            <div class="work-card__info">${bodyHtml}</div>
+            <div class="work-card__visual">${diagramHtml}</div>
+          </article>`;
+        }
+
+        return `
+          <article class="work-card${extraCls}" data-category="${escapeHTML(work.category)}">
+            ${bodyHtml}
           </article>`;
       })
       .join("");
+  }
+
+  function renderWorksGroups(items, filter, lang) {
+    const page = config.pages.works[lang] || config.pages.works.en;
+    const g = page.groups || {};
+    if (filter === "all") {
+      const productWorks = items.filter((w) => w.layout === "product");
+      const systemWorks = items.filter((w) => w.layout !== "product");
+      const groups = [];
+      if (productWorks.length) {
+        groups.push(`
+          <div class="works-group">
+            <div class="section-head">
+              <h2>${escapeHTML(g.productTitle || "End-to-End Product")}</h2>
+              <span class="section-count">${escapeHTML(g.productSub || "01")}</span>
+            </div>
+            <div class="works-stack">${renderWorkCards(productWorks, true)}</div>
+          </div>`);
+      }
+      if (systemWorks.length) {
+        groups.push(`
+          <div class="works-group">
+            <div class="section-head">
+              <h2>${escapeHTML(g.ewalletTitle || "E-Wallet Payment Suite")}</h2>
+              <span class="section-count">${escapeHTML(g.ewalletSub || "02")}</span>
+            </div>
+            <div class="works-stack">${renderWorkCards(systemWorks, true)}</div>
+          </div>`);
+      }
+      return groups.join("");
+    }
+    return `<div class="works-stack">${renderWorkCards(items, true)}</div>`;
   }
 
   function renderAbout() {
@@ -208,7 +297,7 @@
       <section class="paper-sheet">
         <div class="section-head">
           <h2>${escapeHTML(page.nowTitle)}</h2>
-          <span class="section-count">${(page.now || []).length} ${lang === "vi" ? "trọng tâm" : "tracks"}</span>
+          <span class="section-count">02 · ${(page.now || []).length} ${lang === "vi" ? "trọng tâm" : "tracks"}</span>
         </div>
         <div class="now-grid">${nowRows}</div>
       </section>
@@ -217,14 +306,14 @@
         <section class="paper-sheet">
           <div class="section-head">
             <h2>${escapeHTML(page.exploreTitle)}</h2>
-            <span class="section-count">⌘K</span>
+            <span class="section-count">03 · ⌘K</span>
           </div>
           <p class="prose">${richText(page.explore)}</p>
         </section>
         <section class="paper-sheet">
           <div class="section-head">
             <h2>${escapeHTML(page.reachTitle)}</h2>
-            <span class="section-count">${lang === "vi" ? "Trực tiếp" : "Direct"}</span>
+            <span class="section-count">04 · ${lang === "vi" ? "Trực tiếp" : "Direct"}</span>
           </div>
           ${renderLinks(page.reachLinks, true)}
         </section>
@@ -267,20 +356,21 @@
       <section class="paper-sheet">
         <div class="section-head">
           <h2>${escapeHTML(page.listTitle)}</h2>
-          <span class="section-count">I – III</span>
+          <span class="section-count">01 · I – III</span>
         </div>
         <div class="directions-grid">${directions}</div>
       </section>
       <section class="paper-sheet">
         <div class="section-head">
           <h2>${escapeHTML(page.worksTitle)}</h2>
-          <span class="section-count">${config.works.length} ${lang === "vi" ? "giai đoạn" : "stages"}</span>
+          <span class="section-count">02 · ${config.works.length} ${lang === "vi" ? "dự án" : "works"}</span>
         </div>
         <div class="works-stack">${renderWorkCards(config.works, true)}</div>
       </section>
       <section class="paper-sheet">
         <div class="section-head">
           <h2>${escapeHTML(page.methodTitle)}</h2>
+          <span class="section-count">03 · ${lang === "vi" ? "Phương pháp" : "Method"}</span>
         </div>
         ${renderParagraphs(page.method)}
         ${renderLinks(page.methodLinks, true)}
@@ -297,26 +387,27 @@
     const pills =
       lang === "vi"
         ? [
-            { label: "3 Giai đoạn", tone: "green" },
+            { label: `${config.works.length} Dự án`, tone: "green" },
             { label: "Sơ đồ tương tác", tone: "violet" },
-            { label: "Hệ thống Ví điện tử", tone: "sand" }
+            { label: "FinTech & Sản phẩm", tone: "mint" }
           ]
         : [
-            { label: "3 Stages", tone: "green" },
+            { label: `${config.works.length} Projects`, tone: "green" },
             { label: "Interactive Diagrams", tone: "violet" },
-            { label: "E-Wallet Suite", tone: "sand" }
+            { label: "FinTech & Product", tone: "mint" }
           ];
 
     return `
       ${renderPageIntro(page, pills)}
       <section>
         <div class="filter-bar" role="tablist" aria-label="Filter system works">
-          <button class="filter-pill is-active" data-filter="all" type="button" role="tab" aria-selected="true">${escapeHTML(f.all || "All Stages")}</button>
+          <button class="filter-pill is-active" data-filter="all" type="button" role="tab" aria-selected="true">${escapeHTML(f.all || "All Works")}</button>
+          <button class="filter-pill" data-filter="product" type="button" role="tab" aria-selected="false">${escapeHTML(f.product || "Product & FinTech")}</button>
           <button class="filter-pill" data-filter="architecture" type="button" role="tab" aria-selected="false">${escapeHTML(f.architecture || "Architecture & Spec")}</button>
           <button class="filter-pill" data-filter="ux-uat" type="button" role="tab" aria-selected="false">${escapeHTML(f["ux-uat"] || "Checkout UX & UAT")}</button>
           <button class="filter-pill" data-filter="analytics" type="button" role="tab" aria-selected="false">${escapeHTML(f.analytics || "SQL & Risk BI")}</button>
         </div>
-        <div class="works-stack" id="worksMount">${renderWorkCards(config.works, true)}</div>
+        <div class="works-mount" id="worksMount">${renderWorksGroups(config.works, "all", lang)}</div>
       </section>
       <div data-site-footer></div>`;
   }
@@ -362,7 +453,7 @@
       <section class="paper-sheet">
         <div class="section-head">
           <h2>${escapeHTML(page.archiveTitle || (lang === "vi" ? "Danh mục bài viết" : "Archive"))}</h2>
-          <span class="section-count">01 – 0${config.notes.length}</span>
+          <span class="section-count">01 · 0${config.notes.length} ${lang === "vi" ? "bài viết" : "essays"}</span>
         </div>
         <div class="notes-grid">${list}</div>
       </section>
@@ -406,11 +497,182 @@
       <section class="paper-sheet">
         <div class="section-head">
           <h2>${escapeHTML(page.sectionTitle || "Domains & Tooling")}</h2>
-          <span class="section-count">${totalTools} items</span>
+          <span class="section-count">01 · ${totalTools} ${lang === "vi" ? "công cụ" : "tools"}</span>
         </div>
         <div class="stack-grid">${rows}</div>
       </section>
       <div data-site-footer></div>`;
+  }
+
+  function renderProductDossierBody(doc, lang) {
+    const story = doc.storySection;
+    const decisions = doc.decisionsSection;
+    const craft = doc.craftSection;
+    const roadmap = doc.roadmapSection;
+
+    const storyHtml = story
+      ? `
+      <section class="case-section">
+        <div class="section-head">
+          <h2>${escapeHTML(story.sectionTitle || story.kicker)}</h2>
+          <span class="section-count">${escapeHTML(story.pill || "01")}</span>
+        </div>
+        <p class="case-subhead">${escapeHTML(story.heading)}</p>
+        <p class="case-intro">${escapeHTML(story.intro)}</p>
+        <div class="story-grid">
+          ${(story.cards || [])
+            .map(
+              (c) => `
+            <article class="story-card">
+              <span class="story-time">${escapeHTML(c.time)}</span>
+              <h3>${escapeHTML(c.title)}</h3>
+              <p>${escapeHTML(c.text)}</p>
+            </article>`
+            )
+            .join("")}
+        </div>
+        ${
+          story.comparisonRows?.length
+            ? `<div class="compare-block">
+                <h3 class="compare-title">${escapeHTML(story.comparisonTitle)}</h3>
+                <div class="compare-table-wrap">
+                  <table class="compare-table">
+                    <thead>
+                      <tr>
+                        ${(story.comparisonHeaders || [])
+                          .map((h, i) => `<th${i === 1 ? ' class="is-highlight"' : ""}>${escapeHTML(h)}</th>`)
+                          .join("")}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${story.comparisonRows
+                        .map(
+                          (row) => `
+                        <tr>
+                          ${row
+                            .map((cell, i) => `<td${i === 1 ? ' class="is-highlight"' : ""}>${escapeHTML(cell)}</td>`)
+                            .join("")}
+                        </tr>`
+                        )
+                        .join("")}
+                    </tbody>
+                  </table>
+                </div>
+              </div>`
+            : ""
+        }
+      </section>`
+      : "";
+
+    const decisionsHtml = decisions
+      ? `
+      <section class="case-section">
+        <div class="section-head">
+          <h2>${escapeHTML(decisions.sectionTitle || decisions.kicker)}</h2>
+          <span class="section-count">${escapeHTML(decisions.pill || "02")}</span>
+        </div>
+        <p class="case-subhead">${escapeHTML(decisions.heading)}</p>
+        <p class="case-intro">${escapeHTML(decisions.intro)}</p>
+        <div class="decision-grid">
+          ${(decisions.items || [])
+            .map(
+              (item) => `
+            <article class="decision-card">
+              <span class="decision-num">${escapeHTML(item.num)}</span>
+              <h3>${escapeHTML(item.title)}</h3>
+              <p>${escapeHTML(item.text)}</p>
+            </article>`
+            )
+            .join("")}
+        </div>
+      </section>`
+      : "";
+
+    const craftHtml = craft
+      ? `
+      <section class="case-section">
+        <div class="section-head">
+          <h2>${escapeHTML(craft.sectionTitle || craft.kicker)}</h2>
+          <span class="section-count">${escapeHTML(craft.pill || "03")}</span>
+        </div>
+        <p class="case-subhead">${escapeHTML(craft.heading)}</p>
+        <p class="case-intro">${escapeHTML(craft.intro)}</p>
+        <div class="craft-grid">
+          ${(craft.pillars || [])
+            .map(
+              (p) => `
+            <article class="craft-card">
+              <span class="craft-label">${escapeHTML(p.label)}</span>
+              <h3>${escapeHTML(p.title)}</h3>
+              <p>${escapeHTML(p.text)}</p>
+            </article>`
+            )
+            .join("")}
+        </div>
+        ${
+          craft.artifacts?.length
+            ? `<div class="artifact-box">
+                <h3>${escapeHTML(craft.artifactsTitle)}</h3>
+                <div class="artifact-links">
+                  ${craft.artifacts
+                    .map(
+                      (a) => `<a class="btn-ghost" href="${escapeHTML(a.href)}" target="_blank" rel="noreferrer">${escapeHTML(a.label)} ${arrow}</a>`
+                    )
+                    .join("")}
+                </div>
+              </div>`
+            : ""
+        }
+        ${
+          craft.code
+            ? `<details class="code-disclosure">
+                <summary>${escapeHTML(craft.codeToggleLabel || "View rounding logic")}</summary>
+                <div class="code-window">
+                  <div class="code-window-bar">
+                    <span class="code-lang">${escapeHTML(craft.codeLang || "javascript")}</span>
+                    <button class="code-copy-btn" type="button">${lang === "vi" ? "Sao chép" : "Copy"}</button>
+                  </div>
+                  <pre><code>${escapeHTML(craft.code)}</code></pre>
+                </div>
+              </details>`
+            : ""
+        }
+      </section>`
+      : "";
+
+    const roadmapHtml = roadmap
+      ? `
+      <section class="case-section">
+        <div class="section-head">
+          <h2>${escapeHTML(roadmap.sectionTitle || roadmap.kicker)}</h2>
+          <span class="section-count">${escapeHTML(roadmap.pill || "04")}</span>
+        </div>
+        <p class="case-subhead">${escapeHTML(roadmap.heading)}</p>
+        <p class="case-intro">${escapeHTML(roadmap.intro)}</p>
+        <div class="roadmap-grid">
+          ${(roadmap.sprints || [])
+            .map(
+              (s) => `
+            <article class="roadmap-card is-${escapeHTML(s.status)}">
+              <div class="roadmap-card__top">
+                <span class="roadmap-tag">${escapeHTML(s.tag)}</span>
+                <span class="roadmap-status is-${escapeHTML(s.status)}">${escapeHTML(s.statusLabel)}</span>
+              </div>
+              <h3>${escapeHTML(s.title)}</h3>
+              <p>${escapeHTML(s.text)}</p>
+              ${
+                s.href
+                  ? `<a class="roadmap-link" href="${escapeHTML(s.href)}" target="_blank" rel="noreferrer">${escapeHTML(s.linkLabel || "Release ↗")}</a>`
+                  : ""
+              }
+            </article>`
+            )
+            .join("")}
+        </div>
+      </section>`
+      : "";
+
+    return `<div class="product-case-body">${storyHtml}${decisionsHtml}${craftHtml}${roadmapHtml}</div>`;
   }
 
   function renderDossier() {
@@ -426,39 +688,42 @@
     const prevKey = keys[idx - 1] || null;
     const nextKey = keys[idx + 1] || null;
 
+    const isProduct = entry.layout === "product";
     const diagramHtml = window.PORTFOLIO_DIAGRAMS
-      ? window.PORTFOLIO_DIAGRAMS.renderStage(id, lang, { step: 0, compact: false })
+      ? window.PORTFOLIO_DIAGRAMS.renderStage(id, lang, { step: isProduct ? 0 : 0, compact: false })
       : "";
 
-    const sectionsHtml = (doc.sections || [])
-      .map((sec) => {
-        const paras = (sec.paragraphs || [])
-          .map((p) => `<p>${escapeHTML(p)}</p>`)
-          .join("");
-        const bullets = sec.bullets?.length
-          ? `<ul>${sec.bullets.map((b) => `<li>${escapeHTML(b)}</li>`).join("")}</ul>`
-          : "";
-        const callout = sec.callout
-          ? `<div class="callout">
-              <div class="callout-header">
-                <span class="callout-badge" aria-hidden="true">✦</span>
-                <span>${escapeHTML(sec.callout.title)}</span>
-              </div>
-              <p>${escapeHTML(sec.callout.text)}</p>
-            </div>`
-          : "";
-        const codeBlock = sec.code
-          ? `<div class="code-window">
-              <div class="code-window-bar">
-                <span class="code-lang">${escapeHTML(sec.codeLang || "code")}</span>
-                <button class="code-copy-btn" type="button">${lang === "vi" ? "Sao chép" : "Copy"}</button>
-              </div>
-              <pre><code>${escapeHTML(sec.code)}</code></pre>
-            </div>`
-          : "";
-        return `<h2>${escapeHTML(sec.heading)}</h2>${paras}${callout}${bullets}${codeBlock}`;
-      })
-      .join("");
+    const bodyHtml = isProduct
+      ? renderProductDossierBody(doc, lang)
+      : `<div class="article-body">${(doc.sections || [])
+          .map((sec, sIdx) => {
+            const paras = (sec.paragraphs || [])
+              .map((p) => `<p>${escapeHTML(p)}</p>`)
+              .join("");
+            const bullets = sec.bullets?.length
+              ? `<ul>${sec.bullets.map((b) => `<li>${escapeHTML(b)}</li>`).join("")}</ul>`
+              : "";
+            const callout = sec.callout
+              ? `<div class="callout">
+                  <div class="callout-header">
+                    <span class="callout-badge" aria-hidden="true">✦</span>
+                    <span>${escapeHTML(sec.callout.title)}</span>
+                  </div>
+                  <p>${escapeHTML(sec.callout.text)}</p>
+                </div>`
+              : "";
+            const codeBlock = sec.code
+              ? `<div class="code-window">
+                  <div class="code-window-bar">
+                    <span class="code-lang">${escapeHTML(sec.codeLang || "code")}</span>
+                    <button class="code-copy-btn" type="button">${lang === "vi" ? "Sao chép" : "Copy"}</button>
+                  </div>
+                  <pre><code>${escapeHTML(sec.code)}</code></pre>
+                </div>`
+              : "";
+            return `<div class="section-head section-head--article"><h2>${escapeHTML(sec.heading)}</h2><span class="section-count">0${sIdx + 1}</span></div>${paras}${callout}${bullets}${codeBlock}`;
+          })
+          .join("")}</div>`;
 
     const prevDoc = prevKey ? config.dossiers[prevKey][lang] : null;
     const nextDoc = nextKey ? config.dossiers[nextKey][lang] : null;
@@ -468,7 +733,7 @@
         <a class="btn-ghost" href="works.html">← ${lang === "vi" ? "Quay lại dự án" : "Back to works"}</a>
         <a class="btn-pop" href="${escapeHTML(entry.codeUrl)}" target="_blank" rel="noreferrer">GitHub Repository ${arrow}</a>
       </div>
-      <article class="article-sheet">
+      <article class="article-sheet${isProduct ? " article-sheet--product" : ""}">
         <header class="article-header">
           <p class="overline">${escapeHTML(doc.overline)}</p>
           <h1>${escapeHTML(doc.title)}</h1>
@@ -479,16 +744,16 @@
           </div>
         </header>
         ${diagramHtml}
-        <div class="article-body">${sectionsHtml}</div>
-        <nav class="article-neighbors" aria-label="Stage navigation">
+        ${bodyHtml}
+        <nav class="article-neighbors" aria-label="Dossier navigation">
           ${
             prevDoc
-              ? `<a class="neighbor-card" href="dossier.html?id=${encodeURIComponent(prevKey)}"><small>← ${lang === "vi" ? "Giai đoạn trước" : "Previous Stage"}</small><strong>${escapeHTML(prevDoc.title)}</strong></a>`
+              ? `<a class="neighbor-card" href="dossier.html?id=${encodeURIComponent(prevKey)}"><small>← ${lang === "vi" ? "Hồ sơ trước" : "Previous Dossier"}</small><strong>${escapeHTML(prevDoc.title)}</strong></a>`
               : `<div></div>`
           }
           ${
             nextDoc
-              ? `<a class="neighbor-card neighbor-card--next" href="dossier.html?id=${encodeURIComponent(nextKey)}"><small>${lang === "vi" ? "Giai đoạn tiếp theo" : "Next Stage"} →</small><strong>${escapeHTML(nextDoc.title)}</strong></a>`
+              ? `<a class="neighbor-card neighbor-card--next" href="dossier.html?id=${encodeURIComponent(nextKey)}"><small>${lang === "vi" ? "Hồ sơ tiếp theo" : "Next Dossier"} →</small><strong>${escapeHTML(nextDoc.title)}</strong></a>`
               : `<div></div>`
           }
         </nav>
@@ -679,12 +944,13 @@
 
     const workItems = (config.works || []).map((w) => {
       const loc = w[lang] || w.en;
+      const hlText = (loc.highlights || []).map((h) => `${h.title} ${h.text}`).join(" ");
       return {
         title: loc.title,
         sub: `${loc.stage} · ${loc.status}`,
         tag: w.id.toUpperCase(),
         href: `dossier.html?id=${encodeURIComponent(w.id)}`,
-        haystack: `${loc.title} ${loc.abstract} ${loc.mechanism} ${(w.tags || []).join(" ")} ${w.domain}`.toLowerCase()
+        haystack: `${loc.title} ${loc.storyHook || ""} ${loc.abstract} ${loc.mechanism || ""} ${hlText} ${(w.tags || []).join(" ")} ${w.domain}`.toLowerCase()
       };
     });
     groups.push({ label: lang === "vi" ? "Hồ sơ hệ thống" : "System Dossiers", items: workItems });
@@ -807,8 +1073,8 @@
     if (statsEl) {
       statsEl.textContent =
         lang === "vi"
-          ? `${config.works.length} giai đoạn · ${config.notes.length} ghi chép · 4 nhóm công cụ`
-          : `${config.works.length} stages · ${config.notes.length} notes · 4 domains`;
+          ? `${config.works.length} dự án · ${config.notes.length} ghi chép · 4 nhóm công cụ`
+          : `${config.works.length} works · ${config.notes.length} notes · 4 domains`;
     }
   }
 
@@ -860,7 +1126,7 @@
           filter === "all" ? config.works : config.works.filter((w) => w.category === filter);
         const mount = document.getElementById("worksMount");
         if (mount) {
-          mount.innerHTML = renderWorkCards(filtered, true);
+          mount.innerHTML = renderWorksGroups(filtered, filter, getLang());
           if (window.PORTFOLIO_DIAGRAMS) {
             window.PORTFOLIO_DIAGRAMS.bind(mount, getLang);
           }
@@ -1424,6 +1690,11 @@
       },
       { passive: true }
     );
+    window.addEventListener("load", syncHeaderHeight, { passive: true });
+    window.addEventListener("orientationchange", syncHeaderHeight, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncHeaderHeight).catch(() => {});
+    }
   }
 
   function bindGlobalNavigation() {
@@ -1502,14 +1773,135 @@
     });
   }
 
+  function runBootSplash() {
+    const lang = getLang();
+    const reduced =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const eyebrowText =
+      lang === "vi"
+        ? `HỒ SƠ NĂNG LỰC · ${config.site.copyrightYear}`
+        : `PORTFOLIO · ${config.site.copyrightYear}`;
+    const roleText =
+      lang === "vi"
+        ? "Phân Tích Nghiệp Vụ CNTT & Kiến Trúc Hệ Thống"
+        : "IT Business Analyst & System Architecture";
+    const pillars =
+      lang === "vi"
+        ? ["Đặc tả", "Kiến trúc", "Dữ liệu"]
+        : ["Specification", "Architecture", "Data"];
+    const skipLabel = lang === "vi" ? "Vào trang →" : "Enter →";
+
+    const splash = document.createElement("div");
+    splash.id = "bootSplash";
+    splash.className = "boot-splash";
+    splash.setAttribute("role", "dialog");
+    splash.setAttribute("aria-modal", "true");
+    splash.setAttribute(
+      "aria-label",
+      lang === "vi" ? "Chào mừng đến với hồ sơ Phan Phuc Dat" : "Welcome to Phan Phuc Dat portfolio"
+    );
+    splash.innerHTML = `
+      <div class="boot-splash__inner">
+        <span class="boot-splash__eyebrow">${escapeHTML(eyebrowText)}</span>
+        <div class="boot-splash__avatar-wrap">
+          <img class="boot-splash__avatar" src="${escapeHTML(config.site.profileImage)}" width="76" height="76" alt="${escapeHTML(config.site.name)}">
+        </div>
+        <div class="boot-splash__name">${escapeHTML(config.site.name)}</div>
+        <div class="boot-splash__role">${escapeHTML(roleText)}</div>
+        <div class="boot-splash__pillars">
+          ${pillars
+            .map(
+              (p) => `
+            <span class="boot-splash__pillar">
+              <span class="boot-splash__pillar-dot" aria-hidden="true"></span>
+              <span>${escapeHTML(p)}</span>
+            </span>`
+            )
+            .join("")}
+        </div>
+        <div class="boot-splash__track" aria-hidden="true">
+          <div class="boot-splash__fill" id="bootFill"></div>
+        </div>
+        <button type="button" class="boot-splash__skip">${escapeHTML(skipLabel)}</button>
+      </div>`;
+
+    document.body.classList.add("is-boot-locked");
+    document.body.appendChild(splash);
+
+    const fillEl = splash.querySelector("#bootFill");
+    const skipBtn = splash.querySelector(".boot-splash__skip");
+
+    const activeDuration = reduced ? 220 : 2550;
+    const exitDelay = reduced ? 220 : 450;
+    const startTs = performance.now();
+    let rafId = 0;
+    let failsafeId = 0;
+    let done = false;
+
+    const syncUI = (progress) => {
+      const clamped = Math.max(0, Math.min(1, progress));
+      if (fillEl) fillEl.style.transform = `scaleX(${clamped})`;
+    };
+
+    const onKeyDown = (e) => {
+      if (done) return;
+      if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        e.stopPropagation();
+        finish(true);
+      }
+    };
+
+    const finish = (immediate) => {
+      if (done) return;
+      done = true;
+      cancelAnimationFrame(rafId);
+      clearTimeout(failsafeId);
+      document.removeEventListener("keydown", onKeyDown, true);
+      syncUI(1);
+      splash.classList.add("is-exiting");
+      document.body.classList.remove("is-boot-locked");
+      setTimeout(() => {
+        splash.remove();
+      }, immediate ? 260 : exitDelay);
+    };
+
+    skipBtn?.addEventListener("click", () => finish(true));
+    document.addEventListener("keydown", onKeyDown, true);
+    failsafeId = setTimeout(() => finish(false), reduced ? 700 : 3800);
+
+    const tick = (now) => {
+      if (done) return;
+      const elapsed = now - startTs;
+      const raw = Math.min(elapsed / activeDuration, 1);
+      const eased = 1 - Math.pow(1 - raw, 2.2);
+      syncUI(eased);
+      if (raw < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        finish(false);
+      }
+    };
+
+    syncUI(0);
+    rafId = requestAnimationFrame(tick);
+  }
+
   function init() {
+    let wasInternalTransition = false;
     try {
       try {
         if (sessionStorage.getItem("portfolio-transition") === "1") {
+          wasInternalTransition = true;
           sessionStorage.removeItem("portfolio-transition");
         }
       } catch (_) {}
       root.lang = getLang();
+      if (!wasInternalTransition) {
+        runBootSplash();
+      }
       renderHeader();
       syncHeaderHeight();
       ensurePageLoader();

@@ -1,4 +1,762 @@
 (function () {
+  function createDefaultPhoneState(step) {
+    return {
+      step: typeof step === "number" ? step : 1,
+      role: "member",
+      vetoes: [],
+      memberLikes: [],
+      hostPickedVenueId: null,
+      claimedDish1: true,
+      claimedDish2: true,
+      drinkQty: 1,
+      paidByMember: false,
+      hostConfirmed: false,
+      helpOpen: false,
+      openTipId: null
+    };
+  }
+
+  function formatVnd(amount, lang) {
+    const formatted = Math.round(amount).toLocaleString("vi-VN").replace(/,/g, ".");
+    return lang === "vi" ? `${formatted}đ` : `${formatted} VND`;
+  }
+
+  function renderVietQrSvg() {
+    // Stylized, high-contrast deterministic matrix SVG on pure #FFFFFF ground
+    const blocks = [
+      // Top-left, top-right, bottom-left finder patterns are drawn explicitly below
+      // Timing & alignment modules
+      [9, 2], [11, 2], [13, 2], [10, 4], [12, 4], [14, 4],
+      [2, 9], [4, 9], [6, 9], [8, 9], [10, 9], [12, 9], [15, 9], [17, 9], [19, 9],
+      [9, 6], [9, 8], [9, 10], [9, 12], [9, 14], [9, 16], [9, 18],
+      [2, 11], [5, 11], [7, 11], [11, 11], [13, 11], [16, 11], [18, 11], [20, 11],
+      [3, 13], [6, 13], [8, 13], [10, 13], [14, 13], [15, 13], [19, 13],
+      [2, 15], [4, 15], [7, 15], [11, 15], [12, 15], [16, 15], [17, 15], [20, 15],
+      [9, 17], [11, 17], [13, 17], [15, 17], [18, 17],
+      [10, 19], [12, 19], [14, 19], [16, 19], [17, 19], [20, 19],
+      [11, 20], [15, 20], [18, 20], [19, 20],
+      [14, 14], [15, 15], [17, 14], [18, 16], [19, 18]
+    ];
+    const rects = blocks
+      .map(([x, y]) => `<rect x="${x}" y="${y}" width="1" height="1"/>`)
+      .join("");
+    return `
+      <svg class="phone-qr-svg" viewBox="0 0 23 23" width="108" height="108" role="img" aria-label="VietQR preview code" shape-rendering="crispEdges">
+        <rect x="0" y="0" width="23" height="23" fill="#ffffff"/>
+        <g fill="#0f172a">
+          <!-- Top-left finder -->
+          <path d="M1,1 h7 v7 h-7 z M2,2 v5 h5 v-5 z M3,3 h3 v3 h-3 z"/>
+          <!-- Top-right finder -->
+          <path d="M15,1 h7 v7 h-7 z M16,2 v5 h5 v-5 z M17,3 h3 v3 h-3 z"/>
+          <!-- Bottom-left finder -->
+          <path d="M1,15 h7 v7 h-7 z M2,16 v5 h5 v-5 z M3,17 h3 v3 h-3 z"/>
+          <!-- Bottom-right alignment ring -->
+          <path d="M15,15 h5 v5 h-5 z M16,16 v3 h3 v-3 z"/>
+          <rect x="17" y="17" width="1" height="1"/>
+          ${rects}
+        </g>
+      </svg>`;
+  }
+
+  function renderDineSyncInner(lang, state, compact) {
+    const isVi = lang === "vi";
+    const vetoes = new Set(state.vetoes || []);
+    const likes = new Set(state.memberLikes || []);
+
+    const rawVenues = [
+      {
+        id: "hotpot",
+        name: isVi ? "Lẩu Thái Hải Sản" : "Thai Seafood Hotpot",
+        distance: "320m",
+        pricePerPerson: isVi ? "~140.000đ / người" : "~140.000 VND / person",
+        isSoup: true,
+        over100: true,
+        cooldown: false,
+        base: 92,
+        dish1: {
+          title: isVi ? "Nồi lẩu Thái hải sản" : "Thai Seafood Hotpot",
+          total: 320000,
+          shareWithLan: 80000,
+          descOn: isVi ? "4 người cùng ăn · 80.000đ/người" : "4 sharing · 80.000 VND each",
+          descOff: isVi ? "3 người ăn · Chạm để tham gia" : "3 sharing · Tap to join",
+          short: isVi ? "Lẩu" : "Hotpot"
+        },
+        dish2: {
+          title: isVi ? "Đĩa bò Mỹ nhúng lẩu" : "US Beef Hotpot Plate",
+          total: 150000,
+          shareWithLan: 50000,
+          descOn: isVi ? "3 người cùng ăn · 50.000đ/người" : "3 sharing · 50.000 VND each",
+          descOff: isVi ? "2 người ăn · Chạm để tham gia" : "2 sharing · Tap to join",
+          short: isVi ? "Bò" : "Beef"
+        },
+        drink: {
+          title: isVi ? "Bia Tiger · Tổng bàn 3 lon" : "Tiger Beer · 3 cans total",
+          unitPrice: 25000,
+          unitLabel: isVi ? "lon" : "can",
+          unitPriceText: isVi ? "25.000đ / lon" : "25.000 VND / can",
+          short: isVi ? "bia" : "beer"
+        }
+      },
+      {
+        id: "bbq",
+        name: isVi ? "Nướng Bò & Hải Sản" : "BBQ Beef & Seafood",
+        distance: "450m",
+        pricePerPerson: isVi ? "~150.000đ / người" : "~150.000 VND / person",
+        isSoup: false,
+        over100: true,
+        cooldown: false,
+        base: 88,
+        dish1: {
+          title: isVi ? "Combo sườn nướng tảng" : "Grilled Pork Rib Combo",
+          total: 360000,
+          shareWithLan: 90000,
+          descOn: isVi ? "4 người cùng ăn · 90.000đ/người" : "4 sharing · 90.000 VND each",
+          descOff: isVi ? "3 người ăn · Chạm để tham gia" : "3 sharing · Tap to join",
+          short: isVi ? "Sườn" : "Ribs"
+        },
+        dish2: {
+          title: isVi ? "Bạch tuộc nướng sa tế" : "Spicy Grilled Octopus",
+          total: 180000,
+          shareWithLan: 60000,
+          descOn: isVi ? "3 người cùng ăn · 60.000đ/người" : "3 sharing · 60.000 VND each",
+          descOff: isVi ? "2 người ăn · Chạm để tham gia" : "2 sharing · Tap to join",
+          short: isVi ? "Bạch tuộc" : "Octopus"
+        },
+        drink: {
+          title: isVi ? "Bia Tiger · Tổng bàn 3 lon" : "Tiger Beer · 3 cans total",
+          unitPrice: 25000,
+          unitLabel: isVi ? "lon" : "can",
+          unitPriceText: isVi ? "25.000đ / lon" : "25.000 VND / can",
+          short: isVi ? "bia" : "beer"
+        }
+      },
+      {
+        id: "rice",
+        name: isVi ? "Cơm Niêu Gia Đình" : "Family Claypot Rice",
+        distance: "250m",
+        pricePerPerson: isVi ? "~85.000đ / người" : "~85.000 VND / person",
+        isSoup: false,
+        over100: false,
+        cooldown: true,
+        base: 72,
+        dish1: {
+          title: isVi ? "Mâm cơm niêu & cá kho" : "Claypot Rice & Braised Fish",
+          total: 240000,
+          shareWithLan: 60000,
+          descOn: isVi ? "4 người cùng ăn · 60.000đ/người" : "4 sharing · 60.000 VND each",
+          descOff: isVi ? "3 người ăn · Chạm để tham gia" : "3 sharing · Tap to join",
+          short: isVi ? "Cơm niêu" : "Rice"
+        },
+        dish2: {
+          title: isVi ? "Canh chua cá lóc" : "Sour Fish Soup Bowl",
+          total: 120000,
+          shareWithLan: 40000,
+          descOn: isVi ? "3 người cùng ăn · 40.000đ/người" : "3 sharing · 40.000 VND each",
+          descOff: isVi ? "2 người ăn · Chạm để tham gia" : "2 sharing · Tap to join",
+          short: isVi ? "Canh" : "Soup"
+        },
+        drink: {
+          title: isVi ? "Trà đào · Tổng bàn 3 ly" : "Peach Tea · 3 cups total",
+          unitPrice: 20000,
+          unitLabel: isVi ? "ly" : "cup",
+          unitPriceText: isVi ? "20.000đ / ly" : "20.000 VND / cup",
+          short: isVi ? "trà" : "tea"
+        }
+      }
+    ];
+
+    const rankedVenues = rawVenues
+      .map((v) => {
+        let penalty = 0;
+        if (vetoes.has("no-soup") && v.isSoup) penalty += 35;
+        if (vetoes.has("budget-100k") && v.over100) penalty += 35;
+        if (vetoes.has("near") && v.id === "bbq") penalty += 15;
+        const liked = likes.has(v.id);
+        const score = Math.max(10, v.base + (liked ? 20 : 0) - penalty);
+        return { ...v, score, liked, penalized: penalty > 0 };
+      })
+      .sort((a, b) => b.score - a.score);
+
+    const topVenue = rankedVenues[0];
+    const chosenVenue =
+      (state.hostPickedVenueId && rankedVenues.find((v) => v.id === state.hostPickedVenueId)) || topVenue;
+    const isHostOverride = Boolean(state.hostPickedVenueId && chosenVenue.id !== topVenue.id);
+
+    const dish1Share = state.claimedDish1 ? chosenVenue.dish1.shareWithLan : 0;
+    const dish2Share = state.claimedDish2 ? chosenVenue.dish2.shareWithLan : 0;
+    const drinkCost = state.drinkQty * chosenVenue.drink.unitPrice;
+    const totalVnd = dish1Share + dish2Share + drinkCost;
+    const othersCountDrink = 1;
+    const totalClaimedDrink = othersCountDrink + state.drinkQty;
+    const missingDrinks = Math.max(0, 3 - totalClaimedDrink);
+    const tableGrandTotal = chosenVenue.dish1.total + chosenVenue.dish2.total + 3 * chosenVenue.drink.unitPrice;
+
+    const t = isVi
+      ? {
+          room: "Nhóm Ăn · 4 Người",
+          roleMember: "Lan · Thành viên",
+          roleHost: "Minh · Host",
+          tabs: ["1. Chọn quán", "2. Chạm món", "3. VietQR"],
+          vetoes: [
+            { id: "no-soup", label: "Không đồ nước", kind: "veto" },
+            { id: "budget-100k", label: "≤ 100.000đ", kind: "pref" },
+            { id: "near", label: "Gần nhất", kind: "pref" }
+          ],
+          cooldownTag: "Mới ăn 2 ngày trước",
+          winnerBadge: "Gợi ý #1",
+          penalizedTag: "Né",
+          hostBadge: "Host chọn",
+          pickHintHost: "Chạm bất kỳ quán nào để chọn theo ý nhóm",
+          overrideBanner: "Đang chọn khác gợi ý #1 · Cả phòng sẽ thấy rõ",
+          pickCtaMember: `Tiếp tục: ${chosenVenue.name} →`,
+          pickCtaHost: `Chốt ${chosenVenue.name} →`,
+          likeLabel: "+20",
+          venueLabel: chosenVenue.name,
+          drinkGuard: `Đã nhận ${totalClaimedDrink}/3 ${chosenVenue.drink.unitLabel} · bạn ${state.drinkQty} ${chosenVenue.drink.unitLabel}`,
+          yourShare: "Phần của bạn",
+          viewQrCta: "Xem VietQR →",
+          hostMissingWarn: `Còn ${missingDrinks} ${chosenVenue.drink.unitLabel} chưa ai nhận`,
+          hostFillLockCta: "Nhận nốt & Khóa →",
+          hostReadyOk: "Đủ 3/3 phần · Sẵn sàng khóa",
+          hostLockCta: "Khóa bill & Thu tiền →",
+          receiptZero: "Chưa chọn món nào ở Bước 2",
+          qrNote: "Đã gồm chia đều phí & VAT · Không lệch đồng lẻ",
+          bankLine: "MB Bank · PHAN PHUC DAT",
+          memoLine: `ND: DINESYNC ${chosenVenue.id.toUpperCase()}`,
+          btnPaid: "Tôi đã chuyển khoản ✓",
+          btnPaidDone: "Đã báo chuyển · Chờ Host xác nhận",
+          hostHead: `${chosenVenue.name} · ${formatVnd(tableGrandTotal, lang)}`,
+          hostSub: state.hostConfirmed ? "Đã thu 3/3 người · Đủ điều kiện đóng" : "Đã thu 2/3 người · Chờ xác nhận 1",
+          hostCollected: "Đã xác nhận ✓",
+          hostIncluded: "Đã tính phần Host",
+          hostWaiting: state.paidByMember ? "Lan vừa báo chuyển" : "Chờ xác nhận",
+          btnConfirmHost: "Xác nhận đã nhận",
+          btnConfirmedHost: "Đã thu của Lan ✓",
+          hostCloseHint: "Nếu cần sửa bill sau khi chốt, phần đã trả được giữ nguyên để chỉ bù chênh lệch.",
+          hintCompact: "Chạm thử các nút trên màn hình hoặc bấm biểu tượng ⓘ để xem hướng dẫn",
+          helpHoverTip: "Xem hướng dẫn bước này cho cả Thành viên & Host",
+          roleBadgeMember: "Thành viên",
+          roleBadgeHost: "Host",
+          stepSummaries: [
+            {
+              member: "Gạt món né hoặc bấm ♥ (+20đ) đẩy quán bạn thích.",
+              host: "Xem điểm gợi ý 60s — chạm bất kỳ quán nào để chốt.",
+              tip: "Điểm giúp chốt nhanh 60s nhưng không ép buộc. Thành viên bấm ♥ (+20đ) để kéo quán mình thích lên; còn Host có thể chạm thẳng bất kỳ quán nào (kể cả không đứng #1) khi quán top đông hoặc đóng cửa."
+            },
+            {
+              member: `Đang ở ${chosenVenue.name}: chạm món bạn ăn hoặc chỉnh +/−.`,
+              host: `Kiểm món tại ${chosenVenue.name} — chặn khóa nếu còn thiếu lon.`,
+              tip: "Món chung chạm 1 lần để tự động chia theo số người tham gia; đồ uống có bộ đếm + / − khóa đúng tổng số phần trên hóa đơn. Host không thể khóa nếu còn phần chưa ai nhận."
+            },
+            {
+              member: `Quét VietQR ${chosenVenue.name} đúng từng đồng rồi báo đã chuyển.`,
+              host: `Đối chiếu tiền về cho ${chosenVenue.name} và xác nhận 1 chạm.`,
+              tip: "Thành viên quét mã VietQR trên nền trắng sạch và bấm báo chuyển; Host đối chiếu sao kê rồi xác nhận từng người trước khi đóng phòng."
+            }
+          ],
+          helpDrawer: [
+            {
+              title: "Bước 1 · Chọn quán linh hoạt",
+              what: "Lọc nhanh quán ăn trong 60s bằng thẻ loại trừ và tránh lặp quán mới ăn 3 ngày gần nhất.",
+              member: "Bấm thẻ Veto (Không đồ nước, ≤ 100.000đ / người) hoặc chạm ♥ (+20đ) để ủng hộ quán bạn thích.",
+              host: "Dùng điểm #1 làm gợi ý, hoặc chạm trực tiếp bất kỳ quán nào bên dưới để chọn theo ý nhóm."
+            },
+            {
+              title: "Bước 2 · Tự chạm món trên bàn",
+              what: "Mỗi người tự nhận đúng món mình dùng thay vì để 1 người ôm bill nhập tay.",
+              member: "Chạm thẻ món chung để vào/ra nhóm chia; bấm + / − để chọn đúng số ly/lon bạn uống.",
+              host: "Theo dõi số lượng đủ 3/3 trước khi khóa, hoặc bấm \"Nhận nốt & Khóa\" nếu còn phần lẻ."
+            },
+            {
+              title: "Bước 3 · Thanh toán & Đối soát VietQR",
+              what: "Sinh mã VietQR khớp chính xác khoản vừa chạm và xác nhận hai chiều minh bạch.",
+              member: "Quét VietQR điền sẵn số tiền trên nền trắng rồi bấm \"Tôi đã chuyển khoản ✓\".",
+              host: "Theo dõi ai đã chuyển và bấm \"Xác nhận đã nhận\" khi tiền đã vào tài khoản."
+            }
+          ],
+          helpClose: "Đã hiểu",
+          guideEyebrow: "Bối cảnh thực tế tương ứng",
+          guides: [
+            {
+              title: "11:15 · Nhóm chat văn phòng",
+              subtitle: "Gợi ý nhanh trong 60 giây — Host vẫn giữ quyền quyết định cuối",
+              body: "Chấm điểm giúp nhóm thoát khỏi cảnh 40 tin nhắn 'sao cũng được'. Nhưng nếu quán top hết bàn hoặc bạn thích quán khác, thành viên có thể bấm ♥ (+20đ) còn Host chạm thẳng quán muốn đi mà không bị khóa cứng vào #1.",
+              tryPrompt: "Ở vai Thành viên, bấm ♥ +20 ở Nướng Bò để đẩy lên #1; hoặc đổi sang Host Minh rồi chạm thẳng Cơm Niêu Gia Đình để thử chọn quán ngoài #1."
+            },
+            {
+              title: "19:45 · Giữa bàn ăn một tay rảnh",
+              subtitle: `Thực đơn tự cập nhật theo quán bạn vừa chốt ở Bước 1 (${chosenVenue.name})`,
+              body: "Chọn quán nào ở Bước 1, Bước 2 mở đúng món của quán đó. Món chia chung chạm 1 lần để vào/ra; đồ uống khóa trần đúng số lượng trên hóa đơn để Host không bị gánh phần thừa.",
+              tryPrompt: "Thử chạm tắt bớt 1 món hoặc tăng đồ uống — sang vai Host Minh để xem cảnh báo chống khóa thiếu món."
+            },
+            {
+              title: "20:50 · Bãi giữ xe cuối buổi",
+              subtitle: "Quét VietQR điền sẵn số tiền — đối soát hai chiều gọn nhẹ",
+              body: "Tổng tiền vừa chạm chuyển thẳng sang mã VietQR cá nhân trên nền trắng sạch, giữ trọn số liệu theo đúng quán đang chọn. Đổi vai giữa Lan và Minh để xem trọn hai đầu quy trình.",
+              tryPrompt: "Bấm ⓘ ở góc trên hoặc dưới dòng vai trò bất kỳ lúc nào để xem nhanh giải thích cho từng bên."
+            }
+          ]
+        }
+      : {
+          room: "Meal Room · 4 Guests",
+          roleMember: "Lan · Member",
+          roleHost: "Minh · Host",
+          tabs: ["1. Pick 60s", "2. Tap Dish", "3. VietQR"],
+          vetoes: [
+            { id: "no-soup", label: "No soup", kind: "veto" },
+            { id: "budget-100k", label: "≤ 100.000 VND", kind: "pref" },
+            { id: "near", label: "Closest", kind: "pref" }
+          ],
+          cooldownTag: "Eaten 2 days ago",
+          winnerBadge: "Top #1",
+          penalizedTag: "Skipped",
+          hostBadge: "Host picked",
+          pickHintHost: "Tap any spot below to override the top suggestion",
+          overrideBanner: "Custom pick outside #1 · Room sees this clearly",
+          pickCtaMember: `Continue: ${chosenVenue.name} →`,
+          pickCtaHost: `Lock ${chosenVenue.name} →`,
+          likeLabel: "+20",
+          venueLabel: chosenVenue.name,
+          drinkGuard: `Claimed ${totalClaimedDrink}/3 ${chosenVenue.drink.unitLabel}s · yours: ${state.drinkQty}`,
+          yourShare: "Your share",
+          viewQrCta: "Open VietQR →",
+          hostMissingWarn: `${missingDrinks} ${chosenVenue.drink.unitLabel} unclaimed on bill`,
+          hostFillLockCta: "Cover & Lock →",
+          hostReadyOk: "3/3 claimed · Ready to lock",
+          hostLockCta: "Lock & Collect →",
+          receiptZero: "No items selected in Step 2",
+          qrNote: "VAT & fees split proportionally · 0 VND drift",
+          bankLine: "MB Bank · PHAN PHUC DAT",
+          memoLine: `MEMO: DINESYNC ${chosenVenue.id.toUpperCase()}`,
+          btnPaid: "I've sent transfer ✓",
+          btnPaidDone: "Marked Paid · Waiting for Host",
+          hostHead: `${chosenVenue.name} · ${formatVnd(tableGrandTotal, lang)}`,
+          hostSub: state.hostConfirmed ? "3/3 confirmed · Ready to close room" : "2/3 settled · 1 awaiting confirmation",
+          hostCollected: "Confirmed ✓",
+          hostIncluded: "Host share",
+          hostWaiting: state.paidByMember ? "Lan marked paid" : "Awaiting confirmation",
+          btnConfirmHost: "Confirm Received",
+          btnConfirmedHost: "Lan Confirmed ✓",
+          hostCloseHint: "Unlocking an item later keeps prior transfers intact and only shows the difference.",
+          hintCompact: "Tap any control inside the phone or hover/tap ⓘ for Member & Host guidance",
+          helpHoverTip: "Open Member & Host guide for this step",
+          roleBadgeMember: "Member",
+          roleBadgeHost: "Host",
+          stepSummaries: [
+            {
+              member: "Filter dislikes or tap ♥ (+20) to boost a venue.",
+              host: "Use #1 score as a guide, or tap ANY venue to override.",
+              tip: "Scoring resolves tie-breaks in 60s without locking anyone in. Members tap ♥ (+20) to boost favorites; Host can tap any venue row (even #2 or #3) to override."
+            },
+            {
+              member: `At ${chosenVenue.name}: tap shared dishes or +/− drinks.`,
+              host: `Review ${chosenVenue.name} table — blocks lock if drinks unclaimed.`,
+              tip: "Shared dishes toggle with one tap; drinks use + / − capped at the receipt total. Host gets an alert if a drink slot is still unclaimed before locking."
+            },
+            {
+              member: `Scan pure-white VietQR for ${chosenVenue.name} and report paid.`,
+              host: `Verify incoming transfers for ${chosenVenue.name} in 1 tap.`,
+              tip: "Members pay exact VND via pre-filled VietQR and self-report; Host checks their bank feed and confirms each guest before closing."
+            }
+          ],
+          helpDrawer: [
+            {
+              title: "Step 1 · Flexible 60s Picker",
+              what: "Eliminate mismatches fast while remembering where the group ate recently.",
+              member: "Tap veto filters or ♥ (+20) on any spot you want to rank higher.",
+              host: "Follow #1 or click any candidate row directly to pick an alternative spot."
+            },
+            {
+              title: "Step 2 · Interactive Table Claim",
+              what: "Guests claim their own shared bowls and drinks instead of dumping typing on the host.",
+              member: "Tap shared dishes to split evenly; use + / − for exact drinks consumed.",
+              host: "Check 3/3 drink coverage or tap \"Cover & Lock\" to settle unclaimed slots."
+            },
+            {
+              title: "Step 3 · VietQR & Reconciliation",
+              what: "Live share carries straight into a scannable white-backed VietQR frame.",
+              member: "Scan the pre-filled QR and tap \"I've sent transfer ✓\".",
+              host: "Review incoming reports and tap \"Confirm Received\" per teammate."
+            }
+          ],
+          helpClose: "Got it",
+          guideEyebrow: "Real-world scene behind this screen",
+          guides: [
+            {
+              title: "11:15 · Office Group Chat",
+              subtitle: "60s score breaks ties — Host can still pick any venue",
+              body: "Scoring stops endless 'whatever works' loops, yet real groups stay flexible: Members can upvote with ♥ (+20) while Host can override #1 directly if the top spot is packed.",
+              tryPrompt: "As Member Lan, tap ♥ +20 on BBQ Beef to push it #1; or switch to Host Minh and tap Claypot Rice directly to override."
+            },
+            {
+              title: "19:45 · At the Chosen Table",
+              subtitle: `Dish list updates dynamically from your Step 1 venue (${chosenVenue.name})`,
+              body: "Whichever venue is chosen in Step 1 populates its matching table menu here. Shared plates split on 1 tap while drink counters prevent double or missing claims.",
+              tryPrompt: "Toggle a dish or switch to Host Minh to test the unclaimed-drink lock guard."
+            },
+            {
+              title: "20:50 · Outside the Restaurant",
+              subtitle: "Pre-filled VietQR — clear two-way settlement",
+              body: "Your live total feeds straight into a white-backed VietQR slip tied to the chosen venue. Switch roles above to compare Lan's slip and Minh's checklist.",
+              tryPrompt: "Hover or tap any ⓘ icon at any time for a concise explanation of both roles."
+            }
+          ]
+        };
+
+    const parts = [];
+    if (state.claimedDish1) parts.push(`${chosenVenue.dish1.short} ${formatVnd(chosenVenue.dish1.shareWithLan, lang)}`);
+    if (state.claimedDish2) parts.push(`${chosenVenue.dish2.short} ${formatVnd(chosenVenue.dish2.shareWithLan, lang)}`);
+    if (state.drinkQty > 0) parts.push(`${state.drinkQty} ${chosenVenue.drink.short} ${formatVnd(drinkCost, lang)}`);
+    const slipSummary = parts.length ? parts.join(" · ") : t.receiptZero;
+
+    const currentRoleSummary = t.stepSummaries[state.step] || t.stepSummaries[0];
+    const roleStripHtml = `
+      <div class="phone-role-strip ${state.role === "host" ? "is-host" : ""}">
+        <span class="phone-role-badge">${state.role === "host" ? t.roleBadgeHost : t.roleBadgeMember}</span>
+        <span class="phone-role-line">${state.role === "host" ? currentRoleSummary.host : currentRoleSummary.member}</span>
+        <div class="phone-tip-hover">
+          <button type="button" class="phone-tip-btn ${state.openTipId === "step-tip" ? "is-active" : ""}" data-ds-tip="step-tip" aria-expanded="${state.openTipId === "step-tip"}" aria-label="Explain this step">i</button>
+          <div class="ds-tip-bubble ${state.openTipId === "step-tip" ? "is-open" : ""}" role="tooltip">
+            <p>${currentRoleSummary.tip}</p>
+          </div>
+        </div>
+      </div>`;
+
+    let screenHtml = "";
+    if (state.helpOpen) {
+      const hInfo = t.helpDrawer[state.step] || t.helpDrawer[0];
+      screenHtml = `
+        <div class="phone-screen-body">
+          <div class="phone-help-drawer">
+            <div class="phone-help-head">
+              <strong>${hInfo.title}</strong>
+            </div>
+            <p class="phone-help-what">${hInfo.what}</p>
+            <div class="phone-help-roles">
+              <div class="phone-help-role">
+                <span>${t.roleMember}</span>
+                <p>${hInfo.member}</p>
+              </div>
+              <div class="phone-help-role is-host">
+                <span>${t.roleHost}</span>
+                <p>${hInfo.host}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-bottom-bar is-single">
+          <button type="button" class="phone-cta-btn" data-ds-help="close">${t.helpClose}</button>
+        </div>`;
+    } else if (state.step === 0) {
+      const chipsHtml = t.vetoes
+        .map((v) => {
+          const active = vetoes.has(v.id);
+          return `<button type="button" class="phone-veto-chip is-${v.kind || "veto"} ${active ? "is-active" : ""}" data-ds-veto="${v.id}" aria-pressed="${active}">${v.label}</button>`;
+        })
+        .join("");
+
+      const venuesHtml = rankedVenues
+        .map((v, idx) => {
+          const isSelectedVenue = v.id === chosenVenue.id;
+          const statusBadge = isHostOverride && isSelectedVenue
+            ? `<span class="phone-tag is-host">${t.hostBadge}</span>`
+            : v.penalized
+              ? `<span class="phone-tag is-muted">${t.penalizedTag}</span>`
+              : idx === 0
+                ? `<span class="phone-tag is-good">${t.winnerBadge}</span>`
+                : "";
+          const cooldownPill = v.cooldown && !v.penalized
+            ? `<span class="phone-tag is-warn">${t.cooldownTag}</span>`
+            : "";
+
+          const rowCls = [
+            "phone-venue-row",
+            isSelectedVenue ? (isHostOverride ? "is-host-picked" : "is-top") : "",
+            v.penalized && !isSelectedVenue ? "is-penalized" : ""
+          ]
+            .filter(Boolean)
+            .join(" ");
+
+          if (state.role === "host") {
+            return `
+              <button type="button" class="${rowCls} phone-venue-btn" data-ds-pick-venue="${v.id}" aria-pressed="${isSelectedVenue}">
+                <span class="phone-venue-top">
+                  <strong class="phone-venue-title">${idx + 1}. ${v.name}</strong>
+                  <span class="phone-venue-meta">
+                    ${statusBadge}
+                    <span class="phone-score">${v.score}</span>
+                  </span>
+                </span>
+                <span class="phone-venue-sub">
+                  <span class="phone-venue-sub-left">
+                    <span class="phone-venue-dist">${v.distance}</span>
+                    <span class="phone-price-pill">${v.pricePerPerson}</span>
+                  </span>
+                  ${cooldownPill}
+                </span>
+              </button>`;
+          }
+
+          return `
+            <div class="${rowCls}">
+              <div class="phone-venue-top">
+                <strong class="phone-venue-title">${idx + 1}. ${v.name}</strong>
+                <div class="phone-venue-meta">
+                  ${statusBadge}
+                  <span class="phone-score">${v.score}</span>
+                </div>
+              </div>
+              <div class="phone-venue-sub">
+                <div class="phone-venue-sub-left">
+                  <span class="phone-venue-dist">${v.distance}</span>
+                  <span class="phone-price-pill">${v.pricePerPerson}</span>
+                </div>
+                <div class="phone-venue-meta">
+                  ${cooldownPill}
+                  <button type="button" class="phone-like-btn ${v.liked ? "is-liked" : ""}" data-ds-like="${v.id}" aria-pressed="${v.liked}">♥ ${t.likeLabel}</button>
+                </div>
+              </div>
+            </div>`;
+        })
+        .join("");
+
+      screenHtml = `
+        <div class="phone-screen-body">
+          ${roleStripHtml}
+          <div class="phone-veto-row" role="group" aria-label="Quick filters">${chipsHtml}</div>
+          <div class="phone-venue-list">${venuesHtml}</div>
+          ${
+            state.role === "host"
+              ? `<p class="phone-subcopy phone-subcopy--tight">${isHostOverride ? t.overrideBanner : t.pickHintHost}</p>`
+              : ""
+          }
+        </div>
+        <div class="phone-bottom-bar is-single">
+          <button type="button" class="phone-cta-btn" data-ds-step="1">${state.role === "host" ? t.pickCtaHost : t.pickCtaMember}</button>
+        </div>`;
+    } else if (state.step === 1) {
+      const bottomBarHtml =
+        state.role === "host"
+          ? missingDrinks > 0
+            ? `
+              <div class="phone-bottom-bar">
+                <div class="phone-total-readout">
+                  <small class="is-warn-txt">${t.hostMissingWarn}</small>
+                  <strong>${formatVnd(totalVnd, lang)}</strong>
+                </div>
+                <button type="button" class="phone-cta-btn is-warn" data-ds-action="host-fill-lock">${t.hostFillLockCta}</button>
+              </div>`
+            : `
+              <div class="phone-bottom-bar">
+                <div class="phone-total-readout">
+                  <small>${t.hostReadyOk}</small>
+                  <strong>${formatVnd(totalVnd, lang)}</strong>
+                </div>
+                <button type="button" class="phone-cta-btn" data-ds-step="2">${t.hostLockCta}</button>
+              </div>`
+          : `
+            <div class="phone-bottom-bar">
+              <div class="phone-total-readout">
+                <small>${t.yourShare}</small>
+                <strong>${formatVnd(totalVnd, lang)}</strong>
+              </div>
+              <button type="button" class="phone-cta-btn" data-ds-step="2">${t.viewQrCta}</button>
+            </div>`;
+
+      screenHtml = `
+        <div class="phone-screen-body">
+          ${roleStripHtml}
+          <div class="phone-venue-pill-bar">
+            <span>${t.venueLabel}</span>
+            ${isHostOverride ? `<span class="phone-tag is-host">${t.hostBadge}</span>` : ""}
+          </div>
+          <button type="button" class="phone-dish-card ${state.claimedDish1 ? "is-selected" : ""}" data-ds-toggle="dish1" aria-pressed="${state.claimedDish1}">
+            <span class="phone-check" aria-hidden="true">${state.claimedDish1 ? "✓" : ""}</span>
+            <span class="phone-dish-info">
+              <strong>${chosenVenue.dish1.title}</strong>
+              <small>${state.claimedDish1 ? chosenVenue.dish1.descOn : chosenVenue.dish1.descOff}</small>
+            </span>
+            <span class="phone-dish-price">${formatVnd(chosenVenue.dish1.total, lang)}</span>
+          </button>
+
+          <button type="button" class="phone-dish-card ${state.claimedDish2 ? "is-selected" : ""}" data-ds-toggle="dish2" aria-pressed="${state.claimedDish2}">
+            <span class="phone-check" aria-hidden="true">${state.claimedDish2 ? "✓" : ""}</span>
+            <span class="phone-dish-info">
+              <strong>${chosenVenue.dish2.title}</strong>
+              <small>${state.claimedDish2 ? chosenVenue.dish2.descOn : chosenVenue.dish2.descOff}</small>
+            </span>
+            <span class="phone-dish-price">${formatVnd(chosenVenue.dish2.total, lang)}</span>
+          </button>
+
+          <div class="phone-dish-card is-counter">
+            <div class="phone-dish-info">
+              <strong>${chosenVenue.drink.title}</strong>
+              <div class="phone-drink-meta">
+                <span class="phone-price-pill is-subtle">${chosenVenue.drink.unitPriceText}</span>
+                <small>${t.drinkGuard}</small>
+              </div>
+            </div>
+            <div class="phone-stepper" role="group" aria-label="${chosenVenue.drink.title}">
+              <button type="button" class="phone-step-op" data-ds-beer="-1" ${state.drinkQty <= 0 ? "disabled" : ""} aria-label="Decrease">−</button>
+              <span class="phone-step-val">${state.drinkQty}</span>
+              <button type="button" class="phone-step-op" data-ds-beer="1" ${state.drinkQty >= 2 ? "disabled" : ""} aria-label="Increase">+</button>
+            </div>
+          </div>
+        </div>
+        ${bottomBarHtml}`;
+    } else if (state.role === "host") {
+      const remaining = Math.max(0, tableGrandTotal - totalVnd);
+      const tuanAmount = Math.round((remaining * 0.42) / 1000) * 1000;
+      const minhAmount = Math.max(0, remaining - tuanAmount);
+      const hostRows = [
+        { name: isVi ? "Minh (Host)" : "Minh (Host)", amount: minhAmount, status: t.hostIncluded, tone: "good" },
+        { name: isVi ? "Tuấn" : "Tuan", amount: tuanAmount, status: t.hostCollected, tone: "good" },
+        {
+          name: isVi ? "Lan (Thành viên)" : "Lan (Member)",
+          amount: totalVnd,
+          status: state.hostConfirmed ? t.hostCollected : t.hostWaiting,
+          tone: state.hostConfirmed ? "good" : state.paidByMember ? "warn" : "neutral"
+        }
+      ];
+      screenHtml = `
+        <div class="phone-screen-body">
+          ${roleStripHtml}
+          <div class="phone-host-banner">
+            <strong>${t.hostHead}</strong>
+            <small>${t.hostSub}</small>
+          </div>
+          <div class="phone-host-list">
+            ${hostRows
+              .map(
+                (r) => `
+              <div class="phone-host-row">
+                <div>
+                  <strong>${r.name}</strong>
+                  <span class="phone-host-status is-${r.tone}">${r.status}</span>
+                </div>
+                <span class="phone-dish-price">${formatVnd(r.amount, lang)}</span>
+              </div>`
+              )
+              .join("")}
+          </div>
+          <p class="phone-subcopy phone-subcopy--tight">${t.hostCloseHint}</p>
+        </div>
+        <div class="phone-bottom-bar is-single">
+          <button type="button" class="phone-cta-btn ${state.hostConfirmed ? "is-done" : ""}" data-ds-action="toggle-confirm">
+            ${state.hostConfirmed ? t.btnConfirmedHost : t.btnConfirmHost}
+          </button>
+        </div>`;
+    } else {
+      screenHtml = `
+        <div class="phone-screen-body">
+          ${roleStripHtml}
+          <div class="phone-slip-head">
+            <small>${chosenVenue.name} · ${slipSummary}</small>
+            <strong>${formatVnd(totalVnd, lang)}</strong>
+            <span>${t.qrNote}</span>
+          </div>
+          <div class="phone-qr-card">
+            ${renderVietQrSvg()}
+            <div class="phone-qr-meta">
+              <strong>${t.bankLine}</strong>
+              <span>${t.memoLine}</span>
+            </div>
+          </div>
+        </div>
+        <div class="phone-bottom-bar is-single">
+          <button type="button" class="phone-cta-btn ${state.paidByMember ? "is-done" : ""}" data-ds-action="toggle-paid" aria-pressed="${state.paidByMember}">
+            ${state.paidByMember ? t.btnPaidDone : t.btnPaid}
+          </button>
+        </div>`;
+    }
+
+    const tabsHtml = t.tabs
+      .map(
+        (label, idx) => `
+        <button type="button" class="phone-tab-btn ${state.step === idx ? "is-active" : ""}" data-ds-step="${idx}" aria-pressed="${state.step === idx}">
+          ${label}
+        </button>`
+      )
+      .join("");
+
+    const pendingDot =
+      state.paidByMember && !state.hostConfirmed
+        ? '<span class="phone-role-dot" aria-hidden="true"></span>'
+        : "";
+
+    const roleSwitchHtml = `
+      <div class="phone-role-switch" role="group" aria-label="Switch perspective">
+        <button type="button" class="phone-role-btn ${state.role === "member" ? "is-active" : ""}" data-ds-role="member" aria-pressed="${state.role === "member"}">${t.roleMember}</button>
+        <button type="button" class="phone-role-btn ${state.role === "host" ? "is-active" : ""}" data-ds-role="host" aria-pressed="${state.role === "host"}">${t.roleHost}${pendingDot}</button>
+      </div>`;
+
+    const phoneMarkup = `
+      <div class="phone-frame">
+        <div class="phone-notch" aria-hidden="true"><span></span></div>
+        <div class="phone-topbar">
+          <span class="phone-room-name">${t.room}</span>
+          <div class="phone-topbar-right">
+            <span class="phone-live-dot">${formatVnd(totalVnd, lang)}</span>
+            <div class="phone-tip-hover">
+              <button type="button" class="phone-help-btn ${state.helpOpen ? "is-active" : ""}" data-ds-help="toggle" aria-expanded="${state.helpOpen}" aria-label="Help guide">i</button>
+              <div class="ds-tip-bubble ds-tip-bubble--right" role="tooltip">
+                <p>${t.helpHoverTip}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-tabs" role="tablist" aria-label="DineSync mobile steps">${tabsHtml}</div>
+        <div class="phone-screen">${screenHtml}</div>
+      </div>`;
+
+    if (compact) {
+      return `
+        <div class="phone-stage__canvas">
+          ${roleSwitchHtml}
+          ${phoneMarkup}
+          <p class="phone-hint">${t.hintCompact}</p>
+        </div>`;
+    }
+
+    const activeGuide = t.guides[state.step] || t.guides[0];
+    return `
+      <div class="product-showcase__grid">
+        <div class="product-showcase__phone-col">
+          ${roleSwitchHtml}
+          ${phoneMarkup}
+        </div>
+        <aside class="phone-guide">
+          <span class="phone-guide__eyebrow">${t.guideEyebrow}</span>
+          <div class="phone-guide__pills" role="group" aria-label="Walkthrough steps">
+            ${t.tabs
+              .map(
+                (label, idx) => `
+              <button type="button" class="stage-step-btn ${state.step === idx ? "is-active" : ""}" data-ds-step="${idx}" aria-pressed="${state.step === idx}">
+                ${label}
+              </button>`
+              )
+              .join("")}
+          </div>
+          <h3>${activeGuide.title}</h3>
+          <p class="phone-guide__sub">${activeGuide.subtitle}</p>
+          <p class="phone-guide__body">${activeGuide.body}</p>
+          <div class="phone-guide__try">
+            <strong>${isVi ? "Thử chạm ngay" : "Try it live"}</strong>
+            <p>${activeGuide.tryPrompt}</p>
+          </div>
+        </aside>
+      </div>`;
+  }
+
+  function renderDineSyncWrapper(lang, options) {
+    const opts = options || {};
+    const compact = Boolean(opts.compact);
+    const initialStep = typeof opts.step === "number" ? opts.step : compact ? 1 : 0;
+    const state = createDefaultPhoneState(initialStep);
+    const cls = compact ? "phone-stage is-compact" : "product-showcase";
+    return `<section class="${cls}" data-ds-phone="1" data-ds-compact="${compact ? "1" : "0"}" data-ds-init-step="${initialStep}">${renderDineSyncInner(lang, state, compact)}</section>`;
+  }
+
   const DIAGRAMS = {
     "stage-1": {
       en: {
@@ -432,7 +1190,7 @@
         steps: [
           {
             label: "1. 3-Way Join",
-            note: "SQL CTE cross-joins Merchant Orders, Gateway Transaction Logs, and Bank Settlement statements by order_id.",
+            note: "SQL CTE cross-joins Merchant Orders, Gateway Transaction Logs and Bank Settlement statements by order_id.",
             hud: [
               { label: "SOURCES", value: "3 Ledgers", level: "good" },
               { label: "ENGINE", value: "SQLite CTE", level: "neutral" },
@@ -641,6 +1399,9 @@
   };
 
   function renderStageMarkup(stageId, lang, options) {
+    if (stageId === "dinesync") {
+      return renderDineSyncWrapper(lang, options);
+    }
     const def = DIAGRAMS[stageId];
     if (!def) return "";
     const opts = options || {};
@@ -713,6 +1474,116 @@
         if (nextEl) {
           rootEl.replaceWith(nextEl);
           bindDiagrams(nextEl.parentElement || document, getLang);
+        }
+      });
+    });
+
+    scope.querySelectorAll("[data-ds-phone]").forEach((phoneRoot) => {
+      if (phoneRoot.dataset.dsBound === "1") return;
+      phoneRoot.dataset.dsBound = "1";
+      if (!phoneRoot._dsState) {
+        const initStep = Number(phoneRoot.dataset.dsInitStep);
+        phoneRoot._dsState = createDefaultPhoneState(Number.isNaN(initStep) ? 1 : initStep);
+      }
+
+      phoneRoot.addEventListener("click", (e) => {
+        const target = e.target instanceof Element ? e.target : null;
+        if (!target) return;
+        const btn = target.closest(
+          "button[data-ds-step], button[data-ds-role], button[data-ds-veto], button[data-ds-like], button[data-ds-pick-venue], button[data-ds-toggle], button[data-ds-beer], button[data-ds-action], button[data-ds-help], button[data-ds-tip]"
+        );
+
+        const state = phoneRoot._dsState;
+        const compact = phoneRoot.dataset.dsCompact === "1";
+
+        if (!btn || !phoneRoot.contains(btn) || btn.disabled) {
+          if (state.openTipId) {
+            state.openTipId = null;
+            const lang = typeof getLang === "function" ? getLang() : "en";
+            phoneRoot.innerHTML = renderDineSyncInner(lang, state, compact);
+          }
+          return;
+        }
+
+        let focusSelector = "";
+
+        if (btn.hasAttribute("data-ds-help")) {
+          const val = btn.dataset.dsHelp;
+          state.helpOpen = val === "close" ? false : !state.helpOpen;
+          state.openTipId = null;
+          focusSelector = 'button[data-ds-help="toggle"]';
+        } else if (btn.hasAttribute("data-ds-tip")) {
+          const id = btn.dataset.dsTip;
+          state.openTipId = state.openTipId === id ? null : id;
+          focusSelector = `button[data-ds-tip="${id}"]`;
+        } else if (btn.hasAttribute("data-ds-step")) {
+          const val = btn.dataset.dsStep;
+          state.step = Number(val);
+          state.helpOpen = false;
+          state.openTipId = null;
+          focusSelector = `button[data-ds-step="${val}"]`;
+        } else if (btn.hasAttribute("data-ds-role")) {
+          const val = btn.dataset.dsRole;
+          state.role = val === "host" ? "host" : "member";
+          state.openTipId = null;
+          focusSelector = `button[data-ds-role="${val}"]`;
+        } else if (btn.hasAttribute("data-ds-veto")) {
+          const id = btn.dataset.dsVeto;
+          const idx = state.vetoes.indexOf(id);
+          if (idx >= 0) state.vetoes.splice(idx, 1);
+          else state.vetoes.push(id);
+          state.openTipId = null;
+          focusSelector = `button[data-ds-veto="${id}"]`;
+        } else if (btn.hasAttribute("data-ds-like")) {
+          const id = btn.dataset.dsLike;
+          const idx = state.memberLikes.indexOf(id);
+          if (idx >= 0) state.memberLikes.splice(idx, 1);
+          else state.memberLikes.push(id);
+          state.openTipId = null;
+          focusSelector = `button[data-ds-like="${id}"]`;
+        } else if (btn.hasAttribute("data-ds-pick-venue")) {
+          const id = btn.dataset.dsPickVenue;
+          state.hostPickedVenueId = state.hostPickedVenueId === id ? null : id;
+          state.openTipId = null;
+          focusSelector = `button[data-ds-pick-venue="${id}"]`;
+        } else if (btn.hasAttribute("data-ds-toggle")) {
+          const key = btn.dataset.dsToggle;
+          if (key === "dish1") state.claimedDish1 = !state.claimedDish1;
+          if (key === "dish2") state.claimedDish2 = !state.claimedDish2;
+          state.openTipId = null;
+          focusSelector = `button[data-ds-toggle="${key}"]`;
+        } else if (btn.hasAttribute("data-ds-beer")) {
+          const val = btn.dataset.dsBeer;
+          state.drinkQty = Math.max(0, Math.min(2, state.drinkQty + Number(val)));
+          state.openTipId = null;
+          focusSelector = `button[data-ds-beer="${val}"]`;
+        } else if (btn.hasAttribute("data-ds-action")) {
+          const act = btn.dataset.dsAction;
+          if (act === "toggle-paid") {
+            state.paidByMember = !state.paidByMember;
+            focusSelector = `button[data-ds-action="${act}"]`;
+          } else if (act === "toggle-confirm") {
+            state.hostConfirmed = !state.hostConfirmed;
+            focusSelector = `button[data-ds-action="${act}"]`;
+          } else if (act === "host-fill-lock") {
+            state.drinkQty = 2;
+            state.step = 2;
+            state.helpOpen = false;
+            focusSelector = 'button[data-ds-step="2"]';
+          }
+          state.openTipId = null;
+        } else {
+          return;
+        }
+
+        const lang = typeof getLang === "function" ? getLang() : "en";
+        phoneRoot.innerHTML = renderDineSyncInner(lang, state, compact);
+
+        if (e.detail === 0 && focusSelector) {
+          const nextBtn = phoneRoot.querySelector(focusSelector);
+          if (nextBtn && !nextBtn.disabled) {
+            nextBtn.focus({ preventScroll: true });
+          }
         }
       });
     });

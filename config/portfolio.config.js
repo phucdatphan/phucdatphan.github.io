@@ -50,15 +50,15 @@ window.PORTFOLIO_CONFIG = {
     about: {
       en: {
         metaTitle: "Phan Phuc Dat — IT Business Analyst & System Architecture",
-        metaDescription: "Portfolio of Phan Phuc Dat — IT Business Analyst, Digital Transformation, and FinTech System Architecture.",
+        metaDescription: "Portfolio of Phan Phuc Dat — IT Business Analyst, Digital Transformation and FinTech System Architecture.",
         overline: "About",
         heroSummary: "Pairing BABOK-aligned system specifications directly with working FinTech payment prototypes and analytical SQL pipelines.",
         heroLocation: "UEH · Ho Chi Minh City",
         greeting: "Hi there.",
         introduction: [
           "I am an Innovation and Technology graduate (**High Distinction**) from the **University of Economics Ho Chi Minh City (UEH)**, based in Vietnam.",
-          "My work sits at the intersection of [specification-driven business analysis](practice.html), FinTech payment workflows, and relational data diagnostics. Rather than treating business documentation and software engineering as separate silos, I pair BABOK-aligned specifications directly with working prototypes and analytical SQL pipelines.",
-          "This website is a quiet record of the [system architectures](works.html) I build, the [methods and tools](stack.html) I rely on, and the [field notes](notes.html) I write along the way."
+          "My work sits at the intersection of [specification-driven business analysis](practice.html), FinTech payment workflows and relational data diagnostics. Rather than treating business documentation and software engineering as separate silos, I pair BABOK-aligned specifications directly with working prototypes and analytical SQL pipelines.",
+          "This website is a quiet record of the [system architectures](works.html) I build, the [methods and tools](stack.html) I rely on and the [field notes](notes.html) I write along the way."
         ],
         introductionLinks: [
           { label: "Explore system works", href: "works.html" },
@@ -68,19 +68,19 @@ window.PORTFOLIO_CONFIG = {
         now: [
           {
             label: "Focus",
-            text: "IT Business Analysis, **Enterprise Digital Transformation**, and FinTech payment workflows."
+            text: "IT Business Analysis, **Enterprise Digital Transformation** and FinTech payment workflows."
           },
           {
             label: "Architecture",
-            text: "Modeling webhook-driven checkout lifecycles, state transition contracts, and idempotent payment guards."
+            text: "Modeling webhook-driven checkout lifecycles, state transition contracts and idempotent payment guards."
           },
           {
             label: "Diagnostics",
-            text: "Auditing multi-party settlement ledgers, conversion funnels, and payment anomaly rules in **SQL & Python**."
+            text: "Auditing multi-party settlement ledgers, conversion funnels and payment anomaly rules in **SQL & Python**."
           },
           {
             label: "Open",
-            text: "Conversations around IT Business Analysis, Product Systems, and FinTech engineering in Vietnam."
+            text: "Conversations around IT Business Analysis, Product Systems and FinTech engineering in Vietnam."
           }
         ],
         exploreTitle: "Explore",
@@ -141,7 +141,7 @@ window.PORTFOLIO_CONFIG = {
     practice: {
       en: {
         metaTitle: "Practice & Methodology — Phan Phuc Dat",
-        metaDescription: "Core IT Business Analysis directions, FinTech system invariants, and analytical methodology.",
+        metaDescription: "Core IT Business Analysis directions, FinTech system invariants and analytical methodology.",
         overline: "Practice",
         title: "Specification-driven business analysis & deterministic system design.",
         description: "Good specifications eliminate ambiguity before code is written; good data diagnostics close the loop after launch. My practice connects both ends of the software lifecycle.",
@@ -151,26 +151,26 @@ window.PORTFOLIO_CONFIG = {
             number: "I",
             title: "Specification & Domain Modeling",
             question: "How do we translate ambiguous stakeholder requirements into deterministic engineering contracts?",
-            detail: "Applying BABOK frameworks to structure stakeholder matrices, Business & Software Requirements Specifications (BRD/SRS), explicit order state machines, and Gherkin (Given-When-Then) acceptance criteria."
+            detail: "Applying BABOK frameworks to structure stakeholder matrices, Business & Software Requirements Specifications (BRD/SRS), explicit order state machines and Gherkin (Given-When-Then) acceptance criteria."
           },
           {
             number: "II",
             title: "Payment & Webhook Reliability",
             question: "What architectural invariants prevent lost orders, payload tampering, or duplicate fulfillment?",
-            detail: "Decoupling untrusted browser Redirect URLs from authoritative server-to-server IPN callbacks, backed by canonical HMAC-SHA256 verification, constant-time checks, inventory locks, and idempotency guards."
+            detail: "Decoupling untrusted browser Redirect URLs from authoritative server-to-server IPN callbacks, backed by canonical HMAC-SHA256 verification, constant-time checks, inventory locks and idempotency guards."
           },
           {
             number: "III",
             title: "Settlement Reconciliation & Risk BI",
             question: "How do post-launch SQL diagnostics uncover silent financial drift and inform product UX?",
-            detail: "Writing relational SQL pipelines (CTEs, Window Functions) and Python anomaly models to reconcile Merchant, Gateway, and Bank ledgers while isolating checkout friction and card-testing patterns."
+            detail: "Writing relational SQL pipelines (CTEs, Window Functions) and Python anomaly models to reconcile Merchant, Gateway and Bank ledgers while isolating checkout friction and card-testing patterns."
           }
         ],
         worksTitle: "Flagship System Initiative",
         methodTitle: "Working method",
         method: [
           "Every case study begins from first principles: mapping every actor's incentives and failure modes before drawing a single wireframe or endpoint.",
-          "Whenever possible, I validate specifications by building zero-dependency sandboxes, executable Postman suites, and reproducible SQLite warehouses so edge cases are observed rather than assumed."
+          "Whenever possible, I validate specifications by building zero-dependency sandboxes, executable Postman suites and reproducible SQLite warehouses so edge cases are observed rather than assumed."
         ],
         methodLinks: [
           { label: "Browse all system stages", href: "works.html" },
@@ -220,28 +220,42 @@ window.PORTFOLIO_CONFIG = {
     works: {
       en: {
         metaTitle: "System Works — Phan Phuc Dat",
-        metaDescription: "End-to-End E-Wallet Payment System architecture, UX/UAT verification, and post-launch SQL reconciliation.",
+        metaDescription: "DineSync end-to-end group dining product and the three-stage E-Wallet Payment System architecture, UX/UAT verification and SQL reconciliation.",
         overline: "Works",
-        title: "Selected system architectures & case studies.",
-        description: "A connected multi-stage FinTech payment suite progressing from core backend architecture and BABOK specs through UX/UAT quality gates to post-launch SQL settlement reconciliation.",
+        title: "Selected system architectures & product case studies.",
+        description: "End-to-end systems and product initiatives: DineSync (zero-login group dining picker, interactive self-claim bill & VietQR settlement) alongside the three-stage E-Wallet payment suite from core specification through SQL reconciliation.",
         filters: {
-          all: "All Stages",
+          all: "All Works",
+          product: "Product & UX",
           architecture: "Architecture & Spec",
           "ux-uat": "Checkout UX & UAT",
           analytics: "SQL & Risk BI"
+        },
+        groups: {
+          productTitle: "End-to-End Consumer Product",
+          productSub: "01 · Product & UX",
+          ewalletTitle: "E-Wallet Payment & Reconciliation Suite",
+          ewalletSub: "02 · Stages I – III"
         }
       },
       vi: {
         metaTitle: "Dự Án Hệ Thống — Phan Phúc Đạt",
-        metaDescription: "Chuỗi dự án Hệ thống Thanh toán Ví điện tử đầu-cuối: Kiến trúc lõi BABOK, Thiết kế UX/UAT và Phân tích đối soát SQL.",
+        metaDescription: "Sản phẩm DineSync và chuỗi dự án Hệ thống Thanh toán Ví điện tử đầu-cuối: Kiến trúc lõi, Thiết kế UX/UAT và Đối soát SQL.",
         overline: "Dự án",
-        title: "Các kiến trúc hệ thống & nghiên cứu tình huống chọn lọc.",
-        description: "Chuỗi dự án FinTech liên hoàn xuyên suốt vòng đời sản phẩm: từ đặc tả kiến trúc lõi & bảo mật (Stage I), thiết kế luồng UX & kiểm thử nghiệm thu UAT (Stage II) đến phân tích dữ liệu phễu & đối soát tài chính ba bên sau ra mắt (Stage III).",
+        title: "Các kiến trúc hệ thống & nghiên cứu sản phẩm chọn lọc.",
+        description: "Tổng hợp các dự án hệ thống và sản phẩm end-to-end: sản phẩm DineSync (chọn quán 60 giây, tự chạm hóa đơn & chốt tiền VietQR) cùng chuỗi dự án Ví điện tử từ đặc tả kiến trúc, UX/UAT đến phân tích đối soát tài chính ba bên.",
         filters: {
-          all: "Tất cả giai đoạn",
+          all: "Tất cả dự án",
+          product: "Sản phẩm & UX",
           architecture: "Kiến trúc & Đặc tả",
           "ux-uat": "Checkout UX & UAT",
           analytics: "Đối soát SQL & BI"
+        },
+        groups: {
+          productTitle: "Sản phẩm hoàn chỉnh",
+          productSub: "01 · Sản phẩm & UX",
+          ewalletTitle: "Chuỗi Hệ thống Thanh toán Ví điện tử",
+          ewalletSub: "02 · Giai đoạn I – III"
         }
       }
     },
@@ -249,9 +263,9 @@ window.PORTFOLIO_CONFIG = {
     notes: {
       en: {
         metaTitle: "Field Notes — Phan Phuc Dat",
-        metaDescription: "Bilingual notes on IT Business Analysis, FinTech payment architecture, and financial reconciliation.",
+        metaDescription: "Bilingual notes on IT Business Analysis, FinTech payment architecture and financial reconciliation.",
         overline: "Field Notes",
-        title: "Notes on specifications, payment invariants, and data.",
+        title: "Notes on specifications, payment invariants and data.",
         description: "Short essays and architectural breakdowns available in English and Vietnamese.",
         archiveTitle: "Archive"
       },
@@ -268,34 +282,34 @@ window.PORTFOLIO_CONFIG = {
     stack: {
       en: {
         metaTitle: "Stack & Tooling — Phan Phuc Dat",
-        metaDescription: "Business analysis frameworks, backend prototyping languages, analytical SQL, and product tooling.",
+        metaDescription: "Business analysis frameworks, backend prototyping languages, analytical SQL and product tooling.",
         overline: "Stack",
-        title: "Methods, languages, and working tools.",
-        description: "A curated set of analysis standards, query languages, and engineering tools used across my system specifications and prototypes.",
+        title: "Methods, languages and working tools.",
+        description: "A curated set of analysis standards, query languages and engineering tools used across my system specifications and prototypes.",
         sectionTitle: "Domains & Tooling",
         categories: [
           {
             code: "BA · Specs",
             title: "Business Analysis & Domain Modeling",
-            description: "Frameworks and notations for eliciting requirements, mapping workflows, and defining unambiguous state transitions.",
+            description: "Frameworks and notations for eliciting requirements, mapping workflows and defining unambiguous state transitions.",
             items: ["BABOK", "BRD / SRS", "Agile / Scrum", "Gherkin (Given-When-Then)", "State Machines", "BPMN Workflows", "Stakeholder Matrix"]
           },
           {
             code: "Data · SQL",
             title: "Relational Diagnostics & Analytics",
-            description: "Querying multi-table operational warehouses, modeling conversion funnels, and auditing financial settlements.",
+            description: "Querying multi-table operational warehouses, modeling conversion funnels and auditing financial settlements.",
             items: ["SQL (CTEs & Window Functions)", "SQLite", "Python", "Pandas", "NumPy", "Matplotlib", "Anomaly & Funnel EDA"]
           },
           {
             code: "Core · Dev",
             title: "Backend Prototyping & API Architecture",
-            description: "Building lightweight, deterministic sandboxes to validate webhook lifecycles, cryptographic signatures, and idempotency.",
+            description: "Building lightweight, deterministic sandboxes to validate webhook lifecycles, cryptographic signatures and idempotency.",
             items: ["Node.js", "FastAPI", "HMAC-SHA256", "REST Webhooks / IPN", "C / C++", "HTML / CSS", "JavaScript"]
           },
           {
             code: "UX · QA",
             title: "Interface Design, Verification & Collaboration",
-            description: "Wireframing interactive user journeys, executing UAT suites, and maintaining traceable engineering documentation.",
+            description: "Wireframing interactive user journeys, executing UAT suites and maintaining traceable engineering documentation.",
             items: ["Figma", "Mermaid.js", "Postman", "UAT Test Matrix", "Jira", "Airtable", "Notion", "Git & GitHub", "Google Cloud Platform", "VS Code"]
           }
         ]
@@ -339,6 +353,76 @@ window.PORTFOLIO_CONFIG = {
 
   works: [
     {
+      id: "dinesync",
+      category: "product",
+      layout: "product",
+      domain: "Product · UX · VietQR · Agile",
+      codeUrl: "https://github.com/phucdatphan/dinesync",
+      tags: ["Design Thinking", "Mobile-First UX", "BRD / SRS", "VietQR", "Agile / Scrum"],
+      en: {
+        stage: "Consumer Product",
+        status: "Sprint 1 / 4",
+        title: "DineSync — 60s Group Dining Picker, Tap-to-Claim Bill & VietQR",
+        storyHook: "\"45 minutes spent debating 'what's for lunch?' and typing a hotpot receipt by hand — for a 45,000 VND meal.\"",
+        abstract: "Zero-login mobile web room designed from everyday dining friction: join via one link, rule out dislikes in 60 seconds, let everyone tap their own dishes at the table, and settle with pre-filled VietQR.",
+        highlights: [
+          {
+            num: "01",
+            title: "60s Veto Picker",
+            text: "Flip from blank polls to 1-tap vetoes while automatically remembering spots eaten in the past 3 days."
+          },
+          {
+            num: "02",
+            title: "Self-Claim Table",
+            text: "Each person taps shared dishes or adjusts drink counts in 30 seconds instead of leaving one host to type everything."
+          },
+          {
+            num: "03",
+            title: "0 VND Drift VietQR",
+            text: "Splits shipping, VAT, and capped vouchers proportionally and shows each member a clean, pre-filled VietQR code."
+          }
+        ],
+        sprints: [
+          { id: "S0", label: "Discovery", state: "done" },
+          { id: "S1", label: "Prototype", state: "active" },
+          { id: "S2", label: "Web MVP", state: "next" },
+          { id: "S3", label: "Launch", state: "next" }
+        ],
+        ctaLabel: "Story & Interactive Demo"
+      },
+      vi: {
+        stage: "Sản phẩm tiêu dùng",
+        status: "Sprint 1 / 4",
+        title: "DineSync — Chọn Quán 60 Giây, Tự Chạm Hóa Đơn & Chốt Tiền VietQR",
+        storyHook: "\"45 phút tốn sức hỏi nhau 'Trưa nay ăn gì?' và gõ lại hóa đơn lẩu bằng tay — chỉ cho một bữa ăn 45.000đ.\"",
+        abstract: "Phòng web không cần đăng nhập giải quyết trọn bữa ăn nhóm hằng ngày: vào chung một đường link, gạt món không ăn trong 60 giây, mọi người tự chạm phần mình ngay tại bàn và quét VietQR khớp từng đồng.",
+        highlights: [
+          {
+            num: "01",
+            title: "Chọn quán 60 giây",
+            text: "Đảo từ câu hỏi mở sang gạt món né (Veto) chỉ với 1 chạm, tự nhắc các quán nhóm vừa ăn trong 3 ngày gần đây."
+          },
+          {
+            num: "02",
+            title: "Tự chạm món tại bàn",
+            text: "Tách rõ món chia chung và đồ uống đếm số lượng — ai ăn gì tự chạm trong 30 giây thay vì dồn hết cho một người gõ bill."
+          },
+          {
+            num: "03",
+            title: "Chốt VietQR khớp từng đồng",
+            text: "Phân bổ phí giao hàng, VAT và mã giảm giá theo tỷ trọng công bằng, hiện ngay mã VietQR điền sẵn số tiền cho từng người."
+          }
+        ],
+        sprints: [
+          { id: "S0", label: "Khảo sát", state: "done" },
+          { id: "S1", label: "Prototype", state: "active" },
+          { id: "S2", label: "Web MVP", state: "next" },
+          { id: "S3", label: "Ra mắt", state: "next" }
+        ],
+        ctaLabel: "Xem câu chuyện & Trải nghiệm"
+      }
+    },
+    {
       id: "stage-1",
       category: "architecture",
       domain: "Node.js · BABOK · FinTech",
@@ -348,8 +432,8 @@ window.PORTFOLIO_CONFIG = {
         stage: "Stage I",
         status: "Core & Security Spec",
         title: "E-Wallet Payment Simulator & BABOK System Specification",
-        abstract: "Dual-server Merchant and Payment Gateway sandbox paired with full BABOK documentation to model payment state integrity, cryptographic verification, and asynchronous webhook reliability.",
-        mechanism: "Decouples untrusted client Redirect URLs from authoritative server-to-server IPN callbacks, enforcing canonical HMAC-SHA256 signature verification, constant-time checks, inventory reservation locks, and idempotency guards."
+        abstract: "Dual-server Merchant and Payment Gateway sandbox paired with full BABOK documentation to model payment state integrity, cryptographic verification and asynchronous webhook reliability.",
+        mechanism: "Decouples untrusted client Redirect URLs from authoritative server-to-server IPN callbacks, enforcing canonical HMAC-SHA256 signature verification, constant-time checks, inventory reservation locks and idempotency guards."
       },
       vi: {
         stage: "Giai đoạn I",
@@ -369,7 +453,7 @@ window.PORTFOLIO_CONFIG = {
         stage: "Stage II",
         status: "Checkout UX & UAT",
         title: "Pre-Launch Checkout UX, Gherkin Stories & UAT Verification Suite",
-        abstract: "Translates core payment specifications into interactive checkout wireframes, developer-ready Agile user stories with Given-When-Then criteria, and an end-to-end UAT & Postman regression suite.",
+        abstract: "Translates core payment specifications into interactive checkout wireframes, developer-ready Agile user stories with Given-When-Then criteria and an end-to-end UAT & Postman regression suite.",
         mechanism: "Introduces active status-polling fallback (/pay/query) during gateway webhook latency so end users experience calm, deterministic checkout feedback without relaxing backend security."
       },
       vi: {
@@ -390,8 +474,8 @@ window.PORTFOLIO_CONFIG = {
         stage: "Stage III",
         status: "Settlement Recon & BI",
         title: "Post-Launch Checkout Funnel, Multi-Party Reconciliation & Anomaly BI",
-        abstract: "Relational SQLite warehouse and Python diagnostic suite auditing post-launch checkout conversion friction, three-way bank settlement discrepancies, and real-world card fraud patterns.",
-        mechanism: "Cross-joins Merchant Orders, Gateway Transaction Logs, and Bank Settlement statements via SQL CTEs and Window Functions to surface AMOUNT_MISMATCH and MISSING_IPN drift alongside anomaly rules."
+        abstract: "Relational SQLite warehouse and Python diagnostic suite auditing post-launch checkout conversion friction, three-way bank settlement discrepancies and real-world card fraud patterns.",
+        mechanism: "Cross-joins Merchant Orders, Gateway Transaction Logs and Bank Settlement statements via SQL CTEs and Window Functions to surface AMOUNT_MISMATCH and MISSING_IPN drift alongside anomaly rules."
       },
       vi: {
         stage: "Giai đoạn III",
@@ -404,12 +488,335 @@ window.PORTFOLIO_CONFIG = {
   ],
 
   dossiers: {
+    "dinesync": {
+      codeUrl: "https://github.com/phucdatphan/dinesync",
+      layout: "product",
+      en: {
+        overline: "Product Case Study · End-to-End Consumer App",
+        title: "DineSync — Group Dining & VietQR Product",
+        lead: "Born from a three-act daily loop—indecisive lunch chats, noisy hotpot tables, and awkward parking-lot transfers—DineSync turns picking, claiming dishes, and settling via VietQR into a calm 90-second shared web room with zero sign-up.",
+        meta: "Role: Product Owner & BA · Mobile Web, Zero Login · Sprint 1 / 4",
+        storySection: {
+          sectionTitle: "Origin Story & Context",
+          pill: "01 · Origin",
+          heading: "Why existing group-ordering apps fail the real meal table",
+          intro: "Rather than starting from schemas or APIs, DineSync started by observing three everyday moments where friends and coworkers lose time and patience.",
+          cards: [
+            {
+              time: "11:15 · Office Chat",
+              title: "\"Anything is fine\"",
+              text: "Twenty chat messages vanish while nobody picks a spot. Polls stay blank because choosing from scratch demands effort; ruling out one dislike takes a second."
+            },
+            {
+              time: "19:45 · Noisy Hotpot Table",
+              title: "One hand free, receipt soaked",
+              text: "GrabFood Group Order cannot split an offline hotpot bill or cross-app deals. One generous friend ends up photographing the paper receipt and typing every line alone at home."
+            },
+            {
+              time: "20:50 · Parking Lot",
+              title: "Awkward small change",
+              text: "Ten people ask for the bank number in different chat threads. Repeating \"Hey, remember the 45k transfer\" three times feels worse than covering it yourself."
+            }
+          ],
+          comparisonTitle: "How DineSync differs from familiar tools",
+          comparisonHeaders: ["Everyday Need", "DineSync", "GrabFood Group", "Zalo Poll + Sheet"],
+          comparisonRows: [
+            ["Picking a place", "60s Veto-First + 3-day cooldown memory", "Manual browsing only", "Blank poll, easily stalled"],
+            ["Where it works", "Delivery apps, street food & dine-in tables", "GrabFood orders only", "Manual typing anywhere"],
+            ["Entering items", "Everyone taps their own share in 30s", "Delivery cart items only", "1 person types entire bill"],
+            ["Transfer & follow-up", "Itemized slip + pre-filled VietQR per person", "Host still pays & collects outside", "Texting reminders by hand"]
+          ]
+        },
+        decisionsSection: {
+          sectionTitle: "Touch Design Decisions",
+          pill: "02 · Touch UX",
+          heading: "Four product bets tailored for real dining hands",
+          intro: "Every control on the phone mockup above traces directly back to physical constraints on crowded tables and busy lunch breaks.",
+          items: [
+            {
+              num: "01",
+              title: "Elimination over blank voting",
+              text: "Asking 'what do you want?' freezes a hungry group. Tapping exclusions ranks choices in 60s and avoids recent spots, while teammates can upvote favorites and Host can still tap any venue to override if #1 is full."
+            },
+            {
+              num: "02",
+              title: "Zero login, one web link",
+              text: "Forcing app downloads kills adoption at the table. Opening a link lands straight in the room; the table waits calmly before counting down so link pasting never steals seconds."
+            },
+            {
+              num: "03",
+              title: "Distinct touch patterns for shared bowls vs. cans",
+              text: "Shared hotpot dishes need a single tap to join or leave the split, while drinks need + / - steppers capped at the receipt's exact bottle count so nobody over-claims."
+            },
+            {
+              num: "04",
+              title: "Safe bill edits & high-contrast VietQR",
+              text: "Re-opening a locked bill remembers who already paid and emits delta-only transfers or refund notes, while the VietQR frame locks onto pure white even in dark mode."
+            }
+          ]
+        },
+        craftSection: {
+          sectionTitle: "Analysis & System Craft",
+          pill: "03 · Craft",
+          heading: "Simple on screen, exact underneath",
+          intro: "Keeping the table interface light only works when state transitions, fair rounding, and payment reconciliation stay rock-solid behind it.",
+          pillars: [
+            {
+              label: "Room Lifecycle",
+              title: "8 explicit stages from lobby to close",
+              text: "Tracks picking lobby, active countdown, shared ordering/claiming, bill lock, settlement confirmation, and explicit host closure."
+            },
+            {
+              label: "Rounding Fairness",
+              title: "Exact 0 VND drift across fees & vouchers",
+              text: "Rational integer math distributes VAT, shipping, and capped promo codes proportionally so member shares always sum cleanly to the receipt."
+            },
+            {
+              label: "Two-Way Confirmation",
+              title: "Member self-report + Host verification",
+              text: "Members tap once after paying; the host keeps a calm checklist and unlocks delta transfers safely if someone finds a receipt typo."
+            }
+          ],
+          artifactsTitle: "Published Specs, Diagrams & Design System on GitHub",
+          artifacts: [
+            { label: "Origin Story & Design Thinking", href: "https://github.com/phucdatphan/dinesync/blob/main/docs/01-origin-story-design-thinking.md" },
+            { label: "BRD / SRS Specification", href: "https://github.com/phucdatphan/dinesync/blob/main/docs/02-brd-srs.md" },
+            { label: "User Journey & Contexts SVG", href: "https://github.com/phucdatphan/dinesync/blob/main/docs/diagrams/01-user-journey-contexts.svg" },
+            { label: "MealRoom State Machine SVG", href: "https://github.com/phucdatphan/dinesync/blob/main/docs/diagrams/02-meal-room-state-machine.svg" },
+            { label: "Design System MASTER.md", href: "https://github.com/phucdatphan/dinesync/blob/main/design-system/dinesync/MASTER.md" }
+          ],
+          codeToggleLabel: "View the 0 VND largest-remainder allocation function",
+          codeLang: "javascript · BigInt largest-remainder allocation",
+          code: `function allocateLargestRemainder(members, grandTotal, unit = 1n) {
+  const baseRows = members.map((m) => {
+    const base = (m.exactNum / (m.exactDen * unit)) * unit;
+    const remNum = m.exactNum - base * m.exactDen;
+    return { ...m, base, remNum, remDen: m.exactDen };
+  });
+
+  const sumBase = baseRows.reduce((acc, r) => acc + r.base, 0n);
+  let k = Number((grandTotal - sumBase) / unit);
+
+  const sorted = [...baseRows].sort((a, b) => {
+    const cmpRem = b.remNum * a.remDen - a.remNum * b.remDen;
+    if (cmpRem !== 0n) return cmpRem > 0n ? 1 : -1;
+    const cmpSub = b.subNum * a.subDen - a.subNum * b.subDen;
+    if (cmpSub !== 0n) return cmpSub > 0n ? 1 : -1;
+    return a.tieHash.localeCompare(b.tieHash);
+  });
+
+  return sorted.map((r, idx) => ({
+    id: r.id,
+    finalVnd: r.base + (idx < k ? unit : 0n)
+  }));
+}`
+        },
+        roadmapSection: {
+          sectionTitle: "Incremental Agile Delivery",
+          pill: "04 · Roadmap",
+          heading: "Shipped sprint by sprint in public",
+          intro: "Every milestone pairs product craft with verifiable deliverables rather than hiding behind a single big-bang commit.",
+          sprints: [
+            {
+              tag: "Sprint 0 · v0.1.0",
+              status: "done",
+              statusLabel: "Released",
+              title: "Discovery & Specs",
+              text: "Origin story, 5 Whys, competitive positioning, BRD/SRS v1.1, 12 Gherkin user stories, and 4 physical dining contexts.",
+              href: "https://github.com/phucdatphan/dinesync/releases/tag/v0.1.0-discovery",
+              linkLabel: "View Release ↗"
+            },
+            {
+              tag: "Sprint 1 · v0.2.0",
+              status: "active",
+              statusLabel: "In Progress",
+              title: "Design & Touch Prototype",
+              text: "WCAG AA token system complete; User Journey & State Machine diagrams shipped; 3 remaining technical diagrams & 5-screen mobile prototype next."
+            },
+            {
+              tag: "Sprint 2 · v0.5.0",
+              status: "next",
+              statusLabel: "Planned",
+              title: "TDD Engine & Web MVP",
+              text: "Next.js App Router + TypeScript room sync, automated BigInt allocation test suite, and live client-side VietQR generation."
+            },
+            {
+              tag: "Sprint 3 · v1.0.0",
+              status: "next",
+              statusLabel: "Planned",
+              title: "Rolling Tab & Launch",
+              text: "Weekly lunch ledger (Min-Cash-Flow netting across days) and production Vercel release."
+            }
+          ]
+        }
+      },
+      vi: {
+        overline: "Nghiên Cứu Sản Phẩm · Ứng Dụng Tiêu Dùng Đầu-Cuối",
+        title: "DineSync — Sản Phẩm Chọn Quán 60s, Tự Chạm Hóa Đơn & VietQR",
+        lead: "Xuất phát từ vòng lặp quen thuộc hằng ngày — group chat trôi tin lúc chọn trưa, bàn lẩu ồn ào khó nhập bill và cảnh ngại nhắn đòi tiền lẻ — DineSync gom trọn quy trình từ chọn quán đến chốt tiền VietQR vào một phòng web chung không cần đăng nhập.",
+        meta: "Vai trò: Product Owner & BA · Mobile Web không đăng nhập · Sprint 1 / 4",
+        storySection: {
+          sectionTitle: "Câu chuyện khởi nguồn",
+          pill: "01 · Bối cảnh",
+          heading: "Vì sao các app đặt món nhóm hiện tại vẫn hụt hơi ngoài bàn ăn?",
+          intro: "Thay vì bắt đầu từ bảng dữ liệu hay API, DineSync đi từ 3 khoảnh khắc có thật nơi nhóm bạn và đồng nghiệp vừa tốn thời gian vừa dễ ngại với nhau.",
+          cards: [
+            {
+              time: "11:15 · Nhóm chat văn phòng",
+              title: "\"Sao cũng được\"",
+              text: "Hai chục tin nhắn trôi qua mà vẫn chưa chốt nổi quán. Khảo sát trống dễ bị bỏ qua vì nghĩ món từ đầu tốn sức, trong khi loại một món không ăn chỉ mất đúng 1 giây."
+            },
+            {
+              time: "19:45 · Bàn lẩu ồn ào",
+              title: "Một tay cầm đũa, bill giấy dính nước",
+              text: "GrabFood Nhóm không chia được hóa đơn lẩu ngoài quán hay đơn đặt qua app khác. Cuối buổi một người lại ôm tờ bill về phòng tự gõ lại từng món."
+            },
+            {
+              time: "20:50 · Bãi giữ xe",
+              title: "Ngại mở miệng đòi tiền lẻ",
+              text: "Cả nhóm hỏi số tài khoản rải rác ở 3–4 nhóm chat khác nhau. Nhắn nhắc lần thứ ba cho khoản 45.000đ thường khiến người trả trước muốn tự bỏ qua luôn cho xong."
+            }
+          ],
+          comparisonTitle: "DineSync khác gì so với những cách quen thuộc?",
+          comparisonHeaders: ["Nhu cầu thực tế", "DineSync", "GrabFood Nhóm", "Zalo Poll + Excel"],
+          comparisonRows: [
+            ["Chốt quán ăn", "Gạt món né 60 giây + tự nhớ quán mới ăn 3 ngày", "Tự lướt tìm từ đầu", "Vote mở, dễ trôi hoặc hòa"],
+            ["Bối cảnh dùng", "Cả app giao hàng, ăn quán & lẩu chia bàn", "Chỉ trong đơn GrabFood", "Tự gõ tay ở mọi nơi"],
+            ["Nhập chi tiết món", "Mỗi người tự chạm phần mình trong 30 giây", "Chỉ món từng người bấm giỏ", "1 người nhập hộ toàn bộ bill"],
+            ["Chuyển khoản & nhắc nợ", "Bảng kê riêng + mã VietQR điền sẵn từng người", "Vẫn tự ra ngoài nhắc chuyển", "Gửi STK thủ công qua chat"]
+          ]
+        },
+        decisionsSection: {
+          sectionTitle: "Quyết định thiết kế chạm",
+          pill: "02 · Tương tác",
+          heading: "Mỗi nút chạm trên điện thoại đều giải quyết một vướng mắc ngoài đời thực",
+          intro: "Bạn có thể thử trực tiếp trên khung điện thoại phía trên: từ cách lọc quán không gây ngõ cụt đến cách giữ mã QR sáng rõ giữa quán tối.",
+          items: [
+            {
+              num: "01",
+              title: "Loại trừ món ghét nhưng vẫn giữ quyền chọn linh hoạt",
+              text: "Hỏi 'ăn gì?' luôn làm nhóm chững lại. Thẻ loại trừ giúp xếp hạng gợi ý trong 60s và tránh lặp quán mới ăn 3 ngày gần đây; thành viên vẫn bấm thả tim đẩy quán, còn Host có thể chạm thẳng bất kỳ quán nào nếu quán #1 hết bàn."
+            },
+            {
+              num: "02",
+              title: "1 đường link vào thẳng — không app, không đăng nhập",
+              text: "Bắt cả bàn tải app hay tạo tài khoản là rào cản lớn nhất. Người tham gia mở link là chạm món ngay; đồng hồ chọn quán chỉ chạy sau khi đủ người vào phòng chờ để tránh mất giây khi gửi link."
+            },
+            {
+              num: "03",
+              title: "Tách tự nhiên món chia chung và đồ uống đếm lon",
+              text: "Nồi lẩu hay đĩa bò chỉ cần chạm 1 lần để vào/ra phần chia chung; còn bia hay nước ngọt có nút + / − khóa trần theo đúng tổng số lon trên hóa đơn để không ai bị tính nhầm."
+            },
+            {
+              num: "04",
+              title: "Sửa bill sau khi chốt vẫn an toàn & VietQR nền trắng sạch",
+              text: "Nếu mở khóa sửa nhầm món sau khi đã có người chuyển, hệ thống tự giữ phần đã trả để chỉ báo chuyển bù hoặc hoàn lại, đồng thời luôn giữ khung nền trắng quanh mã QR bất kể Dark Mode."
+            }
+          ]
+        },
+        craftSection: {
+          sectionTitle: "Chiều sâu nghiệp vụ & hệ thống",
+          pill: "03 · Nghiệp vụ",
+          heading: "Nhẹ nhàng ở bề mặt chạm, chặt chẽ ở phần kế toán bên dưới",
+          intro: "Để thao tác 1 chạm ngoài bàn ăn diễn ra tự nhiên mà không gây tranh cãi tiền bạc, tầng nghiệp vụ và dữ liệu bên dưới kiểm soát 3 nguyên tắc sau:",
+          pillars: [
+            {
+              label: "Vòng đời phòng",
+              title: "8 trạng thái rõ ràng từ mở phòng đến đóng sổ",
+              text: "Tách bạch lúc chờ vào phòng, đếm ngược chọn quán, giai đoạn chạm món, khóa hóa đơn, đối soát tiền về và Host xác nhận đóng phòng."
+            },
+            {
+              label: "Công bằng 0đ lệch",
+              title: "Chia tỷ trọng phí, VAT & mã giảm giá có trần",
+              text: "Toàn bộ phép tính nhân chia chạy bằng số học phân số nguyên (không dùng số thực dễ sai số lẻ) để tổng tiền mọi người luôn khớp đúng từng đồng với hóa đơn."
+            },
+            {
+              label: "Đối soát hai chiều",
+              title: "Người ăn tự báo · Host kiểm tra 1 chạm",
+              text: "Thành viên bấm 'Tôi đã chuyển khoản' ngay dưới mã VietQR; Host nhìn danh sách thu gọn theo từng người để xác nhận gọn nhẹ chỉ trong vài giây."
+            }
+          ],
+          artifactsTitle: "Tài liệu đặc tả, sơ đồ & Design System đã công bố trên GitHub",
+          artifacts: [
+            { label: "Câu chuyện & Design Thinking", href: "https://github.com/phucdatphan/dinesync/blob/main/docs/01-origin-story-design-thinking.md" },
+            { label: "Đặc tả BRD / SRS", href: "https://github.com/phucdatphan/dinesync/blob/main/docs/02-brd-srs.md" },
+            { label: "Sơ đồ User Journey (SVG)", href: "https://github.com/phucdatphan/dinesync/blob/main/docs/diagrams/01-user-journey-contexts.svg" },
+            { label: "Sơ đồ Trạng thái Phòng (SVG)", href: "https://github.com/phucdatphan/dinesync/blob/main/docs/diagrams/02-meal-room-state-machine.svg" },
+            { label: "Design System MASTER.md", href: "https://github.com/phucdatphan/dinesync/blob/main/design-system/dinesync/MASTER.md" }
+          ],
+          codeToggleLabel: "Xem hàm chia phần dư công bằng 0đ lệch (dành cho góc nhìn kỹ thuật)",
+          codeLang: "javascript · chia largest remainder bằng phân số BigInt",
+          code: `function allocateLargestRemainder(members, grandTotal, unit = 1n) {
+  const baseRows = members.map((m) => {
+    const base = (m.exactNum / (m.exactDen * unit)) * unit;
+    const remNum = m.exactNum - base * m.exactDen;
+    return { ...m, base, remNum, remDen: m.exactDen };
+  });
+
+  const sumBase = baseRows.reduce((acc, r) => acc + r.base, 0n);
+  let k = Number((grandTotal - sumBase) / unit);
+
+  const sorted = [...baseRows].sort((a, b) => {
+    const cmpRem = b.remNum * a.remDen - a.remNum * b.remDen;
+    if (cmpRem !== 0n) return cmpRem > 0n ? 1 : -1;
+    const cmpSub = b.subNum * a.subDen - a.subNum * b.subDen;
+    if (cmpSub !== 0n) return cmpSub > 0n ? 1 : -1;
+    return a.tieHash.localeCompare(b.tieHash);
+  });
+
+  return sorted.map((r, idx) => ({
+    id: r.id,
+    finalVnd: r.base + (idx < k ? unit : 0n)
+  }));
+}`
+        },
+        roadmapSection: {
+          sectionTitle: "Lộ trình phát hành theo Sprint",
+          pill: "04 · Agile",
+          heading: "Triển khai từng bước minh bạch trên GitHub",
+          intro: "Dự án được quản lý như một sản phẩm thật theo từng Sprint, công bố dần từ nghiên cứu vấn đề đến prototype và mã nguồn web hoàn chỉnh.",
+          sprints: [
+            {
+              tag: "Sprint 0 · v0.1.0",
+              status: "done",
+              statusLabel: "Đã phát hành",
+              title: "Nghiên cứu & Đặc tả",
+              text: "Origin Story, 5 Whys, so sánh đối thủ, BRD/SRS v1.1, 12 User Stories Gherkin và 4 bối cảnh bàn ăn.",
+              href: "https://github.com/phucdatphan/dinesync/releases/tag/v0.1.0-discovery",
+              linkLabel: "Xem Release ↗"
+            },
+            {
+              tag: "Sprint 1 · v0.2.0",
+              status: "active",
+              statusLabel: "Đang thực hiện",
+              title: "Design System & Prototype",
+              text: "Đã xong Design System WCAG AA và 2/5 sơ đồ hành trình + trạng thái; chuẩn bị 3 sơ đồ kỹ thuật & prototype chạm 5 màn hình."
+            },
+            {
+              tag: "Sprint 2 · v0.5.0",
+              status: "next",
+              statusLabel: "Kế hoạch",
+              title: "Core Logic & Web MVP",
+              text: "Phát triển ứng dụng web Next.js + TypeScript đồng bộ phòng thực tế, bộ kiểm thử chia tiền 0đ và sinh mã VietQR động."
+            },
+            {
+              tag: "Sprint 3 · v1.0.0",
+              status: "next",
+              statusLabel: "Kế hoạch",
+              title: "Sổ Cơm Trưa & Ra mắt",
+              text: "Bổ sung gom nợ nhiều ngày (tối thiểu số lượt chuyển khoản cả tuần) và phát hành chính thức trên Vercel."
+            }
+          ]
+        }
+      }
+    },
+
     "stage-1": {
       codeUrl: "https://github.com/phucdatphan/e-wallet-payment-simulator",
       en: {
         overline: "System Dossier · Stage I",
         title: "E-Wallet Payment Simulator & BABOK Architecture",
-        lead: "Designing a deterministic Merchant and Payment Gateway sandbox from first principles to prove payment correctness under network drops, replay retries, and payload tampering.",
+        lead: "Designing a deterministic Merchant and Payment Gateway sandbox from first principles to prove payment correctness under network drops, replay retries and payload tampering.",
         meta: "Architecture & Security · Node.js & BABOK",
         sections: [
           {
@@ -425,12 +832,12 @@ window.PORTFOLIO_CONFIG = {
           {
             heading: "BABOK Specification & State Lifecycle",
             paragraphs: [
-              "Before writing application code, the system was specified in a structured Business Analysis dossier covering stakeholder concerns across Customer, Business, Accounting, Compliance, Engineering, and Support teams, alongside explicit state machine rules:"
+              "Before writing application code, the system was specified in a structured Business Analysis dossier covering stakeholder concerns across Customer, Business, Accounting, Compliance, Engineering and Support teams, alongside explicit state machine rules:"
             ],
             bullets: [
               "Order Lifecycle State Machine: Strict unidirectional transitions from DRAFT to PENDING, resolving into terminal states SUCCESS, FAILED, or EXPIRED.",
               "Inventory Reservation Hold: Locking item stock upon checkout initiation and automatically releasing unfulfilled holds upon session expiration to prevent overselling.",
-              "Three-Layer Callback Guard: Validating cryptographic signature integrity, order amount parity, and idempotency keys prior to ledger mutation."
+              "Three-Layer Callback Guard: Validating cryptographic signature integrity, order amount parity and idempotency keys prior to ledger mutation."
             ],
             codeLang: "javascript · canonical hmac & timing-safe verification",
             code: `function verifySignature(payload, receivedSig, secretKey) {
@@ -501,7 +908,7 @@ window.PORTFOLIO_CONFIG = {
       en: {
         overline: "System Dossier · Stage II",
         title: "Pre-Launch Checkout UX, Agile Stories & UAT Suite",
-        lead: "Bridging backend payment architecture and human interaction through Figma checkout flows, deterministic Given-When-Then stories, and rigorous UAT verification.",
+        lead: "Bridging backend payment architecture and human interaction through Figma checkout flows, deterministic Given-When-Then stories and rigorous UAT verification.",
         meta: "Checkout UX & Quality Gates · Figma & Postman",
         sections: [
           {
@@ -520,9 +927,9 @@ window.PORTFOLIO_CONFIG = {
               "Every checkout screen and API edge case was decomposed into developer-ready specifications and regression tests:"
             ],
             bullets: [
-              "Interactive Wireframes: End-to-end Figma screens covering cart review, wallet selection, QR countdown timer, pending confirmation, and guided retry.",
+              "Interactive Wireframes: End-to-end Figma screens covering cart review, wallet selection, QR countdown timer, pending confirmation and guided retry.",
               "Deterministic User Stories: Structured Gherkin (Given-When-Then) acceptance criteria eliminating ambiguity across happy paths and failure recovery.",
-              "UAT & Postman Suite: Comprehensive test scenarios validating expired sessions, tampered signatures, duplicate IPN deliveries, and insufficient wallet balance."
+              "UAT & Postman Suite: Comprehensive test scenarios validating expired sessions, tampered signatures, duplicate IPN deliveries and insufficient wallet balance."
             ],
             codeLang: "gherkin · asynchronous polling acceptance criteria",
             code: `Scenario: Graceful recovery when IPN callback is delayed
@@ -577,23 +984,23 @@ window.PORTFOLIO_CONFIG = {
       en: {
         overline: "System Dossier · Stage III",
         title: "Post-Launch Funnel, Settlement Reconciliation & Anomaly BI",
-        lead: "Auditing operational health after go-live through SQL CTEs, Window Functions, multi-party ledger reconciliation, and Python payment anomaly diagnostics.",
+        lead: "Auditing operational health after go-live through SQL CTEs, Window Functions, multi-party ledger reconciliation and Python payment anomaly diagnostics.",
         meta: "SQL & Python Diagnostics · Financial Reconciliation",
         sections: [
           {
             heading: "Why Two-Way Checks Are Not Enough",
             paragraphs: [
-              "After launch, product and finance teams face two distinct questions: where are users abandoning the checkout funnel, and does every settled bank transfer match both our internal order table and the payment gateway's transaction log?"
+              "After launch, product and finance teams face two distinct questions: where are users abandoning the checkout funnel and does every settled bank transfer match both our internal order table and the payment gateway's transaction log?"
             ],
             callout: {
               title: "Three-Way Financial Reconciliation",
-              text: "Comparing Merchant Orders, Gateway Logs, and Bank Settlement statements side by side exposes silent discrepancies—such as missing webhooks on settled charges (MISSING_IPN) or net settlement mismatches (AMOUNT_MISMATCH)."
+              text: "Comparing Merchant Orders, Gateway Logs and Bank Settlement statements side by side exposes silent discrepancies—such as missing webhooks on settled charges (MISSING_IPN) or net settlement mismatches (AMOUNT_MISMATCH)."
             }
           },
           {
             heading: "Analytical Pipeline & Product Feedback Loop",
             paragraphs: [
-              "Using SQLite, analytical SQL queries, and Python exploratory scripts, post-launch telemetry is turned directly into engineering backlog items:"
+              "Using SQLite, analytical SQL queries and Python exploratory scripts, post-launch telemetry is turned directly into engineering backlog items:"
             ],
             bullets: [
               "Checkout Funnel Diagnostics: Measuring step-by-step progression from order creation to QR display and final settlement to motivate mobile deep-link UX improvements.",
@@ -682,7 +1089,7 @@ SELECT * FROM recon_audit WHERE recon_flag <> 'MATCHED';`
         meta: "Field Note 01 · Payment Systems",
         paragraphs: [
           "When integrating an E-Wallet gateway for the first time, it is tempting to update an order's status inside the Return URL handler—the page the user's browser is redirected to after paying. It feels immediate and simple during happy-path testing.",
-          "In production, however, the user's browser is an unreliable transport channel. Mobile networks drop inside elevators, users swipe apps closed the moment they see a wallet deduction notification, and query parameters in browser URLs can be inspected or replayed.",
+          "In production, however, the user's browser is an unreliable transport channel. Mobile networks drop inside elevators, users swipe apps closed the moment they see a wallet deduction notification and query parameters in browser URLs can be inspected or replayed.",
           "A resilient payment specification treats the Return URL and the Instant Payment Notification (IPN) webhook as two distinct responsibilities: the Return URL renders a calm, read-only status view for the human, while only the cryptographically signed, idempotent server-to-server IPN mutates the financial ledger."
         ]
       },
@@ -703,11 +1110,11 @@ SELECT * FROM recon_audit WHERE recon_flag <> 'MATCHED';`
       category: { en: "Business Analysis", vi: "Phân Tích Nghiệp Vụ" },
       en: {
         title: "Writing Deterministic Given-When-Then Criteria for Async Workflows",
-        summary: "How structured Gherkin scenarios bridge business analysts, frontend designers, backend engineers, and QA testers.",
+        summary: "How structured Gherkin scenarios bridge business analysts, frontend designers, backend engineers and QA testers.",
         meta: "Field Note 02 · Specification Craft",
         paragraphs: [
-          "Ambiguity rarely hides in the happy path; it hides in timeouts, duplicate retries, and out-of-order events. Prose requirements like 'the system should handle slow callbacks gracefully' leave engineers guessing what exact state transition or UI feedback is expected.",
-          "Expressing asynchronous workflows in Gherkin (Given-When-Then) forces every precondition, trigger, and observable postcondition into the open: what state the order starts in, whether stock is still locked, what polling endpoint the client invokes, and which terminal state wins if an expiration job races with a late webhook.",
+          "Ambiguity rarely hides in the happy path; it hides in timeouts, duplicate retries and out-of-order events. Prose requirements like 'the system should handle slow callbacks gracefully' leave engineers guessing what exact state transition or UI feedback is expected.",
+          "Expressing asynchronous workflows in Gherkin (Given-When-Then) forces every precondition, trigger and observable postcondition into the open: what state the order starts in, whether stock is still locked, what polling endpoint the client invokes and which terminal state wins if an expiration job races with a late webhook.",
           "When acceptance criteria are written at this level of precision, each scenario translates directly into both a developer implementation checklist and an executable UAT test case."
         ]
       },
@@ -728,12 +1135,12 @@ SELECT * FROM recon_audit WHERE recon_flag <> 'MATCHED';`
       category: { en: "Data & Finance", vi: "Dữ Liệu & Đối Soát" },
       en: {
         title: "Multi-Party Financial Settlement Reconciliation from First Principles",
-        summary: "Structuring SQL audits across Merchant databases, Gateway logs, and Bank settlement statements.",
+        summary: "Structuring SQL audits across Merchant databases, Gateway logs and Bank settlement statements.",
         meta: "Field Note 03 · Financial Data Diagnostics",
         paragraphs: [
-          "An order marked 'Paid' in an application database is a promise, not cash in the bank. Between checkout and actual bank settlement sit gateway processing logs, merchant discount fees, and daily settlement cutoff windows.",
+          "An order marked 'Paid' in an application database is a promise, not cash in the bank. Between checkout and actual bank settlement sit gateway processing logs, merchant discount fees and daily settlement cutoff windows.",
           "Two-way checks (comparing only Merchant vs. Gateway) miss settlement fee discrepancies, while comparing only Merchant vs. Bank obscures whether an anomaly originated from a dropped webhook or a gateway fee calculation rule.",
-          "Modeling a three-way SQL reconciliation pipeline—joining Merchant Orders, Gateway Logs, and Bank Settlements—allows analysts to classify every discrepancy deterministically and distinguish true defects from T+1 cutoff timing."
+          "Modeling a three-way SQL reconciliation pipeline—joining Merchant Orders, Gateway Logs and Bank Settlements—allows analysts to classify every discrepancy deterministically and distinguish true defects from T+1 cutoff timing."
         ]
       },
       vi: {
