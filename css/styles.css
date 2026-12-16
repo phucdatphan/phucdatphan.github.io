@@ -2607,7 +2607,7 @@ body.is-boot-locked {
 }
 
 .boot-splash__avatar-wrap {
-  margin-top: 20px;
+  margin-top: 16px;
   padding: 4px;
   border: 1.5px solid var(--ink);
   border-radius: 16px;
@@ -2615,8 +2615,8 @@ body.is-boot-locked {
   box-shadow: var(--pop-shadow);
 }
 .boot-splash__avatar {
-  width: 76px;
-  height: 76px;
+  width: 68px;
+  height: 68px;
   border-radius: 11px;
   object-fit: cover;
   object-position: center 15%;
@@ -2624,15 +2624,15 @@ body.is-boot-locked {
 }
 
 .boot-splash__logo {
-  margin-top: 22px;
+  margin-top: 16px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 .brand-mark--splash {
-  width: clamp(78px, 14vw, 108px);
+  width: clamp(72px, 12vw, 88px);
   height: auto;
-  aspect-ratio: 56 / 40;
+  aspect-ratio: 55 / 31;
 }
 .brand-mark--splash .brand-mark__echo {
   animation: boot-logo-echo 560ms var(--ease-out) 160ms both;
@@ -2649,9 +2649,9 @@ body.is-boot-locked {
 }
 
 .boot-splash__role {
-  margin-top: 10px;
+  margin-top: 12px;
   font-family: var(--sans);
-  font-size: clamp(14.5px, 1.8vw, 17px);
+  font-size: clamp(14px, 1.7vw, 16px);
   font-weight: 500;
   line-height: 1.5;
   color: var(--ink-2);
@@ -2663,7 +2663,7 @@ body.is-boot-locked {
   align-items: center;
   justify-content: center;
   gap: 8px 18px;
-  margin-top: 18px;
+  margin-top: 14px;
   font-family: var(--mono);
   font-size: 11.5px;
   font-weight: 600;
@@ -2686,9 +2686,9 @@ body.is-boot-locked {
 
 .boot-splash__track {
   position: relative;
-  width: min(220px, 64%);
+  width: min(200px, 60%);
   height: 3px;
-  margin-top: 28px;
+  margin-top: 22px;
   border-radius: 99px;
   background: var(--line-strong);
   overflow: hidden;
@@ -2703,7 +2703,7 @@ body.is-boot-locked {
 }
 
 .boot-splash__skip {
-  margin-top: 18px;
+  margin-top: 14px;
   padding: 6px 14px;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
@@ -2812,7 +2812,8 @@ input:focus-visible {
 }
 
 @media (max-width: 640px) {
-  .boot-splash__avatar { width: 64px; height: 64px; }
+  .boot-splash__avatar { width: 58px; height: 58px; }
+  .brand-mark--splash { width: clamp(68px, 18vw, 84px); height: auto; }
   .notes-pager {
     padding: 10px 12px;
     gap: 8px;
@@ -2827,7 +2828,7 @@ input:focus-visible {
 }
 
 @media (max-width: 600px) {
-  .brand-mark { width: 40px; height: 28px; }
+  .brand .brand-mark { width: 40px; height: 28px; }
   .stage-head { padding: 10px; gap: 8px; }
   .stage-hud {
     display: grid;

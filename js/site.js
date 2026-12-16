@@ -23,10 +23,10 @@
   const pdGlyphPath =
     "M 4 7 H 14.2 C 18.6 7 21.2 9.8 21.2 14.0 C 21.2 18.2 18.6 21.0 14.2 21.0 H 9.0 V 33 H 4 Z M 9.0 11.6 V 16.4 H 13.8 C 15.5 16.4 16.4 15.5 16.4 14.0 C 16.4 12.5 15.5 11.6 13.8 11.6 Z M 24 7 H 32.0 C 38.6 7 42.2 12.2 42.2 20.0 C 42.2 27.8 38.6 33.0 32.0 33.0 H 24 Z M 29.0 11.8 V 28.2 H 31.8 C 35.4 28.2 37.2 25.0 37.2 20.0 C 37.2 15.0 35.4 11.8 31.8 11.8 Z";
 
-  function renderBrandMarkSvg(extraClass = "") {
+  function renderBrandMarkSvg(extraClass = "", viewBox = "0 0 56 40") {
     const cls = extraClass ? `brand-mark ${extraClass}` : "brand-mark";
     return (
-      `<svg class="${cls}" viewBox="0 0 56 40" width="44" height="31" fill="none" aria-hidden="true">` +
+      `<svg class="${cls}" viewBox="${viewBox}" width="44" height="31" fill="none" aria-hidden="true">` +
       `<path class="brand-mark__echo" fill-rule="evenodd" clip-rule="evenodd" d="${pdGlyphPath}"/>` +
       `<path class="brand-mark__glyph" fill-rule="evenodd" clip-rule="evenodd" d="${pdGlyphPath}"/>` +
       `<circle class="brand-mark__dot" cx="48.5" cy="29.5" r="3.5"/>` +
@@ -2298,7 +2298,7 @@
         <div class="boot-splash__avatar-wrap">
           <img class="boot-splash__avatar" src="${escapeHTML(config.site.profileImage)}" width="76" height="76" alt="${escapeHTML(config.site.name)}">
         </div>
-        <div class="boot-splash__logo" role="img" aria-label="${escapeHTML(config.site.name)}">${renderBrandMarkSvg("brand-mark--splash")}</div>
+        <div class="boot-splash__logo" role="img" aria-label="${escapeHTML(config.site.name)}">${renderBrandMarkSvg("brand-mark--splash", "-2 6 55 31")}</div>
         <div class="boot-splash__role">${escapeHTML(roleText)}</div>
         <div class="boot-splash__pillars">
           ${pillars
