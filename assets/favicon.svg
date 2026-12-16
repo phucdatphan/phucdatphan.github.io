@@ -1,7 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect x="4" y="4" width="54" height="54" rx="13" fill="#1d1b18"/>
-  <rect x="2" y="2" width="54" height="54" rx="13" fill="#f9f2e8" stroke="#1d1b18" stroke-width="2.5"/>
-  <rect x="9" y="34" width="40" height="10" rx="3" fill="#cfe3b2"/>
-  <text x="29" y="39" text-anchor="middle" fill="#1d1b18" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="22" font-weight="800" letter-spacing="-1">PD</text>
-  <circle cx="46" cy="13" r="4" fill="#e7ddf5" stroke="#1d1b18" stroke-width="1.6"/>
+  <style>
+    .fav-drop { fill: #1d1b18; }
+    .fav-card { fill: #f9f2e8; stroke: #1d1b18; }
+    .fav-glyph { fill: #1d1b18; }
+    .fav-dot { fill: #b2d491; }
+    @media (prefers-color-scheme: dark) {
+      .fav-drop { fill: #050403; }
+      .fav-card { fill: #28241f; stroke: #efe6d6; }
+      .fav-glyph { fill: #efe6d6; }
+      .fav-dot { fill: #689e62; }
+    }
+  </style>
+  <rect class="fav-drop" x="6" y="6" width="52" height="52" rx="13"/>
+  <rect class="fav-card" x="3" y="3" width="52" height="52" rx="13" stroke-width="2.5"/>
+  <g transform="translate(7.72, 13.8) scale(0.76)">
+    <path class="fav-glyph" fill-rule="evenodd" clip-rule="evenodd" d="M 4 7 H 14.2 C 18.6 7 21.2 9.8 21.2 14.0 C 21.2 18.2 18.6 21.0 14.2 21.0 H 9.0 V 33 H 4 Z M 9.0 11.6 V 16.4 H 13.8 C 15.5 16.4 16.4 15.5 16.4 14.0 C 16.4 12.5 15.5 11.6 13.8 11.6 Z M 24 7 H 32.0 C 38.6 7 42.2 12.2 42.2 20.0 C 42.2 27.8 38.6 33.0 32.0 33.0 H 24 Z M 29.0 11.8 V 28.2 H 31.8 C 35.4 28.2 37.2 25.0 37.2 20.0 C 37.2 15.0 35.4 11.8 31.8 11.8 Z"/>
+    <circle class="fav-dot" cx="48.5" cy="29.5" r="4"/>
+  </g>
 </svg>

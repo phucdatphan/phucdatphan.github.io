@@ -14,6 +14,22 @@
   const moonIcon =
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 0 1 11.2 3a6.8 6.8 0 1 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
 
+  const calendarIcon =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
+
+  const clockIcon =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+
+  const pdGlyphPath =
+    "M 4 7 H 14.2 C 18.6 7 21.2 9.8 21.2 14.0 C 21.2 18.2 18.6 21.0 14.2 21.0 H 9.0 V 33 H 4 Z M 9.0 11.6 V 16.4 H 13.8 C 15.5 16.4 16.4 15.5 16.4 14.0 C 16.4 12.5 15.5 11.6 13.8 11.6 Z M 24 7 H 32.0 C 38.6 7 42.2 12.2 42.2 20.0 C 42.2 27.8 38.6 33.0 32.0 33.0 H 24 Z M 29.0 11.8 V 28.2 H 31.8 C 35.4 28.2 37.2 25.0 37.2 20.0 C 37.2 15.0 35.4 11.8 31.8 11.8 Z";
+
+  const brandLogoMark =
+    `<svg class="brand-mark" viewBox="0 0 56 40" width="44" height="31" fill="none" aria-hidden="true">` +
+    `<path class="brand-mark__echo" fill-rule="evenodd" clip-rule="evenodd" d="${pdGlyphPath}"/>` +
+    `<path class="brand-mark__glyph" fill-rule="evenodd" clip-rule="evenodd" d="${pdGlyphPath}"/>` +
+    `<circle class="brand-mark__dot" cx="48.5" cy="29.5" r="3.5"/>` +
+    `</svg>`;
+
   function escapeHTML(str) {
     return String(str ?? "")
       .replace(/&/g, "&amp;")
@@ -25,6 +41,7 @@
   function richText(str) {
     let out = escapeHTML(str);
     out = out.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
     out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
     return out;
   }
@@ -266,6 +283,60 @@
       })
       .join("");
 
+    const experienceHtml = (page.experience || [])
+      .map(
+        (exp) => `
+        <article class="exp-item">
+          <div class="exp-head">
+            <div>
+              <h3>${escapeHTML(exp.org)}</h3>
+              <p class="exp-role">
+                <span>${escapeHTML(exp.role)}</span>
+                ${exp.employmentType ? `<span class="exp-type">${escapeHTML(exp.employmentType)}</span>` : ""}
+              </p>
+            </div>
+            <span class="exp-period">${escapeHTML(exp.period)} · ${escapeHTML(exp.location)}</span>
+          </div>
+          <ul class="exp-bullets">
+            ${(exp.bullets || []).map((b) => `<li>${richText(b)}</li>`).join("")}
+          </ul>
+        </article>`
+      )
+      .join("");
+
+    const educationHtml = (page.education || [])
+      .map(
+        (edu) => `
+        <article class="edu-card ${edu.primary ? "is-primary" : ""}">
+          <div class="edu-head">
+            <h3>${escapeHTML(edu.school)}</h3>
+            <span class="exp-period">${escapeHTML(edu.period)} · ${escapeHTML(edu.location)}</span>
+          </div>
+          <p class="edu-degree">${escapeHTML(edu.degree)}</p>
+          ${edu.badge ? `<span class="edu-badge">${escapeHTML(edu.badge)}</span>` : ""}
+          ${
+            edu.coursework?.length
+              ? `<div class="tag-list edu-tags">${edu.coursework.map((c) => `<span class="tag-badge">${escapeHTML(c)}</span>`).join("")}</div>`
+              : ""
+          }
+        </article>`
+      )
+      .join("");
+
+    const credentialsHtml = (page.credentials || [])
+      .map(
+        (cred) => `
+        <article class="cred-card">
+          <div class="cred-head">
+            <h4>${escapeHTML(cred.title)}</h4>
+            <span class="cred-date">${escapeHTML(cred.date)}</span>
+          </div>
+          <p class="cred-issuer">${escapeHTML(cred.issuer)}</p>
+          <p class="cred-summary">${escapeHTML(cred.summary)}</p>
+        </article>`
+      )
+      .join("");
+
     return `
       <section class="intro-sheet">
         <div class="intro-main">
@@ -302,18 +373,42 @@
         <div class="now-grid">${nowRows}</div>
       </section>
 
+      <section class="paper-sheet">
+        <div class="section-head">
+          <h2>${escapeHTML(page.experienceTitle || "Experience")}</h2>
+          <span class="section-count">03 · ${(page.experience || []).length} ${lang === "vi" ? "vị trí" : "roles"}</span>
+        </div>
+        <div class="exp-timeline">${experienceHtml}</div>
+      </section>
+
+      <section class="paper-sheet">
+        <div class="section-head">
+          <h2>${escapeHTML(page.educationTitle || "Education")}</h2>
+          <span class="section-count">04 · ${lang === "vi" ? `UEH · ${(page.credentials || []).length} chứng chỉ` : `UEH · ${(page.credentials || []).length} credentials`}</span>
+        </div>
+        <div class="edu-grid">${educationHtml}</div>
+        ${
+          credentialsHtml
+            ? `<div class="cred-block">
+                <h3 class="cred-label">${escapeHTML(page.credentialsTitle || "Certifications & Awards")}</h3>
+                <div class="cred-grid">${credentialsHtml}</div>
+              </div>`
+            : ""
+        }
+      </section>
+
       <div class="about-split">
         <section class="paper-sheet">
           <div class="section-head">
             <h2>${escapeHTML(page.exploreTitle)}</h2>
-            <span class="section-count">03 · ⌘K</span>
+            <span class="section-count">05 · ⌘K</span>
           </div>
           <p class="prose">${richText(page.explore)}</p>
         </section>
         <section class="paper-sheet">
           <div class="section-head">
             <h2>${escapeHTML(page.reachTitle)}</h2>
-            <span class="section-count">04 · ${lang === "vi" ? "Trực tiếp" : "Direct"}</span>
+            <span class="section-count">06 · ${lang === "vi" ? "Trực tiếp" : "Direct"}</span>
           </div>
           ${renderLinks(page.reachLinks, true)}
         </section>
@@ -412,50 +507,208 @@
       <div data-site-footer></div>`;
   }
 
-  function renderNotes() {
-    const lang = getLang();
-    const page = config.pages.notes[lang] || config.pages.notes.en;
-    document.title = page.metaTitle;
+  const NOTES_PER_PAGE = 5;
+  const EN_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-    const list = (config.notes || [])
-      .map((n) => {
+  function formatNoteDate(iso, lang) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || "").trim());
+    if (!m) return "";
+    const [, yyyy, mm, dd] = m;
+    if (lang === "vi") return `${dd}/${mm}/${yyyy}`;
+    const mon = EN_MONTHS[Number(mm) - 1] || mm;
+    return `${mon} ${Number(dd)}, ${yyyy}`;
+  }
+
+  function estimateReadMinutes(doc, lang) {
+    if (!doc) return 1;
+    const parts = [...(doc.paragraphs || [])];
+    for (const s of doc.sections || []) {
+      if (s.heading) parts.push(s.heading);
+      parts.push(...(s.paragraphs || []), ...(s.bullets || []));
+      if (s.callout?.title) parts.push(s.callout.title);
+      if (s.callout?.text) parts.push(s.callout.text);
+      if (s.table) {
+        parts.push(...(s.table.headers || []));
+        for (const r of s.table.rows || []) parts.push(...r);
+      }
+    }
+    const words = parts.join(" ").trim().split(/\s+/).filter(Boolean).length;
+    const wpm = lang === "vi" ? 200 : 180;
+    return Math.max(1, Math.ceil(words / wpm));
+  }
+
+  function formatReadTime(doc, lang) {
+    const mins = estimateReadMinutes(doc, lang);
+    return lang === "vi" ? `${mins} phút đọc` : `${mins} min read`;
+  }
+
+  function getNoteFormat(n) {
+    return n?.format === "blog" ? "blog" : "note";
+  }
+
+  function getNoteFormatLabel(format, lang) {
+    if (format === "blog") return "Blog";
+    return lang === "vi" ? "Ghi chép" : "Field Note";
+  }
+
+  function formatNotesSectionCount(filter, total, lang) {
+    const padded = String(total).padStart(2, "0");
+    if (filter === "blog") return `01 · ${padded} blog`;
+    if (filter === "note") return `01 · ${padded} ${lang === "vi" ? "ghi chép" : "notes"}`;
+    return `01 · ${padded} ${lang === "vi" ? "bài viết" : "essays"}`;
+  }
+
+  function getNotesPageState(requestedPage, requestedFilter) {
+    const rawFilter =
+      requestedFilter != null
+        ? String(requestedFilter)
+        : String(new URLSearchParams(window.location.search).get("type") || "all");
+    const filter = rawFilter === "blog" || rawFilter === "note" ? rawFilter : "all";
+
+    const indexedNotes = (config.notes || []).map((note, globalIdx) => ({ note, globalIdx }));
+    const filtered =
+      filter === "all"
+        ? indexedNotes
+        : indexedNotes.filter((item) => getNoteFormat(item.note) === filter);
+
+    const total = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(total / NOTES_PER_PAGE));
+    const rawPage =
+      requestedPage != null
+        ? Number(requestedPage)
+        : Number(new URLSearchParams(window.location.search).get("page") || 1);
+    const page = Number.isFinite(rawPage)
+      ? Math.min(Math.max(Math.trunc(rawPage), 1), totalPages)
+      : 1;
+    const startIdx = (page - 1) * NOTES_PER_PAGE;
+    const slice = filtered.slice(startIdx, startIdx + NOTES_PER_PAGE);
+    const endIdx = startIdx + slice.length;
+    return { filter, total, totalPages, page, startIdx, endIdx, slice };
+  }
+
+  function buildNotesPager(state, lang, position) {
+    if (state.totalPages <= 1) return "";
+    const fromStr = String(state.startIdx + 1).padStart(2, "0");
+    const toStr = String(state.endIdx).padStart(2, "0");
+    const totalStr = String(state.total).padStart(2, "0");
+    const metaText =
+      lang === "vi"
+        ? `Trang ${state.page} / ${state.totalPages} · ${fromStr}–${toStr} / ${totalStr}`
+        : `Page ${state.page} / ${state.totalPages} · ${fromStr}–${toStr} of ${totalStr}`;
+
+    const pageBtns = [];
+    for (let p = 1; p <= state.totalPages; p += 1) {
+      const active = p === state.page;
+      pageBtns.push(
+        `<button class="notes-pager__btn notes-pager__btn--num${active ? " is-active" : ""}" type="button" data-notes-page="${p}" data-pager-pos="${position}"${active ? ' aria-current="page"' : ""}>${p}</button>`
+      );
+    }
+
+    return `
+      <nav class="notes-pager notes-pager--${position}" aria-label="${lang === "vi" ? "Phân trang danh mục bài viết" : "Field notes pagination"}">
+        <span class="notes-pager__meta">${escapeHTML(metaText)}</span>
+        <div class="notes-pager__controls">
+          <button class="notes-pager__btn" type="button" data-notes-page="${state.page - 1}" data-pager-pos="${position}"${state.page <= 1 ? " disabled" : ""}>${lang === "vi" ? "← Trước" : "← Prev"}</button>
+          ${pageBtns.join("")}
+          <button class="notes-pager__btn" type="button" data-notes-page="${state.page + 1}" data-pager-pos="${position}"${state.page >= state.totalPages ? " disabled" : ""}>${lang === "vi" ? "Tiếp →" : "Next →"}</button>
+        </div>
+      </nav>`;
+  }
+
+  function renderNotesArchiveBody(requestedPage, lang, requestedFilter) {
+    const state = getNotesPageState(requestedPage, requestedFilter);
+    const tones = ["green", "violet", "sand", "mint"];
+    const list = state.slice
+      .map(({ note: n, globalIdx }) => {
         const localized = n[lang] || n.en;
+        const fmt = getNoteFormat(n);
+        const fmtLabel = getNoteFormatLabel(fmt, lang);
+        const tone = tones[globalIdx % tones.length];
+        const dateText = formatNoteDate(n.publishedAt, lang);
+        const readTimeText = formatReadTime(localized, lang);
+        const ctaText =
+          fmt === "blog"
+            ? lang === "vi"
+              ? "Đọc bài blog"
+              : "Read blog"
+            : lang === "vi"
+              ? "Đọc ghi chép"
+              : "Read note";
         return `
           <article class="note-card">
-            <span class="note-num">${escapeHTML(n.number)}</span>
+            <span class="note-num note-num--${tone}">${escapeHTML(n.number)}</span>
             <div>
-              <small>${escapeHTML(pick(n.category, lang))}</small>
+              <div class="note-card__top">
+                <div class="note-card__eyebrow">
+                  <span class="note-format-badge is-${fmt}">${escapeHTML(fmtLabel)}</span>
+                  <small>${escapeHTML(pick(n.category, lang))}</small>
+                </div>
+                <span class="note-card__meta">
+                  ${dateText ? `<time datetime="${escapeHTML(n.publishedAt)}">${escapeHTML(dateText)}</time><span aria-hidden="true">·</span>` : ""}
+                  <span>${escapeHTML(readTimeText)}</span>
+                </span>
+              </div>
               <a href="note.html?id=${encodeURIComponent(n.id)}">
                 <h3>${escapeHTML(localized.title)}</h3>
               </a>
               <p>${escapeHTML(localized.summary)}</p>
               <a class="btn-ghost" href="note.html?id=${encodeURIComponent(n.id)}">
-                ${lang === "vi" ? "Đọc bài viết" : "Read note"} ${arrow}
+                ${ctaText} ${arrow}
               </a>
             </div>
           </article>`;
       })
       .join("");
 
+    return `
+      ${buildNotesPager(state, lang, "top")}
+      <div class="notes-grid">${list}</div>
+      ${buildNotesPager(state, lang, "bottom")}`;
+  }
+
+  function renderNotes() {
+    const lang = getLang();
+    const page = config.pages.notes[lang] || config.pages.notes.en;
+    document.title = page.metaTitle;
+
+    const allNotes = config.notes || [];
+    const allCount = allNotes.length;
+    const blogCount = allNotes.filter((n) => getNoteFormat(n) === "blog").length;
+    const noteCount = allCount - blogCount;
+    const initialState = getNotesPageState(null, null);
+    const f = page.filters || {};
+
     const pills =
       lang === "vi"
         ? [
-            { label: `${config.notes.length} bài viết`, tone: "violet" },
+            { label: `${blogCount} Blog · ${noteCount} Ghi chép`, tone: "violet" },
             { label: "Song ngữ EN / VI", tone: "mint" }
           ]
         : [
-            { label: `${config.notes.length} essays`, tone: "violet" },
+            { label: `${blogCount} Blog · ${noteCount} Notes`, tone: "violet" },
             { label: "Bilingual EN / VI", tone: "mint" }
           ];
 
+    const filterBtns = [
+      { key: "all", label: `${f.all || (lang === "vi" ? "Tất cả" : "All Writing")} (${allCount})` },
+      { key: "blog", label: `${f.blog || (lang === "vi" ? "Blog chuyên sâu" : "Blog Essays")} (${blogCount})` },
+      { key: "note", label: `${f.note || (lang === "vi" ? "Ghi chép ngắn" : "Field Notes")} (${noteCount})` }
+    ]
+      .map((btn) => {
+        const active = initialState.filter === btn.key;
+        return `<button class="filter-pill${active ? " is-active" : ""}" data-notes-filter="${btn.key}" type="button" role="tab" aria-selected="${active}">${escapeHTML(btn.label)}</button>`;
+      })
+      .join("");
+
     return `
       ${renderPageIntro(page, pills)}
-      <section class="paper-sheet">
+      <section class="paper-sheet" id="notesArchive">
         <div class="section-head">
           <h2>${escapeHTML(page.archiveTitle || (lang === "vi" ? "Danh mục bài viết" : "Archive"))}</h2>
-          <span class="section-count">01 · 0${config.notes.length} ${lang === "vi" ? "bài viết" : "essays"}</span>
+          <span class="section-count" id="notesSectionCount">${escapeHTML(formatNotesSectionCount(initialState.filter, initialState.total, lang))}</span>
         </div>
-        <div class="notes-grid">${list}</div>
+        <div class="filter-bar notes-filter-bar" role="tablist" aria-label="${lang === "vi" ? "Lọc dạng bài viết" : "Filter writing format"}">${filterBtns}</div>
+        <div id="notesArchiveMount">${renderNotesArchiveBody(initialState.page, lang, initialState.filter)}</div>
       </section>
       <div data-site-footer></div>`;
   }
@@ -774,10 +1027,118 @@
     const prev = notes[idx - 1] || null;
     const next = notes[idx + 1] || null;
 
+    const leadParagraphsHtml = (doc.paragraphs || [])
+      .map((p) => `<p>${richText(p)}</p>`)
+      .join("");
+
+    const tocItems = [];
+    const sectionsHtml = (doc.sections || [])
+      .map((sec, sIdx) => {
+        const secNum = String(sIdx + 1).padStart(2, "0");
+        const secId = `sec-${secNum}`;
+        if (sec.heading) {
+          tocItems.push({ id: secId, num: secNum, label: sec.heading });
+        }
+        const headingHtml = sec.heading
+          ? `<div class="section-head section-head--article" id="${secId}"><h2>${escapeHTML(sec.heading)}</h2><span class="section-count">${secNum}</span></div>`
+          : "";
+        const parasHtml = (sec.paragraphs || []).map((p) => `<p>${richText(p)}</p>`).join("");
+        const bulletsHtml = sec.bullets?.length
+          ? `<ul>${sec.bullets.map((b) => `<li>${richText(b)}</li>`).join("")}</ul>`
+          : "";
+        const calloutHtml = sec.callout
+          ? `<div class="callout">
+              <div class="callout-header">
+                <span class="callout-badge" aria-hidden="true">✦</span>
+                <span>${escapeHTML(sec.callout.title)}</span>
+              </div>
+              <p>${richText(sec.callout.text)}</p>
+            </div>`
+          : "";
+        const tableHtml = sec.table
+          ? `<div class="compare-table-wrap note-table-wrap">
+              <table class="compare-table">
+                <thead>
+                  <tr>${(sec.table.headers || []).map((h) => `<th>${escapeHTML(h)}</th>`).join("")}</tr>
+                </thead>
+                <tbody>
+                  ${(sec.table.rows || [])
+                    .map(
+                      (row) =>
+                        `<tr>${row.map((cell) => `<td>${richText(cell)}</td>`).join("")}</tr>`
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>`
+          : "";
+        return `${headingHtml}${parasHtml}${calloutHtml}${bulletsHtml}${tableHtml}`;
+      })
+      .join("");
+
+    const relatedHtml = note.relatedWork
+      ? `<div class="note-related">
+          <span>${lang === "vi" ? "Dự án liên quan" : "Related Dossier"}</span>
+          <a class="btn-ghost" href="${escapeHTML(note.relatedWork.href)}">${escapeHTML(pick(note.relatedWork.label, lang))} ${arrow}</a>
+        </div>`
+      : "";
+
+    const safeRefs = (doc.references || []).filter(
+      (r) => typeof r?.href === "string" && r.href.startsWith("https://")
+    );
+    const refsHtml = safeRefs.length
+      ? `<section class="note-refs" id="note-refs">
+          <h3 class="note-refs__title">${lang === "vi" ? "Nguồn tham khảo" : "References"}</h3>
+          <ul>
+            ${safeRefs
+              .map(
+                (r) =>
+                  `<li><a href="${escapeHTML(r.href)}" target="_blank" rel="noreferrer">${escapeHTML(r.label)}</a></li>`
+              )
+              .join("")}
+          </ul>
+        </section>`
+      : "";
+
+    const fmt = getNoteFormat(note);
+    const fmtLabel = getNoteFormatLabel(fmt, lang);
+    const fmtTone = fmt === "blog" ? "green" : "violet";
+
+    if (fmt === "blog" && tocItems.length >= 2 && safeRefs.length > 0) {
+      tocItems.push({
+        id: "note-refs",
+        num: String(tocItems.length + 1).padStart(2, "0"),
+        label: lang === "vi" ? "Nguồn tham khảo" : "References"
+      });
+    }
+
+    const tocHtml =
+      fmt === "blog" && (doc.sections || []).length >= 2 && tocItems.length
+        ? `<nav class="article-toc" aria-label="${lang === "vi" ? "Mục lục bài viết" : "On this page"}">
+            <div class="article-toc__head">
+              <span class="article-toc__title">${lang === "vi" ? "Mục lục bài viết" : "On this page"}</span>
+              <span class="section-count">${String(tocItems.length).padStart(2, "0")} ${lang === "vi" ? "mục" : "parts"}</span>
+            </div>
+            <ul class="article-toc__list">
+              ${tocItems
+                .map(
+                  (item) =>
+                    `<li><a href="#${item.id}"><span class="article-toc__num">${escapeHTML(item.num)}</span><span>${escapeHTML(item.label)}</span></a></li>`
+                )
+                .join("")}
+            </ul>
+          </nav>`
+        : "";
+
+    const backPage = Math.floor(idx / NOTES_PER_PAGE) + 1;
+    const backHref = backPage > 1 ? `notes.html?page=${backPage}` : "notes.html";
+    const dateText = formatNoteDate(note.publishedAt, lang);
+    const readTimeText = formatReadTime(doc, lang);
+
     return `
       <div class="article-toolbar">
-        <a class="btn-ghost" href="notes.html">← ${lang === "vi" ? "Quay lại ghi chép" : "Back to notes"}</a>
-        <span class="meta-pill meta-pill--violet">#${escapeHTML(note.number)}</span>
+        <a class="btn-ghost" href="${backHref}">← ${lang === "vi" ? "Quay lại danh mục" : "Back to archive"}</a>
+        <span class="meta-pill meta-pill--${fmtTone}">${escapeHTML(fmtLabel.toUpperCase())} · #${escapeHTML(note.number)}</span>
       </div>
       <article class="article-sheet">
         <header class="article-header">
@@ -785,12 +1146,23 @@
           <h1>${escapeHTML(doc.title)}</h1>
           <p class="article-lead">${escapeHTML(doc.summary)}</p>
           <div class="article-meta">
-            <span class="article-meta-label">${escapeHTML(doc.meta)}</span>
-            <span class="article-meta-label">${escapeHTML(config.site.name)}</span>
+            <span class="article-meta-label">${escapeHTML(doc.meta)} · ${escapeHTML(config.site.name)}</span>
+            <div class="article-meta-chips">
+              ${
+                dateText
+                  ? `<span class="article-meta-chip">${calendarIcon}<time datetime="${escapeHTML(note.publishedAt)}">${lang === "vi" ? "Đăng ngày " : "Published "}${escapeHTML(dateText)}</time></span>`
+                  : ""
+              }
+              <span class="article-meta-chip">${clockIcon}<span>${escapeHTML(readTimeText)}</span></span>
+            </div>
           </div>
         </header>
         <div class="article-body">
-          ${(doc.paragraphs || []).map((p) => `<p>${escapeHTML(p)}</p>`).join("")}
+          ${tocHtml}
+          ${leadParagraphsHtml}
+          ${sectionsHtml}
+          ${relatedHtml}
+          ${refsHtml}
         </div>
         <nav class="article-neighbors" aria-label="Note navigation">
           ${
@@ -822,11 +1194,12 @@
       .join("");
 
     const searchLabel = lang === "vi" ? "Tìm dự án & ghi chép…" : "Search works & notes…";
+    const homeLabel = lang === "vi" ? `${config.site.shortName} — Trang chủ` : `${config.site.shortName} — Home`;
 
     return `
       <header class="site-header" id="siteHeader">
         <div class="header-inner">
-          <a class="brand" href="index.html">${escapeHTML(config.site.shortName)}</a>
+          <a class="brand" href="index.html" aria-label="${escapeHTML(homeLabel)}" title="${escapeHTML(homeLabel)}">${brandLogoMark}</a>
           <nav class="main-nav" id="main-nav" aria-label="Main navigation">${links}</nav>
           <div class="header-tools">
             <button class="search-trigger" type="button" data-open-search aria-label="${escapeHTML(searchLabel)}">
@@ -955,18 +1328,32 @@
     });
     groups.push({ label: lang === "vi" ? "Hồ sơ hệ thống" : "System Dossiers", items: workItems });
 
+    const extractNoteSectionsText = (doc) =>
+      (doc?.sections || [])
+        .map((s) =>
+          [
+            s.heading || "",
+            ...(s.paragraphs || []),
+            ...(s.bullets || []),
+            s.callout?.title || "",
+            s.callout?.text || ""
+          ].join(" ")
+        )
+        .join(" ");
+
     const noteItems = (config.notes || []).map((n) => {
       const loc = n[lang] || n.en;
-      const bodyText = `${(n.en?.paragraphs || []).join(" ")} ${(n.vi?.paragraphs || []).join(" ")}`;
+      const fmt = getNoteFormat(n);
+      const bodyText = `${(n.en?.paragraphs || []).join(" ")} ${(n.vi?.paragraphs || []).join(" ")} ${extractNoteSectionsText(n.en)} ${extractNoteSectionsText(n.vi)}`;
       return {
         title: loc.title,
         sub: pick(n.category, lang),
-        tag: `#${n.number}`,
+        tag: fmt === "blog" ? `Blog #${n.number}` : `#${n.number}`,
         href: `note.html?id=${encodeURIComponent(n.id)}`,
-        haystack: `${n.en?.title || ""} ${n.vi?.title || ""} ${loc.summary} ${pick(n.category, lang)} ${bodyText}`.toLowerCase()
+        haystack: `${fmt === "blog" ? "blog " : "note "}${n.en?.title || ""} ${n.vi?.title || ""} ${loc.summary} ${pick(n.category, lang)} ${bodyText}`.toLowerCase()
       };
     });
-    groups.push({ label: lang === "vi" ? "Ghi chép chuyên môn" : "Field Notes", items: noteItems });
+    groups.push({ label: lang === "vi" ? "Blog & Ghi chép" : "Blog & Field Notes", items: noteItems });
 
     const stackPage = config.pages.stack[lang] || config.pages.stack.en;
     const stackItems = (stackPage.categories || []).map((c) => ({
@@ -1113,9 +1500,9 @@
       window.PORTFOLIO_DIAGRAMS.bind(document, getLang);
     }
 
-    document.querySelectorAll(".filter-pill").forEach((pill) => {
+    document.querySelectorAll(".filter-pill[data-filter]").forEach((pill) => {
       pill.addEventListener("click", () => {
-        document.querySelectorAll(".filter-pill").forEach((b) => {
+        document.querySelectorAll(".filter-pill[data-filter]").forEach((b) => {
           b.classList.remove("is-active");
           b.setAttribute("aria-selected", "false");
         });
@@ -1132,6 +1519,96 @@
           }
           initScrollReveals();
         }
+      });
+    });
+
+    const notesMount = document.getElementById("notesArchiveMount");
+    document.querySelectorAll(".filter-pill[data-notes-filter]").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const nextFilter = pill.dataset.notesFilter || "all";
+        document.querySelectorAll(".filter-pill[data-notes-filter]").forEach((b) => {
+          b.classList.remove("is-active");
+          b.setAttribute("aria-selected", "false");
+        });
+        pill.classList.add("is-active");
+        pill.setAttribute("aria-selected", "true");
+
+        const lang = getLang();
+        const nextState = getNotesPageState(1, nextFilter);
+        if (notesMount) {
+          notesMount.innerHTML = renderNotesArchiveBody(1, lang, nextFilter);
+        }
+        const countEl = document.getElementById("notesSectionCount");
+        if (countEl) {
+          countEl.textContent = formatNotesSectionCount(nextFilter, nextState.total, lang);
+        }
+
+        const url = new URL(window.location.href);
+        if (nextFilter === "all") {
+          url.searchParams.delete("type");
+        } else {
+          url.searchParams.set("type", nextFilter);
+        }
+        url.searchParams.delete("page");
+        try {
+          history.replaceState({ pageKey: "notes" }, "", `notes.html${url.search}`);
+          currentRouteSig = getRouteSignature(window.location.href);
+        } catch (_) {}
+
+        initScrollReveals();
+        revealAllRemaining();
+      });
+    });
+
+    if (notesMount) {
+      notesMount.addEventListener("click", (e) => {
+        const target = e.target instanceof Element ? e.target : null;
+        const btn = target?.closest("button[data-notes-page]:not([disabled])");
+        if (!btn) return;
+        const nextPage = Number(btn.dataset.notesPage);
+        if (!Number.isFinite(nextPage)) return;
+        const fromBottom = btn.dataset.pagerPos === "bottom";
+
+        const url = new URL(window.location.href);
+        const activeFilter = url.searchParams.get("type") || "all";
+        notesMount.innerHTML = renderNotesArchiveBody(nextPage, getLang(), activeFilter);
+
+        if (nextPage > 1) {
+          url.searchParams.set("page", String(nextPage));
+        } else {
+          url.searchParams.delete("page");
+        }
+        const nextRelativeUrl = `notes.html${url.search}`;
+        try {
+          history.replaceState({ pageKey: "notes" }, "", nextRelativeUrl);
+          currentRouteSig = getRouteSignature(window.location.href);
+        } catch (_) {}
+
+        initScrollReveals();
+        revealAllRemaining();
+
+        if (fromBottom) {
+          const archive = document.getElementById("notesArchive");
+          if (archive) {
+            const headerH = document.getElementById("siteHeader")?.offsetHeight || 68;
+            const top = Math.max(0, archive.getBoundingClientRect().top + window.scrollY - headerH - 16);
+            window.scrollTo({ top, behavior: "smooth" });
+          }
+        }
+      });
+    }
+
+    document.querySelectorAll('.article-toc a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", (e) => {
+        const rawHref = anchor.getAttribute("href") || "";
+        const targetId = rawHref.slice(1);
+        const targetEl = targetId ? document.getElementById(targetId) : null;
+        if (!targetEl) return;
+        e.preventDefault();
+        revealAllRemaining();
+        const headerH = document.getElementById("siteHeader")?.offsetHeight || 68;
+        const top = Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY - headerH - 20);
+        window.scrollTo({ top, behavior: "smooth" });
       });
     });
 
@@ -1367,9 +1844,18 @@
       Array.from(content.children).forEach((child) => {
         if (child.classList.contains("paper-sheet")) {
           const grid = child.querySelector(".now-grid");
+          const expList = child.querySelector(".exp-timeline");
+          const eduGrid = child.querySelector(".edu-grid");
           if (grid) {
             pushGroup([child.querySelector(".section-head")], 0);
             pushGroup(grid.querySelectorAll(".now-tile"), 55);
+          } else if (expList) {
+            pushGroup([child.querySelector(".section-head")], 0);
+            pushGroup(expList.querySelectorAll(".exp-item"), 65);
+          } else if (eduGrid) {
+            pushGroup([child.querySelector(".section-head")], 0);
+            pushGroup(eduGrid.querySelectorAll(".edu-card"), 60);
+            pushGroup(child.querySelectorAll(".cred-card"), 45);
           } else {
             pushGroup([child], 0);
           }

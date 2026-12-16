@@ -24,7 +24,7 @@ window.PORTFOLIO_CONFIG = {
     { key: "about", label: { en: "About", vi: "Giới thiệu" }, href: "index.html" },
     { key: "practice", label: { en: "Practice", vi: "Phương pháp" }, href: "practice.html" },
     { key: "works", label: { en: "Works", vi: "Dự án" }, href: "works.html" },
-    { key: "notes", label: { en: "Notes", vi: "Ghi chép" }, href: "notes.html" },
+    { key: "notes", label: { en: "Writing", vi: "Bài viết" }, href: "notes.html" },
     { key: "stack", label: { en: "Stack", vi: "Công cụ" }, href: "stack.html" }
   ],
 
@@ -84,7 +84,90 @@ window.PORTFOLIO_CONFIG = {
           }
         ],
         exploreTitle: "Explore",
-        explore: "Read my [practice & working methodology](practice.html), inspect the [end-to-end E-Wallet system case studies](works.html), browse the [technical & BA stack](stack.html), or read bilingual [engineering & BA field notes](notes.html).",
+        explore: "Read my [practice & working methodology](practice.html), explore the [DineSync product case study and E-Wallet system suite](works.html), browse the [technical & BA stack](stack.html), or read bilingual [engineering & BA field notes](notes.html).",
+        experienceTitle: "Experience",
+        experience: [
+          {
+            org: "Viettel Group",
+            role: "Consulting Digital Transformation Associate",
+            employmentType: "Full-time",
+            period: "Mar 2026 – Nov 2026",
+            location: "HCMC, VN",
+            bullets: [
+              "Worked directly with **40+ enterprise clients** to gather business requirements, map As-Is workflows, and identify operational challenges across business functions.",
+              "Analyzed client needs and recommended tailored digital transformation solutions including **ERP modules (CRM, HRM), SOC, and API e-invoicing systems**.",
+              "Served as primary liaison between clients and technical teams — coordinating project delivery, supporting **UAT**, and driving solution adoption."
+            ]
+          },
+          {
+            org: "Byte Media",
+            role: "Project Management",
+            employmentType: "Internship",
+            period: "Aug 2025 – Oct 2025",
+            location: "HCMC, VN",
+            bullets: [
+              "Analyzed and mapped the As-Is content approval workflow across Account, Creative, Media, and Client stakeholders to isolate bottlenecks and version-control gaps.",
+              "Analyzed survey data from **12 respondents across 4 projects**, quantifying a **54.5-hour** average approval turnaround and a **41.7%** content version mismatch rate.",
+              "Designed a To-Be workflow and proposed an **Airtable No-Code** system with automated notifications and feedback forms to streamline cross-team handoffs."
+            ]
+          },
+          {
+            org: "UII – UEH Institute of Innovation",
+            role: "Research Assistant",
+            period: "Sep 2023 – May 2024",
+            location: "HCMC, VN",
+            bullets: [
+              "Reviewed **30+ Q1/Q2 peer-reviewed journal articles** on post-harvest preservation and agricultural value chains to identify research gaps.",
+              "Analyzed market opportunities, export regulations, and cold-chain requirements for Vietnamese coconut exports to the **US and EMEA** markets."
+            ]
+          }
+        ],
+        educationTitle: "Education & Credentials",
+        education: [
+          {
+            school: "University of Economics Ho Chi Minh City (UEH)",
+            degree: "Bachelor of Innovation and Technology",
+            period: "Aug 2022 – Apr 2026",
+            location: "HCMC, VN",
+            badge: "GPA 3.7 / 4.0 · High Distinction",
+            primary: true,
+            coursework: ["Innovation Management", "Data Science", "HCI", "AI4Biz", "Digital Transformation"]
+          },
+          {
+            school: "Quang Trung High School for the Gifted",
+            degree: "Specialized Informatics Class",
+            period: "Aug 2019 – Jul 2022",
+            location: "DN, VN",
+            primary: false
+          }
+        ],
+        credentialsTitle: "Certifications & Awards",
+        credentials: [
+          {
+            title: "IBM Business Analyst Professional Certificate",
+            issuer: "Coursera – IBM",
+            date: "Feb 2026",
+            summary: "Requirements gathering, process modeling, stakeholder management, and ECBA exam preparation."
+          },
+          {
+            title: "Technology & Entrepreneurship Specialization",
+            issuer: "Coursera – Arizona State University",
+            date: "Apr 2025",
+            summary: "Translating technical solutions into viable products with structured problem-solving frameworks."
+          },
+          {
+            title: "Google Data Analytics Professional Certificate",
+            issuer: "Coursera – Google",
+            date: "Aug 2024",
+            summary: "End-to-end data cleaning, SQL querying, and data visualization with Tableau and R."
+          },
+          {
+            title: "Finalist – Innovation Startup Challenge 2023",
+            issuer: "NTTU · HCMC, VN",
+            date: "May 2023",
+            summary: "Built a B2B2C Smart Vehicle Rescue Platform connecting stranded drivers with nearby repair garages."
+          }
+        ],
         reachTitle: "Reach me through",
         reachLinks: [
           { label: "Email", href: "mailto:phucdat.work@gmail.com" },
@@ -128,7 +211,90 @@ window.PORTFOLIO_CONFIG = {
           }
         ],
         exploreTitle: "Khám phá",
-        explore: "Tìm hiểu [phương pháp làm việc & tư duy đặc tả](practice.html), xem chi tiết [chuỗi dự án hệ thống Ví điện tử](works.html), danh mục [kỹ năng & công cụ](stack.html) hoặc đọc các [bài viết phân tích song ngữ](notes.html).",
+        explore: "Tìm hiểu [phương pháp làm việc & tư duy đặc tả](practice.html), xem chi tiết [sản phẩm DineSync và chuỗi dự án hệ thống Ví điện tử](works.html), danh mục [kỹ năng & công cụ](stack.html) hoặc đọc các [bài viết phân tích song ngữ](notes.html).",
+        experienceTitle: "Kinh nghiệm làm việc",
+        experience: [
+          {
+            org: "Viettel Group",
+            role: "Chuyên viên Tư vấn Chuyển đổi số",
+            employmentType: "Full-time",
+            period: "03/2026 – 11/2026",
+            location: "TP. HCM",
+            bullets: [
+              "Làm việc trực tiếp với **hơn 40 khách hàng doanh nghiệp** để khảo sát nhu cầu nghiệp vụ, mô hình hóa quy trình hiện trạng (As-Is) và xác định điểm nghẽn vận hành.",
+              "Phân tích bài toán và đề xuất giải pháp chuyển đổi số phù hợp gồm **các phân hệ ERP (CRM, HRM), trung tâm điều hành SOC và hệ thống hóa đơn điện tử tích hợp API**.",
+              "Làm đầu mối phối hợp giữa khách hàng và đội kỹ thuật — theo dõi tiến độ triển khai, hỗ trợ kiểm thử nghiệm thu (**UAT**) và thúc đẩy người dùng ứng dụng hệ thống."
+            ]
+          },
+          {
+            org: "Byte Media",
+            role: "Quản trị Dự án",
+            employmentType: "Internship",
+            period: "08/2025 – 10/2025",
+            location: "TP. HCM",
+            bullets: [
+              "Phân tích và lập bản đồ quy trình duyệt nội dung hiện trạng giữa các nhóm Account, Creative, Media và Khách hàng để khoanh vùng điểm nghẽn và lỗi kiểm soát phiên bản.",
+              "Phân tích dữ liệu khảo sát từ **12 thành viên trên 4 dự án**, chỉ ra thời gian duyệt trung bình kéo dài **54,5 giờ** và tỷ lệ sai lệch phiên bản nội dung lên tới **41,7%**.",
+              "Thiết kế quy trình cải tiến (To-Be) và đề xuất hệ thống **Airtable No-Code** có thông báo tự động cùng biểu mẫu phản hồi nhằm đồng bộ phối hợp liên phòng ban."
+            ]
+          },
+          {
+            org: "UII – Viện Đổi mới Sáng tạo UEH",
+            role: "Trợ lý Nghiên cứu",
+            period: "09/2023 – 05/2024",
+            location: "TP. HCM",
+            bullets: [
+              "Tổng hợp và phân tích **hơn 30 bài báo khoa học Q1/Q2** về bảo quản sau thu hoạch và chuỗi giá trị nông sản nhằm xác định khoảng trống nghiên cứu.",
+              "Nghiên cứu cơ hội thị trường, quy định xuất khẩu và tiêu chuẩn chuỗi cung ứng lạnh cho ngành dừa Việt Nam hướng tới thị trường **Hoa Kỳ và EMEA**."
+            ]
+          }
+        ],
+        educationTitle: "Học vấn & Chứng chỉ",
+        education: [
+          {
+            school: "Đại học Kinh tế TP. Hồ Chí Minh (UEH)",
+            degree: "Cử nhân Công nghệ & Đổi mới sáng tạo",
+            period: "08/2022 – 04/2026",
+            location: "TP. HCM",
+            badge: "GPA 3.7 / 4.0 · Loại Xuất sắc",
+            primary: true,
+            coursework: ["Quản trị Đổi mới", "Khoa học Dữ liệu", "HCI", "AI4Biz", "Chuyển đổi số"]
+          },
+          {
+            school: "THPT Chuyên Quang Trung",
+            degree: "Lớp Chuyên Tin học",
+            period: "08/2019 – 07/2022",
+            location: "DN, VN",
+            primary: false
+          }
+        ],
+        credentialsTitle: "Chứng chỉ & Giải thưởng",
+        credentials: [
+          {
+            title: "IBM Business Analyst Professional Certificate",
+            issuer: "Coursera – IBM",
+            date: "02/2026",
+            summary: "Khai thác yêu cầu, mô hình hóa quy trình, quản lý bên liên quan và ôn luyện chứng chỉ ECBA."
+          },
+          {
+            title: "Technology & Entrepreneurship Specialization",
+            issuer: "Coursera – Arizona State University",
+            date: "04/2025",
+            summary: "Chuyển hóa giải pháp kỹ thuật thành sản phẩm khả thi theo khung giải quyết vấn đề và đổi mới sáng tạo."
+          },
+          {
+            title: "Google Data Analytics Professional Certificate",
+            issuer: "Coursera – Google",
+            date: "08/2024",
+            summary: "Làm sạch dữ liệu đầu-cuối, truy vấn SQL và trực quan hóa dữ liệu bằng Tableau và R."
+          },
+          {
+            title: "Top Chung Kết – Innovation Startup Challenge 2023",
+            issuer: "NTTU · TP. HCM",
+            date: "05/2023",
+            summary: "Xây dựng nền tảng B2B2C Cứu hộ Phương tiện Thông minh kết nối tài xế gặp sự cố với gara gần nhất."
+          }
+        ],
         reachTitle: "Liên hệ trực tiếp",
         reachLinks: [
           { label: "Email", href: "mailto:phucdat.work@gmail.com" },
@@ -262,20 +428,30 @@ window.PORTFOLIO_CONFIG = {
 
     notes: {
       en: {
-        metaTitle: "Field Notes — Phan Phuc Dat",
-        metaDescription: "Bilingual notes on IT Business Analysis, FinTech payment architecture and financial reconciliation.",
-        overline: "Field Notes",
-        title: "Notes on specifications, payment invariants and data.",
-        description: "Short essays and architectural breakdowns available in English and Vietnamese.",
-        archiveTitle: "Archive"
+        metaTitle: "Blog & Field Notes — Phan Phuc Dat",
+        metaDescription: "In-depth blog essays and bilingual engineering notes on product design, IT Business Analysis, FinTech payment invariants and applied AI in production.",
+        overline: "Blog & Field Notes",
+        title: "Blog essays & field notes on product design, payment systems and applied AI.",
+        description: "In-depth blog essays and concise engineering notes distilled from product builds, system specs and FinTech analysis.",
+        archiveTitle: "Writing Archive",
+        filters: {
+          all: "All Writing",
+          blog: "Blog Essays",
+          note: "Field Notes"
+        }
       },
       vi: {
-        metaTitle: "Ghi Chép Chuyên Môn — Phan Phúc Đạt",
-        metaDescription: "Các bài viết phân tích về IT Business Analysis, kiến trúc cổng thanh toán FinTech và đối soát dữ liệu tài chính.",
-        overline: "Ghi chép",
-        title: "Góc nhìn về đặc tả nghiệp vụ, kiến trúc thanh toán và dữ liệu.",
-        description: "Các bài phân tích ngắn đúc kết từ quá trình thiết kế hệ thống và kiểm thử thực tế.",
-        archiveTitle: "Danh mục bài viết"
+        metaTitle: "Blog & Ghi Chép — Phan Phúc Đạt",
+        metaDescription: "Các bài blog phân tích chuyên sâu và ghi chép kỹ thuật song ngữ về thiết kế sản phẩm, ITBA, kiến trúc thanh toán FinTech và AI trong thực tế.",
+        overline: "Blog & Ghi chép",
+        title: "Blog chuyên sâu và ghi chép ngắn về sản phẩm, thanh toán và AI trong FinTech.",
+        description: "Các bài blog phân tích chuyên sâu cùng ghi chép kỹ thuật ngắn đúc kết từ dự án thực tế và bài toán ngành tài chính.",
+        archiveTitle: "Danh mục bài viết",
+        filters: {
+          all: "Tất cả",
+          blog: "Blog chuyên sâu",
+          note: "Ghi chép ngắn"
+        }
       }
     },
 
@@ -1082,6 +1258,8 @@ SELECT * FROM recon_audit WHERE recon_flag <> 'MATCHED';`
     {
       id: "redirect-vs-ipn",
       number: "01",
+      format: "note",
+      publishedAt: "2026-11-18",
       category: { en: "Payment Architecture", vi: "Kiến Trúc Thanh Toán" },
       en: {
         title: "Why Browser Redirect URLs Cannot Finalize Payment State",
@@ -1107,6 +1285,8 @@ SELECT * FROM recon_audit WHERE recon_flag <> 'MATCHED';`
     {
       id: "gherkin-for-async-systems",
       number: "02",
+      format: "note",
+      publishedAt: "2026-11-18",
       category: { en: "Business Analysis", vi: "Phân Tích Nghiệp Vụ" },
       en: {
         title: "Writing Deterministic Given-When-Then Criteria for Async Workflows",
@@ -1132,6 +1312,8 @@ SELECT * FROM recon_audit WHERE recon_flag <> 'MATCHED';`
     {
       id: "three-way-reconciliation",
       number: "03",
+      format: "note",
+      publishedAt: "2026-11-18",
       category: { en: "Data & Finance", vi: "Dữ Liệu & Đối Soát" },
       en: {
         title: "Multi-Party Financial Settlement Reconciliation from First Principles",
@@ -1151,6 +1333,455 @@ SELECT * FROM recon_audit WHERE recon_flag <> 'MATCHED';`
           "Một đơn hàng mang trạng thái 'Đã thanh toán' trong cơ sở dữ liệu ứng dụng mới chỉ là ghi nhận kỹ thuật, chưa phải dòng tiền thực về tài khoản ngân hàng. Giữa hai đầu đó còn có nhật ký xử lý của cổng ví, biểu phí chiết khấu và thời điểm khóa sổ quyết toán hằng ngày.",
           "Nếu chỉ đối soát hai bên (Cửa hàng với Cổng ví), ta dễ bỏ sót chênh lệch tiền thực nhận tại ngân hàng; ngược lại nếu chỉ so Cửa hàng với Ngân hàng, ta khó truy nguyên lỗi nằm ở đứt gãy IPN hay công thức trừ phí.",
           "Thiết kế truy vấn đối soát ba bên bằng SQL giúp phân loại chính xác từng bản ghi lệch, tách bạch rõ ràng giữa lỗi rớt gói tin thực sự và hiện tượng giao dịch vắt qua mốc khóa sổ cuối ngày."
+        ]
+      }
+    },
+    {
+      id: "veto-first-and-host-override",
+      number: "04",
+      format: "blog",
+      publishedAt: "2026-12-15",
+      category: { en: "Product & UX · DineSync", vi: "Sản Phẩm & UX · DineSync" },
+      relatedWork: {
+        href: "dossier.html?id=dinesync",
+        label: {
+          en: "Explore DineSync interactive case study",
+          vi: "Xem hồ sơ & bản mẫu tương tác DineSync"
+        }
+      },
+      en: {
+        title: "Why Veto-First Beats Blank Polls — And Why Scoring Must Never Lock the Host",
+        summary: "Designing a 60-second group dining picker where negative filtering cuts decision fatigue and advisory scoring still yields to human judgment.",
+        meta: "Field Note 04 · Product & Decision UX",
+        paragraphs: [
+          "At 11:45 AM in an office chat thread, \"What should we eat for lunch?\" fails less from a lack of options than from social politeness. Nobody wants to be the first person to pick, yet everyone discovers what they do not want the moment someone drops a suggestion."
+        ],
+        sections: [
+          {
+            heading: "Why open polls stall at lunch hour",
+            paragraphs: [
+              "Asking five colleagues to propose venues from scratch creates blank-canvas friction and forces a debate about distance, budget, and recent repeats. When **DineSync** reversed the flow into **Veto-First filtering**, members only tap what feels wrong today (for example, `No soup dishes`, `≤ 100.000đ`, or `Nearest`) alongside an automatic **3-day repeat-venue cooldown**.",
+              "Within 60 seconds, elimination narrows the pool to three practical candidates without making any single teammate act as the group organizer."
+            ]
+          },
+          {
+            heading: "Why the scoring engine must stay advisory",
+            paragraphs: [
+              "Earlier versions assumed the highest-scoring venue should automatically lock the room. In practice, static scoring cannot see that the top venue just ran out of seats, closed for renovations, or sits down a flooded street.",
+              "Keeping the score strictly advisory lets the **Host** see the ranked top three—while retaining a one-tap manual override to confirm venue `#2` or `#3`. Because Step 2's itemized menu binds dynamically to the confirmed venue ID, overriding at the last second updates the receipt dishes automatically without restarting the room."
+            ]
+          },
+          {
+            heading: "Two roles in one zero-login room",
+            paragraphs: [
+              "Opening a shared room link without login removes onboarding drag, but it also means guests and the Host share one screen. A subtle role-aware banner (`Member · Vote & claim your share` vs. `Host · Finalize venue & lock bill`) paired with hover-or-tap `ⓘ` hints keeps permissions clear without blocking the table with modal tutorials."
+            ]
+          }
+        ]
+      },
+      vi: {
+        title: "Vì Sao Gạt Món Né (Veto-First) Nhanh Hơn Bình Chọn Trống — Và Không Khóa Quyền Host",
+        summary: "Thiết kế luồng chọn quán nhóm trong 60 giây: dùng bộ lọc loại trừ để gỡ tâm lý ngại đề xuất, nhưng giữ điểm số ở mức gợi ý để Host luôn đổi quán được.",
+        meta: "Ghi Chép 04 · Thiết Kế Sản Phẩm & UX",
+        paragraphs: [
+          "Lúc 11h45 trưa, câu hỏi \"Trưa nay ăn gì?\" thường bế tắc không phải vì thiếu quán ngon, mà vì tâm lý ngại mở lời. Ít ai muốn làm người đầu tiên chốt địa điểm, nhưng chỉ cần một người gợi ý món không hợp, cả nhóm lập tức nhớ ra những thứ mình không muốn ăn hôm nay."
+        ],
+        sections: [
+          {
+            heading: "Vì sao bình chọn mở thường kéo dài",
+            paragraphs: [
+              "Bắt năm người đồng nghiệp cùng nghĩ tên quán từ con số không tạo ra sức ì lựa chọn và lặp lại tranh luận về tầm giá hay quãng đường. Khi **DineSync** đảo sang cơ chế **Veto-First (gạt món né trước)**, người tham gia chỉ cần chạm 1 lần vào điều kiện muốn tránh (ví dụ `Không đồ nước`, `≤ 100.000đ`, `Gần nhất`) kết hợp quy tắc **nhắc tránh quán vừa ăn trong 3 ngày gần đây**.",
+              "Chỉ trong 60 giây, phép loại trừ đưa danh sách về 3 lựa chọn sát nhu cầu nhất mà không đẩy áp lực \"cầm trịch\" sang riêng một cá nhân."
+            ]
+          },
+          {
+            heading: "Vì sao hệ thống chấm điểm không nên khóa cứng lựa chọn",
+            paragraphs: [
+              "Ở bản phác thảo đầu, hệ thống mặc định chốt luôn quán đạt điểm cao nhất. Tuy nhiên ngoài thực tế, quán đứng `#1` có thể vừa hết bàn lúc 12h, tạm đóng cửa hoặc nằm ở tuyến đường đang mưa kẹt.",
+              "Giữ bảng điểm ở vai trò **gợi ý có xếp hạng** cho phép **Host** nhìn rõ độ phù hợp của top 3, nhưng vẫn giữ quyền chạm thẳng sang quán `#2` hoặc `#3`. Khi Host đổi lựa chọn ngay trước lúc đặt món, thực đơn chia tiền ở Bước 2 tự đồng bộ theo quán mới thay vì phải tạo phòng lại từ đầu."
+            ]
+          },
+          {
+            heading: "Hai vai trò rõ ràng trên một màn hình không đăng nhập",
+            paragraphs: [
+              "Vào phòng qua một đường link giúp loại bỏ rào cản tạo tài khoản, nhưng đòi hỏi giao diện phân định ngay việc của từng người. Thanh trạng thái theo vai trò (`Thành viên · Gạt món & tự nhận phần` và `Host · Chốt quán & khóa hóa đơn`) cùng nút chú thích `ⓘ` khi di chuột hoặc chạm giúp người mới hiểu bước đang đứng mà không bị ngắt mạch bằng hộp thoại hướng dẫn."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      id: "zero-drift-bill-splitting",
+      number: "05",
+      format: "blog",
+      publishedAt: "2026-12-15",
+      category: { en: "FinTech Systems · DineSync", vi: "Hệ Thống FinTech · DineSync" },
+      relatedWork: {
+        href: "dossier.html?id=dinesync",
+        label: {
+          en: "Explore DineSync bill-split flow",
+          vi: "Xem luồng chia hóa đơn trong DineSync"
+        }
+      },
+      en: {
+        title: "Splitting Group Bills with 0 VND Drift — And Reopening Locked Bills Safely",
+        summary: "Combining self-claim dish allocation, BigInt exact rational arithmetic and delta-only VietQR adjustments when late edits happen after partial transfers.",
+        meta: "Field Note 05 · FinTech Precision & State Recovery",
+        paragraphs: [
+          "Typing a ten-line hotpot receipt into a spreadsheet while the group waits at the cashier turns the person holding the card into a manual bookkeeper. The bigger hidden flaw is what happens when percentage vouchers, VAT, and late drink corrections collide."
+        ],
+        sections: [
+          {
+            heading: "Separating shared dishes from counted drinks",
+            paragraphs: [
+              "A table rarely splits every item evenly: a hotpot set is shared across four diners, whereas iced teas and extra bowls belong to whoever ordered them. Modeling item lines with distinct allocation modes (`equal-share pool` vs. `per-unit count`) lets each member claim their own lines in 30 seconds.",
+              "Right before locking the bill, a lightweight pre-lock guard checks whether any counted unit (such as 1 out of 4 drinks) remains unclaimed, flagging it to the Host before payment QR codes are generated."
+            ]
+          },
+          {
+            heading: "Exact BigInt rational arithmetic (0 VND drift)",
+            paragraphs: [
+              "Allocating shipping fees, VAT, and capped percentage vouchers using floating-point numbers routinely leaves a `1 VND` to `3 VND` rounding gap across five people. By expressing each person's share as an exact rational fraction over `BigInt` (`numerator / denominator`) and distributing indivisible remainder units deterministically, the sum of member payables matches the receipt grand total down to the single Dong."
+            ],
+            callout: {
+              title: "Invariant",
+              text: "Sum of all member payables in `SETTLING` must always equal the exact merchant receipt total (`0 VND` drift), regardless of voucher caps or group size."
+            }
+          },
+          {
+            heading: "Reopening safely after partial transfers",
+            paragraphs: [
+              "Even with self-claiming, someone often notices a missing drink after two teammates have already scanned VietQR. Simply regenerating full QR codes risks double-charging people who already paid.",
+              "Allowing a controlled state transition (`SETTLING → CLAIMING`) preserves each member's verified paid ledger and recalculates only the net balance: members with `net_due > 0` receive a **delta-only VietQR** for the remaining difference, while anyone with `net_due < 0` gets an explicit **Host refund flag** (`overpaid` delta) to settle cleanly."
+            ]
+          }
+        ]
+      },
+      vi: {
+        title: "Chia Hóa Đơn Nhóm Khớp Từng Đồng — Và Cách Mở Lại Hóa Đơn An Toàn Sau Khi Đã Chốt",
+        summary: "Kết hợp cơ chế mọi người tự chạm phần ăn, phép chia hữu tỷ chính xác bằng BigInt và tạo VietQR phần chênh lệch khi hóa đơn cần sửa sau lúc đã có người chuyển khoản.",
+        meta: "Ghi Chép 05 · Độ Chính Xác Tài Chính & Phục Hồi Trạng Thái",
+        paragraphs: [
+          "Cầm hóa đơn lẩu dài cả chục dòng đứng nhập lại từng con số ngay quầy thu ngân khiến người ứng tiền thanh toán vừa mất thời gian vừa dễ tính nhầm. Rắc rối càng lộ rõ khi hóa đơn có kèm VAT, phí giao hàng theo đơn, mã giảm giá giới hạn trần và người sửa món vào phút chót."
+        ],
+        sections: [
+          {
+            heading: "Tách bạch món chia chung và đồ uống đếm suất",
+            paragraphs: [
+              "Trên một bàn ăn, nồi lẩu hay mẹt nướng thường chia đều cho những người cùng ăn, trong khi trà đá, nước ngọt hoặc món gọi thêm gắn theo số lượng từng người dùng. Phân rõ hai kiểu dòng món (`chia đều nhóm nhận` và `đếm theo số lượng`) giúp mỗi thành viên tự chạm phần mình trong khoảng 30 giây.",
+              "Ngay trước bước khóa hóa đơn, hệ thống rà tự động phần số lượng chưa có ai nhận (ví dụ còn 1 ly nước chưa gán) để Host bổ sung kịp thời trước khi sinh mã thanh toán."
+            ]
+          },
+          {
+            heading: "Phép chia hữu tỷ bằng BigInt để khớp từng đồng",
+            paragraphs: [
+              "Tính tỷ trọng phí ship, VAT hay voucher giảm phần trăm bằng số thực dấu phẩy động (`float`) thường tạo độ lệch `1–3đ` khi cộng ngược lại. Khi biểu diễn tỷ lệ đóng góp bằng phân số chính xác trên `BigInt` (`tử số / mẫu số`) và phân bổ phần dư theo thứ tự xác định, tổng tiền mọi thành viên phải trả luôn bằng đúng tổng hóa đơn gốc đến từng đồng."
+            ],
+            callout: {
+              title: "Bất biến đối soát",
+              text: "Tổng số tiền cần thu của tất cả thành viên ở trạng thái `SETTLING` luôn khớp chính xác `0đ lệch` với tổng hóa đơn thực tế, bất kể số lượng người hay giới hạn trần mã giảm giá."
+            }
+          },
+          {
+            heading: "Mở lại hóa đơn an toàn sau khi đã có người chuyển tiền",
+            paragraphs: [
+              "Thực tế luôn có tình huống hai bạn trong nhóm đã quét VietQR xong thì phát hiện thiếu một phần cơm thêm. Nếu hủy phòng hoặc phát lại mã QR toàn phần, người đã chuyển rất dễ chuyển trùng lần hai.",
+              "Thiết kế luồng chuyển trạng thái có kiểm soát (`SETTLING → CLAIMING`) giữ nguyên sổ ghi nhận phần tiền đã xác nhận trước đó và chỉ tính lại phần chênh lệch ròng: ai có `net_due > 0` nhận mã **VietQR chỉ thu đúng phần thiếu**, còn trường hợp `net_due < 0` hiển thị **cờ hoàn tiền từ Host** với con số cụ thể để đôi bên đối trừ rõ ràng."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      id: "ai-agents-fintech-demo-vs-production",
+      number: "06",
+      format: "blog",
+      publishedAt: "2026-11-19",
+      category: { en: "FinTech & AI", vi: "FinTech & AI" },
+      en: {
+        title: "AI Agents in FinTech: Smooth in Demos, Stuck in Production",
+        summary: "Why most FinTech AI initiatives stall between impressive slide demos and live money flows—from error costs and fragmented data to Vietnam's compliance guardrails.",
+        meta: "Field Note 06 · Applied AI & FinTech Systems",
+        paragraphs: [
+          "Judging strictly by recent AI Agent demos, banks and FinTech teams look ready to run on autopilot: pass in a request, and the system parses documents, reconciles transactions, and approves or blocks risk in seconds. Yet anyone who has shipped features touching real settlement flows knows the gap between a Friday afternoon demo and live customer money is far wider than the pitch deck."
+        ],
+        sections: [
+          {
+            heading: "When \"agent washing\" meets real invoices",
+            paragraphs: [
+              "In June 2025, **Gartner** forecast that **over 40% of agentic AI projects will be canceled by the end of 2027** due to escalating costs, unclear business value, or inadequate risk controls. Gartner also coined the term `agent washing`—noting that out of thousands of vendors advertising agentic solutions, only roughly **130** deliver authentic capabilities.",
+              "In financial products, every automated decision carries a direct financial invoice. If a language model drafts an awkward email, a human edits two lines and hits send. On a payment or risk-screening flow, a `false positive` blocks a legitimate customer at checkout, while a `false negative` opens the door to fraud losses measured directly in cash and user trust."
+            ]
+          },
+          {
+            heading: "Three bottlenecks outside the model",
+            paragraphs: [
+              "Product reviews often open by asking how many accuracy percentage points the latest model gained. In FinTech production, projects rarely stall on raw model reasoning—they stall on three unglamorous constraints outside the model:",
+              "**1. Fragmented data:** Across many institutions, signals still sit scattered between core banking tables, risk engines, CRM records, and manual ops sheets. Without consistent master inputs, an autonomous agent only scales inconsistencies faster.",
+              "**2. Regulation and explainability:** Under Vietnam's **Circular 50/2024/TT-NHNN** (effective `01/01/2025`, tightening online banking security, biometric checks, and device controls) and **Decree 94/2025/NĐ-CP** (effective `01/07/2025`, establishing the Banking Regulatory Sandbox across credit scoring, Open API sharing, and P2P lending), teams cannot ship an opaque black box that locks accounts or approves credit without a complete `audit trail` to explain disputes.",
+              "**3. Authority boundaries and operating cost:** As **McKinsey**'s banking operations research notes, moving from pilots to production requires redesigning underlying workflows and control layers rather than bolting agents onto legacy steps. Lock permissions too tightly and the agent becomes an expensive lookup bar; widen permissions too far and chained model calls drive both security exposure and token bills upward at scale."
+            ],
+            table: {
+              headers: ["Dimension", "In a Demo", "In FinTech Production"],
+              rows: [
+                [
+                  "Primary metric",
+                  "Fast response, clean script",
+                  "`False positive` / `false negative` rate and error resolution cost"
+                ],
+                [
+                  "Input data",
+                  "Curated sample, low noise",
+                  "Fragmented across systems, messy `edge cases`"
+                ],
+                [
+                  "When it fails",
+                  "Tweak prompt, re-run",
+                  "Financial loss, damaged user trust, compliance exposure"
+                ],
+                [
+                  "Gate to ship",
+                  "Plausible output",
+                  "Hard guardrails, `audit trail`, clear accountability"
+                ]
+              ]
+            }
+          },
+          {
+            heading: "Three guardrail questions before automating flows",
+            paragraphs: [
+              "FinTech teams do not need to stay away from AI—the real design decision is **which decision layer** AI owns. Today, models excel at gathering scattered context, tagging anomalies, and preparing structured summaries. Where a state transition touches money movement or customer access, deterministic guardrails and `human-in-the-loop` escalation remain non-negotiable. Before turning on automation for a financial flow, product and BA teams should answer three concrete questions:"
+            ],
+            bullets: [
+              "**Reversal cost:** If the system makes the wrong call, what does it cost in cash and ops hours to reverse—and who owns the loss?",
+              "**Escalation boundary:** At which exact `confidence threshold` can the flow auto-proceed versus pause for a human reviewer?",
+              "**Six-month traceability:** Six months later, if a customer disputes a freeze or compliance audits the case, can we reconstruct the exact data, rule version, and rationale behind that decision?"
+            ],
+            callout: {
+              title: "Closing takeaway",
+              text: "Financial products survive on unglamorous qualities: predictable behavior on edge cases and clear accountability when live traffic deviates from the script."
+            }
+          }
+        ],
+        references: [
+          {
+            label: "Gartner (25/06/2025) — Over 40% of agentic AI projects predicted to be canceled by end of 2027 & \"agent washing\"",
+            href: "https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027"
+          },
+          {
+            label: "McKinsey — The paradigm shift: How agentic AI is redefining banking operations",
+            href: "https://www.mckinsey.com/capabilities/operations/our-insights/the-paradigm-shift-how-agentic-ai-is-redefining-banking-operations"
+          },
+          {
+            label: "State Bank of Vietnam — Circular 50/2024/TT-NHNN (effective 01/01/2025) on online banking security",
+            href: "https://vanban.chinhphu.vn/?pageid=27160&docid=211772&classid=1&orggroupid=4"
+          },
+          {
+            label: "Government of Vietnam — Decree 94/2025/NĐ-CP (effective 01/07/2025) on the Banking Regulatory Sandbox",
+            href: "https://vanban.chinhphu.vn/?pageid=27160&docid=213519"
+          }
+        ]
+      },
+      vi: {
+        title: "AI Agent Trong FinTech: Đẹp Ở Bản Demo, Kẹt Ở Đâu Khi Lên Production?",
+        summary: "Khoảng cách giữa một buổi demo mượt mà và hệ thống tài chính chạy thật nằm ở chi phí sai sót, dữ liệu rời rạc và khả năng giải trình.",
+        meta: "Ghi Chép 06 · AI Ứng Dụng & Hệ Thống FinTech",
+        paragraphs: [
+          "Nếu chỉ xem các bản demo AI Agent gần đây, ta dễ có cảm giác ngân hàng và công ty FinTech sắp tự vận hành hoàn toàn: thả vào một yêu cầu, hệ thống tự đọc hồ sơ, tự đối chiếu giao dịch rồi ra quyết định phê duyệt hay chặn gian lận trong vài giây. Nhưng bất kỳ ai từng đưa một tính năng chạm tới dòng tiền thật đều hiểu khoảng cách từ phòng demo tới người dùng thực tế dài hơn slide giới thiệu rất nhiều."
+        ],
+        sections: [
+          {
+            heading: "Khi \"agent washing\" đụng phải hóa đơn thật",
+            paragraphs: [
+              "Tháng 6/2025, **Gartner** công bố dự báo hơn **40% dự án agentic AI sẽ bị hủy trước cuối năm 2027** vì chi phí leo thang, giá trị kinh doanh mơ hồ hoặc thiếu lớp kiểm soát rủi ro. Báo cáo này cũng gọi tên hiện tượng `agent washing` — gắn mác AI agent cho chatbot hay quy trình tự động hóa cũ — và ước tính trong hàng nghìn nhà cung cấp đang quảng bá giải pháp agentic, chỉ khoảng **130 đơn vị** thực sự có năng lực đúng nghĩa.",
+              "Trong sản phẩm tài chính, mỗi quyết định của hệ thống đều đi kèm một hóa đơn thật. Nếu AI viết nhầm một đoạn email, ta chỉ cần sửa vài chữ rồi gửi lại. Nhưng trên luồng thanh toán hay kiểm duyệt rủi ro, một ca `false positive` nghĩa là bạn vừa chặn nhầm khách hàng tốt ngay lúc họ cần giao dịch; còn một ca `false negative` là mở cửa cho gian lận, tính thẳng bằng tiền và niềm tin người dùng."
+            ]
+          },
+          {
+            heading: "Ba nút thắt nằm ngoài mô hình AI",
+            paragraphs: [
+              "Nhiều đội ngũ hay mở đầu cuộc họp bằng câu hỏi model mới đạt bao nhiêu phần trăm độ chính xác. Khi lên production trong FinTech, thứ làm dự án kẹt lại thường không phải năng lực suy luận của model, mà là ba nút thắt rất đời thường bên ngoài:",
+              "**1. Dữ liệu rời rạc:** Thực tế ở nhiều tổ chức vẫn là thông tin nằm rải rác giữa core banking, hệ thống risk, CRM và nhiều bảng theo dõi vận hành. Nếu đầu vào thiếu nhất quán, một hệ thống tự chủ chỉ nhân bản sai sót ở quy mô lớn hơn.",
+              "**2. Hành lang pháp lý và trách nhiệm giải trình:** Tại Việt Nam, từ `01/01/2025`, **Thông tư 50/2024/TT-NHNN** siết chặt quy chuẩn an toàn, xác thực sinh trắc học và kiểm soát thiết bị cho giao dịch trực tuyến. Tới `01/07/2025`, **Nghị định 94/2025/NĐ-CP** có hiệu lực, mở cơ chế thử nghiệm có kiểm soát (Sandbox) trong lĩnh vực ngân hàng cho chấm điểm tín dụng, chia sẻ dữ liệu qua Open API và cho vay ngang hàng (P2P Lending). Các khung quy định này nhắc rõ một nguyên tắc: không thể thả một \"hộp đen\" tự phê duyệt hoặc khóa giao dịch nếu thiếu `audit trail` (nhật ký truy vết) để giải trình khi phát sinh tranh chấp.",
+              "**3. Ranh giới quyền hạn và chi phí vận hành:** Phân tích của **McKinsey** về vận hành ngân hàng nhấn mạnh rằng chuyển từ thử nghiệm sang vận hành thật đòi hỏi thiết kế lại quy trình và lớp kiểm soát, thay vì gắn thêm AI lên luồng cũ. Khóa quyền quá chặt thì agent biến thành công cụ tra cứu đắt tiền; nới quyền quá rộng thì rủi ro bảo mật và chi phí gọi model theo chuỗi đội lên rất nhanh khi lưu lượng tăng."
+            ],
+            table: {
+              headers: ["Góc nhìn", "Ở buổi demo", "Khi lên production trong FinTech"],
+              rows: [
+                [
+                  "Thước đo chính",
+                  "Phản hồi nhanh, kịch bản mượt",
+                  "Tỷ lệ `false positive` / `false negative`, chi phí xử lý sai sót"
+                ],
+                [
+                  "Dữ liệu đầu vào",
+                  "Bộ mẫu sạch, ít nhiễu",
+                  "Rời rạc giữa nhiều hệ thống, nhiều `edge cases`"
+                ],
+                [
+                  "Khi hệ thống sai",
+                  "Chỉnh prompt, chạy lại",
+                  "Mất tiền, mất niềm tin khách hàng, rủi ro tuân thủ"
+                ],
+                [
+                  "Điều kiện để chạy",
+                  "Đầu ra nghe có lý",
+                  "Có ngưỡng kiểm soát, `audit trail` và người chịu trách nhiệm"
+                ]
+              ]
+            }
+          },
+          {
+            heading: "Ba câu hỏi trước khi trao quyền tự động",
+            paragraphs: [
+              "Nói vậy không có nghĩa FinTech nên đứng ngoài AI. Vấn đề nằm ở chỗ ta đặt AI ở **tầng nào của quyết định**: mô hình hiện tại làm tốt ở khâu gom ngữ cảnh, gắn cờ bất thường và đề xuất phương án; còn tại các điểm chạm làm thay đổi trạng thái tiền hoặc quyền lợi khách hàng, rào chắn cứng và bước người duyệt (`human-in-the-loop`) vẫn là lớp bảo vệ bắt buộc. Trước khi bật tự động hóa cho một luồng tài chính, đội sản phẩm và BA cần trả lời gọn ba câu hỏi:"
+            ],
+            bullets: [
+              "**Chi phí đảo ngược:** Nếu hệ thống quyết định sai, chi phí hoàn tác về tiền bạc và nhân lực là bao nhiêu, và ai chịu trách nhiệm?",
+              "**Ngưỡng bàn giao cho người duyệt:** Ở `confidence threshold` nào hệ thống được đi tiếp, và ngưỡng nào bắt buộc đẩy về hàng đợi kiểm tra?",
+              "**Truy vết sau 6 tháng:** Sáu tháng sau, khi khách hàng khiếu nại hoặc bộ phận tuân thủ rà soát, đội ngũ có truy ngược được dữ liệu đầu vào, phiên bản quy tắc và lý do cụ thể của quyết định đó không?"
+            ],
+            callout: {
+              title: "Điểm chốt vận hành",
+              text: "Một bản demo mượt rất dễ tạo hứng khởi, nhưng sản phẩm tài chính sống được nhờ những thứ thực tế hơn nhiều: ổn định ở ca biên và giải trình rõ ràng khi dữ liệu đi lệch kịch bản."
+            }
+          }
+        ],
+        references: [
+          {
+            label: "Gartner (25/06/2025) — Dự báo hơn 40% dự án agentic AI bị hủy trước cuối 2027 và hiện tượng agent washing",
+            href: "https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027"
+          },
+          {
+            label: "McKinsey — The paradigm shift: How agentic AI is redefining banking operations",
+            href: "https://www.mckinsey.com/capabilities/operations/our-insights/the-paradigm-shift-how-agentic-ai-is-redefining-banking-operations"
+          },
+          {
+            label: "Ngân hàng Nhà nước Việt Nam — Thông tư 50/2024/TT-NHNN (hiệu lực từ 01/01/2025) về an toàn, bảo mật dịch vụ trực tuyến",
+            href: "https://vanban.chinhphu.vn/?pageid=27160&docid=211772&classid=1&orggroupid=4"
+          },
+          {
+            label: "Chính phủ — Nghị định 94/2025/NĐ-CP (hiệu lực từ 01/07/2025) về Cơ chế thử nghiệm có kiểm soát trong lĩnh vực ngân hàng",
+            href: "https://vanban.chinhphu.vn/?pageid=27160&docid=213519"
+          }
+        ]
+      }
+    },
+    {
+      id: "human-in-the-loop-risk-ops",
+      number: "07",
+      format: "blog",
+      publishedAt: "2026-12-16",
+      category: { en: "FinTech & Operations", vi: "FinTech & Vận Hành" },
+      relatedWork: {
+        href: "dossier.html?id=stage-3",
+        label: {
+          en: "Explore E-Wallet Stage III anomaly analysis",
+          vi: "Xem phân tích quy tắc rủi ro Giai đoạn III"
+        }
+      },
+      en: {
+        title: "Designing Human-in-the-Loop for Risk Flows Without Auto-Approve Fatigue",
+        summary: "Structuring three-band risk routing, evidence-rich review cards and ops metrics so manual oversight stays meaningful under live volume.",
+        meta: "Field Note 07 · Risk Operations & Decision UX",
+        paragraphs: [
+          "Adding a human review step sounds like an easy safety net whenever teams deploy scoring models or risk rules. Yet without careful queue design, human-in-the-loop quickly degrades into an expensive delay where overloaded analysts click \"Approve\" on reflex."
+        ],
+        sections: [
+          {
+            heading: "Why naive human review collapses in operations",
+            paragraphs: [
+              "Two design mistakes break manual review queues quickly. The first is routing every borderline transaction without prioritization, drowning analysts during peak hours. The second is displaying a bare score (`Risk score: 0.68`) with no comparative context, forcing ops staff to open four other tabs to verify whether the behavior is abnormal for that user."
+            ]
+          },
+          {
+            heading: "Three-band routing & decision-ready review cards",
+            paragraphs: [
+              "Instead of binary approve/reject gates, a practical risk specification splits incoming traffic into **three deterministic bands** and limits human attention strictly to the middle gray zone:"
+            ],
+            table: {
+              headers: ["Routing Band", "Action & Friction", "Audit Requirement"],
+              rows: [
+                [
+                  "`Auto-Pass` (Low risk)",
+                  "Instant completion; zero added user friction",
+                  "Log score, rule version, and device/session fingerprint"
+                ],
+                [
+                  "`Gray-Zone Review` (Uncertain)",
+                  "Soft hold or step-up check; routed to ops queue",
+                  "Show top triggered signals, baseline delta, and mandatory override reason code"
+                ],
+                [
+                  "`Hard-Block` (High confidence)",
+                  "Block transaction or require strong biometric re-verification",
+                  "Immutable dispute trace with exact rule/signal evidence"
+                ]
+              ]
+            }
+          },
+          {
+            heading: "Two operational metrics BA teams should monitor",
+            paragraphs: [
+              "Shipping a review queue is only half the specification; a Business Analyst needs clear health signals to tell whether the human layer actually catches fraud or has quietly turned into rubber-stamping:"
+            ],
+            bullets: [
+              "**Override rate:** If ops analysts override 70%+ of alerts in one segment, either the risk threshold is miscalibrated or a rule no longer reflects real user habits (for example, late-night legitimate utility top-ups).",
+              "**Median review time:** When average handling time suddenly drops from 45 seconds to under 5 seconds during traffic spikes, analysts have stopped reading evidence and are clearing the queue mechanically."
+            ]
+          }
+        ]
+      },
+      vi: {
+        title: "Thiết Kế Human-in-the-Loop Cho Luồng Rủi Ro: Tránh Biến Vận Hành Thành Máy Bấm 'Duyệt'",
+        summary: "Cách chia ba dải xử lý theo độ tin cậy, thiết kế thẻ duyệt đủ ngữ cảnh và theo dõi chỉ số vận hành để bước duyệt tay không rơi vào tình trạng quá tải.",
+        meta: "Ghi Chép 07 · Vận Hành Rủi Ro & Đặc Tả Quy Trình",
+        paragraphs: [
+          "Thêm bước con người duyệt lại (`human-in-the-loop`) nghe như phương án an toàn hiển nhiên mỗi khi đưa quy tắc chấm điểm rủi ro vào vận hành. Nhưng nếu thiết kế hàng đợi thiếu chọn lọc, bước duyệt tay rất dễ biến thành nút thắt chậm đơn và khiến nhân sự vận hành bấm \"Duyệt\" theo phản xạ."
+        ],
+        sections: [
+          {
+            heading: "Vì sao hàng đợi duyệt tay dễ sụp đổ khi có lưu lượng thật",
+            paragraphs: [
+              "Hai lỗi đặc tả thường gặp làm giảm chất lượng kiểm duyệt: thứ nhất là đẩy toàn bộ giao dịch hơi nghi ngờ vào một hàng đợi chung khiến nhân viên quá tải vào giờ cao điểm; thứ hai là chỉ hiển thị một con số trần trụi (`Điểm rủi ro: 0.68`) khiến người duyệt phải mở thêm nhiều màn hình phụ để tự đối chiếu lịch sử khách hàng."
+            ]
+          },
+          {
+            heading: "Chia ba dải quyết định & thẻ duyệt đủ ngữ cảnh",
+            paragraphs: [
+              "Thay vì chia nhị phân cho qua hoặc chặn, đặc tả luồng rủi ro nên tách lưu lượng thành **ba dải xử lý rõ ràng** để tập trung sức người đúng vào vùng xám thực sự cần phán đoán:"
+            ],
+            table: {
+              headers: ["Dải xử lý", "Hành động & Trải nghiệm", "Yêu cầu lưu vết (Audit)"],
+              rows: [
+                [
+                  "`Auto-Pass` (Rủi ro thấp)",
+                  "Đi qua tức thì, không thêm bước xác thực cho người dùng",
+                  "Ghi nhận điểm số, phiên bản quy tắc và dấu vết phiên"
+                ],
+                [
+                  "`Gray-Zone Review` (Vùng xám)",
+                  "Tạm giữ ngắn hoặc xác thực bổ sung; đẩy vào hàng đợi vận hành",
+                  "Hiển thị 2–3 tín hiệu kích hoạt chính, mức nền của chính khách hàng và bắt buộc chọn mã lý do khi ghi đè"
+                ],
+                [
+                  "`Hard-Block` (Rủi ro cao)",
+                  "Chặn giao dịch hoặc yêu cầu xác thực sinh trắc học mạnh",
+                  "Lưu nhật ký bất biến để phục vụ giải trình và xử lý khiếu nại"
+                ]
+              ]
+            }
+          },
+          {
+            heading: "Hai chỉ số vận hành BA cần theo dõi sau khi go-live",
+            paragraphs: [
+              "Thiết kế xong màn hình duyệt mới chỉ là nửa đầu của bài toán. Sau khi vận hành, BA cần theo dõi hai chỉ số sức khỏe để nhận biết sớm dấu hiệu quá tải hoặc lệch ngưỡng:"
+            ],
+            bullets: [
+              "**Tỷ lệ ghi đè (`Override rate`):** Nếu nhân viên vận hành bỏ qua trên 70% cảnh báo ở một nhóm điều kiện, ngưỡng cảnh báo đang đặt quá nhạy hoặc quy tắc đã lệch khỏi thói quen người dùng thật (ví dụ giao dịch nạp tiền hợp lệ vào khung giờ khuya).",
+              "**Thời gian duyệt trung vị (`Median review time`):** Nếu thời gian xử lý một hồ sơ tụt đột ngột từ 45 giây xuống còn vài giây trong giờ cao điểm, đó là dấu hiệu nhân sự đang bấm duyệt theo thói quen để xả hàng đợi trước khi rủi ro gian lận bùng lên."
+            ]
+          }
         ]
       }
     }
