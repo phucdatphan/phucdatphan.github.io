@@ -2623,15 +2623,29 @@ body.is-boot-locked {
   background: var(--paper);
 }
 
-.boot-splash__name {
+.boot-splash__logo {
   margin-top: 22px;
-  font-family: var(--display);
-  font-size: clamp(32px, 5.8vw, 56px);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  line-height: 1.06;
-  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.brand-mark--splash {
+  width: clamp(78px, 14vw, 108px);
+  height: auto;
+  aspect-ratio: 56 / 40;
+}
+.brand-mark--splash .brand-mark__echo {
+  animation: boot-logo-echo 560ms var(--ease-out) 160ms both;
+}
+@keyframes boot-logo-echo {
+  from {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate(2.8px, 3px);
+  }
 }
 
 .boot-splash__role {
@@ -4468,6 +4482,11 @@ input:focus-visible {
   }
   .boot-splash__inner {
     animation: none !important;
+  }
+  .brand-mark--splash .brand-mark__echo {
+    animation: none !important;
+    opacity: 1;
+    transform: translate(2.8px, 3px);
   }
   .boot-splash {
     transition: opacity 260ms ease, visibility 260ms ease !important;
