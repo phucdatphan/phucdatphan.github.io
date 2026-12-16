@@ -40,7 +40,7 @@ window.PORTFOLIO_CONFIG = {
       href: "https://linkedin.com/in/phucdatphan"
     },
     {
-      label: { en: "Alma Mater", vi: "Đơn vị đào tạo" },
+      label: { en: "University", vi: "Đơn vị đào tạo" },
       value: "UEH · Innovation & Tech",
       href: "https://uii.ueh.edu.vn"
     }
