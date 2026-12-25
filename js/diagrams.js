@@ -758,6 +758,303 @@
   }
 
   const DIAGRAMS = {
+    "his-rollback": {
+      en: {
+        caption: "Interactive Flow · 4-Department Reverse Workflow",
+        legend: [
+          { color: "var(--good)", label: "normal / ready" },
+          { color: "var(--bad)", label: "unclear notice (current)" },
+          { color: "var(--svg-violet-stroke)", label: "reverse guidance (idea)" }
+        ],
+        steps: [
+          {
+            label: "1. Forward Flow",
+            note: "Across Reception → OPD/IPD → Billing, each department checks and locks its part (Doctor → Pharmacy → Finance → BHYT) to keep stock, cash, and insurance records aligned.",
+            hud: [
+              { label: "DIRECTION", value: "Forward", level: "good" },
+              { label: "LAST STEP", value: "BHYT Confirmed", level: "neutral" },
+              { label: "RECORDS", value: "All Aligned", level: "good" },
+              { label: "EDIT RX", value: "Needs Unwind", level: "warn" }
+            ]
+          },
+          {
+            label: "2. Go-Live Context",
+            note: "When returning medication, the current screen only gives a generic notice while details sit in technical logs. That makes it hard to tell workflow order apart from a technical issue.",
+            hud: [
+              { label: "SCREEN", value: "Generic Notice", level: "bad" },
+              { label: "DETAILS", value: "In Tech Log", level: "warn" },
+              { label: "HABIT", value: "Legacy HIS", level: "warn" },
+              { label: "CLARITY", value: "Needs Context", level: "bad" }
+            ]
+          },
+          {
+            label: "3. Suggested UI",
+            note: "Simple idea (no code built): show a plain-language sentence naming which department still holds the step and list the 4 reverse steps in order — clearly separated from technical issues.",
+            hud: [
+              { label: "NOTICE", value: "Workflow Step", level: "warn" },
+              { label: "WAITING ON", value: "Step 1 · BHYT", level: "warn" },
+              { label: "APPROACH", value: "Plain Wording", level: "good" },
+              { label: "GOAL", value: "Clear Handoff", level: "good" }
+            ]
+          },
+          {
+            label: "4. Ready to Edit",
+            note: "Once BHYT → Finance → Pharmacy finish their reverse steps in order, Step 4 opens for the Doctor to enter the new prescription while stock, cash, and BHYT remain aligned.",
+            hud: [
+              { label: "STEPS 1–3", value: "Cleared ✓", level: "good" },
+              { label: "DOCTOR RX", value: "Unlocked ✓", level: "good" },
+              { label: "NEXT", value: "New Rx Sent", level: "good" },
+              { label: "RECORDS", value: "Consistent", level: "good" }
+            ]
+          }
+        ]
+      },
+      vi: {
+        caption: "Sơ đồ tương tác · Quy trình đi ngược 4 khoa",
+        legend: [
+          { color: "var(--good)", label: "bình thường / sẵn sàng" },
+          { color: "var(--bad)", label: "thông báo chung (hiện tại)" },
+          { color: "var(--svg-violet-stroke)", label: "gợi ý hướng dẫn (ý tưởng)" }
+        ],
+        steps: [
+          {
+            label: "1. Luồng xuôi",
+            note: "Từ Tiếp nhận → Ngoại/Nội trú → Thanh toán, mỗi khoa xác nhận phần việc của mình (Bác sĩ → Dược → Tài chính → BHYT) để số liệu kho, sổ quỹ và bảo hiểm luôn khớp.",
+            hud: [
+              { label: "CHIỀU ĐI", value: "Luồng xuôi", level: "good" },
+              { label: "CHỐT CUỐI", value: "Đã chốt BHYT", level: "neutral" },
+              { label: "SỐ LIỆU", value: "Đang khớp", level: "good" },
+              { label: "SỬA ĐƠN", value: "Cần mở chốt", level: "warn" }
+            ]
+          },
+          {
+            label: "2. Thực tế Go-Live",
+            note: "Khi người bệnh trả hoặc đổi thuốc, màn hình hiện tại chỉ báo chung chung còn nguyên nhân nằm trong log kỹ thuật. Người dùng khó tự biết do quy trình hay do phần mềm.",
+            hud: [
+              { label: "MÀN HÌNH", value: "Báo chung chung", level: "bad" },
+              { label: "CHI TIẾT", value: "Ở log kỹ thuật", level: "warn" },
+              { label: "THÓI QUEN", value: "Quen HIS cũ", level: "warn" },
+              { label: "HIỂU RÕ", value: "Còn lúng túng", level: "bad" }
+            ]
+          },
+          {
+            label: "3. Gợi ý giao diện",
+            note: "Ý tưởng đơn giản (không xây code): hiện một câu tiếng Việt bình thường báo rõ khoa nào đang giữ chốt kèm 4 bước cần đi ngược — tách riêng với trục trặc kỹ thuật.",
+            hud: [
+              { label: "LOẠI BÁO", value: "Bước quy trình", level: "warn" },
+              { label: "ĐANG CHỜ", value: "Bước 1 · BHYT", level: "warn" },
+              { label: "CÁCH LÀM", value: "Gợi ý câu chữ", level: "good" },
+              { label: "MỤC TIÊU", value: "Dễ phối hợp", level: "good" }
+            ]
+          },
+          {
+            label: "4. Mở khóa xong",
+            note: "Khi BHYT → Tài chính → Dược hoàn tất lần lượt 3 bước đi ngược, đơn thuốc sẽ mở để bác sĩ nhập thuốc mới mà kho, quỹ và BHYT vẫn đồng bộ.",
+            hud: [
+              { label: "BƯỚC 1–3", value: "Hoàn tất ✓", level: "good" },
+              { label: "ĐƠN THUỐC", value: "Đã mở khóa ✓", level: "good" },
+              { label: "TIẾP THEO", value: "Kê đơn mới", level: "good" },
+              { label: "SỐ LIỆU", value: "Đồng bộ", level: "good" }
+            ]
+          }
+        ]
+      },
+      renderSvg(step, lang) {
+        const isVi = lang === "vi";
+        const s0 = step === 0;
+        const s1 = step === 1;
+        const s2 = step === 2;
+        const s3 = step === 3;
+        const t = isVi
+          ? {
+              spine: "Tiếp nhận → Ngoại trú / Nội trú → Thanh toán & Xác nhận BHYT",
+              doc: "Bác sĩ",
+              docSub: s3 ? "Bước 4 · Nhập mới" : "Kê / đổi đơn thuốc",
+              pharm: "Dược",
+              pharmSub: s2 ? "Bước 3 · Chờ #2" : s3 ? "Đã nhận lại ✓" : "Duyệt & cấp phát",
+              fin: "Tài chính",
+              finSub: s2 ? "Bước 2 · Chờ #1" : s3 ? "Đã hủy BL ✓" : "Thu & xuất biên lai",
+              bhyt: "BHYT",
+              bhytSub: s2 ? "Bước 1 · Đang giữ" : s3 ? "Đã hủy XN ✓" : "Xác nhận & chốt",
+              badge0: "Chiều xuôi: Bác sĩ kê đơn → Dược cấp phát → Tài chính xuất biên lai → BHYT xác nhận",
+              badge0Sub: "Giữ khớp số liệu giữa tồn kho Dược · sổ quỹ Tài chính · bảng kê BHYT",
+              asisTitle: "MÀN HÌNH HIỆN TẠI",
+              asisMsg: "Thông báo chung, chưa rõ khoa nào giữ chốt",
+              reactPill: "Khó biết do quy trình hay phần mềm",
+              logTitle: "LOG KỸ THUẬT",
+              logLine1: "Chi tiết nằm phía sau hệ thống —",
+              logLine2: "người dùng cuối khó tự tra cứu",
+              tobeTitle: "GỢI Ý HIỂN THỊ TRÊN MÀN HÌNH",
+              tobeTag: "BƯỚC QUY TRÌNH · KHÔNG PHẢI BUG",
+              tobeDesc: "Đơn đang được BHYT xác nhận. Cần đi ngược đúng 4 bước:",
+              chk1: "[1] BHYT hủy XN ●",
+              chk2: "[2] Tài chính hủy BL ○",
+              chk3: "[3] Dược nhập lại ○",
+              chk4: "[4] Bác sĩ nhập mới ○",
+              okTitle: "HOÀN TẤT 3 BƯỚC · SẴN SÀNG NHẬP THUỐC MỚI",
+              okSub: "BHYT hủy XN ✓  →  Tài chính hủy BL ✓  →  Dược nhập kho ✓  →  Bác sĩ mở khóa ✓",
+              okNote: "Kho dược, sổ quỹ và dữ liệu BHYT đều giữ khớp — đơn quay lại luồng xuôi."
+            }
+          : {
+              spine: "Reception → Outpatient / Inpatient → Billing & BHYT Verification",
+              doc: "Doctor",
+              docSub: s3 ? "Step 4 · Enter new" : "Prescribe / Edit Rx",
+              pharm: "Pharmacy",
+              pharmSub: s2 ? "Step 3 · Wait #2" : s3 ? "Restocked ✓" : "Approve & Dispense",
+              fin: "Finance",
+              finSub: s2 ? "Step 2 · Wait #1" : s3 ? "Voided ✓" : "Payment & Receipt",
+              bhyt: "BHYT",
+              bhytSub: s2 ? "Step 1 · Holding" : s3 ? "Canceled ✓" : "Confirm & Finalize",
+              badge0: "Forward flow: Doctor prescribes → Pharmacy dispenses → Finance receipts → BHYT confirms",
+              badge0Sub: "Keeps Pharmacy stock · Finance cashbook · BHYT claims aligned",
+              asisTitle: "CURRENT SCREEN",
+              asisMsg: "Generic notice — unclear who holds the step",
+              reactPill: "Hard to tell workflow vs. software issue",
+              logTitle: "TECHNICAL LOG",
+              logLine1: "Details stay behind the scenes —",
+              logLine2: "frontline staff cannot easily read them",
+              tobeTitle: "SUGGESTED ON-SCREEN MESSAGE",
+              tobeTag: "WORKFLOW STEP · NOT A BUG",
+              tobeDesc: "Prescription is confirmed by BHYT. Follow these 4 reverse steps:",
+              chk1: "[1] BHYT cancel ●",
+              chk2: "[2] Finance void ○",
+              chk3: "[3] Pharm restock ○",
+              chk4: "[4] Doc enter new ○",
+              okTitle: "3 STEPS CLEARED · READY TO RE-PRESCRIBE",
+              okSub: "BHYT canceled ✓  →  Finance voided ✓  →  Pharmacy restocked ✓  →  Doctor unlocked ✓",
+              okNote: "Stock, cashbook, and BHYT records stay aligned as the Rx moves forward again."
+            };
+
+        const nodes = [
+          {
+            x: 34,
+            title: t.doc,
+            sub: t.docSub,
+            fill: s1 ? "var(--warn-bg)" : s3 ? "var(--svg-green-top)" : "var(--svg-cream)",
+            stroke: s1 ? "var(--bad)" : s3 ? "var(--good)" : "var(--ink)"
+          },
+          {
+            x: 222,
+            title: t.pharm,
+            sub: t.pharmSub,
+            fill: s3 ? "var(--svg-green-top)" : s2 ? "var(--svg-violet-top)" : "var(--svg-blue-soft)",
+            stroke: s3 ? "var(--good)" : s2 ? "var(--svg-violet-stroke)" : "var(--svg-blue-stroke)"
+          },
+          {
+            x: 410,
+            title: t.fin,
+            sub: t.finSub,
+            fill: s3 ? "var(--svg-green-top)" : s2 ? "var(--svg-sand-top)" : "var(--svg-sand-top)",
+            stroke: s3 ? "var(--good)" : s2 ? "var(--warn)" : "var(--edge)"
+          },
+          {
+            x: 598,
+            title: t.bhyt,
+            sub: t.bhytSub,
+            fill: s3 ? "var(--svg-green-top)" : s2 ? "var(--warn-bg)" : "var(--svg-violet-top)",
+            stroke: s3 ? "var(--good)" : s2 ? "var(--bad)" : "var(--svg-violet-stroke)"
+          }
+        ];
+
+        const arrowsHtml =
+          s0 || s1
+            ? `
+              <path d="M182 104 L220 104" stroke="${s0 ? "var(--good)" : "var(--muted)"}" stroke-width="2.4" marker-end="url(#his-arr-fwd)"/>
+              <path d="M370 104 L408 104" stroke="${s0 ? "var(--good)" : "var(--muted)"}" stroke-width="2.4" marker-end="url(#his-arr-fwd)"/>
+              <path d="M558 104 L596 104" stroke="${s0 ? "var(--good)" : "var(--muted)"}" stroke-width="2.4" marker-end="url(#his-arr-fwd)"/>`
+            : `
+              <path d="M598 104 L560 104" stroke="${s3 ? "var(--good)" : "var(--svg-violet-stroke)"}" stroke-width="2.6" marker-end="url(#his-arr-rev)"/>
+              <path d="M410 104 L372 104" stroke="${s3 ? "var(--good)" : "var(--svg-violet-stroke)"}" stroke-width="2.6" marker-end="url(#his-arr-rev)"/>
+              <path d="M222 104 L184 104" stroke="${s3 ? "var(--good)" : "var(--svg-violet-stroke)"}" stroke-width="2.6" marker-end="url(#his-arr-rev)"/>`;
+
+        const bottomPanel = s0
+          ? `
+            <g transform="translate(34,196)">
+              <rect x="3" y="4" width="712" height="108" rx="12" fill="var(--svg-shadow)" opacity="0.14"/>
+              <rect width="712" height="108" rx="12" fill="var(--svg-green-top)" stroke="var(--good)" stroke-width="1.8"/>
+              <text x="24" y="42" class="svg-node-sm" fill="var(--ink)">${t.badge0}</text>
+              <text x="24" y="72" class="svg-card-sub">${t.badge0Sub}</text>
+            </g>`
+          : s1
+          ? `
+            <g transform="translate(34,188)">
+              <rect x="3" y="4" width="340" height="118" rx="12" fill="var(--svg-shadow)" opacity="0.14"/>
+              <rect width="340" height="118" rx="12" fill="var(--warn-bg)" stroke="var(--bad)" stroke-width="1.8"/>
+              <text x="18" y="30" class="svg-card-kicker" fill="var(--bad)">${t.asisTitle}</text>
+              <text x="18" y="58" class="svg-node-sm" fill="var(--warn-ink)">${t.asisMsg}</text>
+              <rect x="18" y="76" width="286" height="28" rx="14" fill="var(--svg-pill-bg)" stroke="var(--bad)" stroke-width="1.2"/>
+              <text x="30" y="94" class="svg-pill-txt">${t.reactPill}</text>
+            </g>
+            <path d="M374 246 L408 246" stroke="var(--bad)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#his-arr-bad)"/>
+            <g transform="translate(410,188)">
+              <rect x="3" y="4" width="336" height="118" rx="12" fill="var(--svg-shadow)" opacity="0.14"/>
+              <rect width="336" height="118" rx="12" fill="var(--card-2)" stroke="var(--edge)" stroke-width="1.6" stroke-dasharray="5 3"/>
+              <text x="18" y="30" class="svg-card-kicker" fill="var(--muted)">${t.logTitle}</text>
+              <rect x="18" y="46" width="300" height="54" rx="10" fill="var(--paper-2)" stroke="var(--line-strong)" stroke-width="1.2"/>
+              <text x="30" y="69" class="svg-node-sub" fill="var(--ink)">${t.logLine1}</text>
+              <text x="30" y="88" class="svg-node-sub" fill="var(--ink)">${t.logLine2}</text>
+            </g>`
+          : s2
+          ? `
+            <g transform="translate(34,182)">
+              <rect x="3" y="4" width="712" height="128" rx="12" fill="var(--svg-shadow)" opacity="0.15"/>
+              <rect width="712" height="128" rx="12" fill="var(--svg-pill-bg)" stroke="var(--svg-violet-stroke)" stroke-width="2"/>
+              <text x="20" y="29" class="svg-card-kicker" fill="var(--svg-violet-stroke)">${t.tobeTitle}</text>
+              <rect x="444" y="13" width="248" height="24" rx="12" fill="var(--sand)" stroke="var(--warn)" stroke-width="1.2"/>
+              <text x="568" y="29" text-anchor="middle" class="svg-node-sub">${t.tobeTag}</text>
+              <text x="20" y="57" class="svg-node-sub">${t.tobeDesc}</text>
+              <g transform="translate(20,72)">
+                <rect width="162" height="38" rx="8" fill="var(--warn-bg)" stroke="var(--bad)" stroke-width="1.4"/>
+                <text x="81" y="23" text-anchor="middle" class="svg-pill-txt">${t.chk1}</text>
+                <rect x="172" y="0" width="162" height="38" rx="8" fill="var(--svg-sand-top)" stroke="var(--warn)" stroke-width="1.2"/>
+                <text x="253" y="23" text-anchor="middle" class="svg-pill-txt">${t.chk2}</text>
+                <rect x="344" y="0" width="162" height="38" rx="8" fill="var(--svg-violet-top)" stroke="var(--svg-violet-stroke)" stroke-width="1.2"/>
+                <text x="425" y="23" text-anchor="middle" class="svg-pill-txt">${t.chk3}</text>
+                <rect x="516" y="0" width="156" height="38" rx="8" fill="var(--card-2)" stroke="var(--line-strong)" stroke-width="1.2"/>
+                <text x="594" y="23" text-anchor="middle" class="svg-pill-txt">${t.chk4}</text>
+              </g>
+            </g>`
+          : `
+            <g transform="translate(34,196)">
+              <rect x="3" y="4" width="712" height="108" rx="12" fill="var(--svg-shadow)" opacity="0.14"/>
+              <rect width="712" height="108" rx="12" fill="var(--svg-green-top)" stroke="var(--good)" stroke-width="2"/>
+              <text x="24" y="34" class="svg-card-kicker" fill="var(--ink)">${t.okTitle}</text>
+              <text x="24" y="63" class="svg-node-sm">${t.okSub}</text>
+              <text x="24" y="88" class="svg-card-sub">${t.okNote}</text>
+            </g>`;
+
+        return `
+          <svg class="stage-svg" viewBox="0 0 780 340" role="img" aria-label="Enterprise HIS 4-Department Reverse Workflow Diagram">
+            <defs>
+              <marker id="his-arr-fwd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="${s0 ? "var(--good)" : "var(--muted)"}"/>
+              </marker>
+              <marker id="his-arr-rev" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="${s3 ? "var(--good)" : "var(--svg-violet-stroke)"}"/>
+              </marker>
+              <marker id="his-arr-bad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--bad)"/>
+              </marker>
+            </defs>
+            <rect x="34" y="20" width="712" height="30" rx="15" fill="var(--paper-2)" stroke="var(--line-strong)" stroke-width="1.2"/>
+            <text x="390" y="39" text-anchor="middle" class="svg-node-sub">${t.spine}</text>
+            ${nodes
+              .map(
+                (n) => `
+              <g transform="translate(${n.x},68)">
+                <rect x="3" y="4" width="148" height="72" rx="10" fill="var(--svg-shadow)" opacity="0.14"/>
+                <rect width="148" height="72" rx="10" fill="${n.fill}" stroke="${n.stroke}" stroke-width="1.8"/>
+                <text x="74" y="32" text-anchor="middle" class="svg-node-title">${n.title}</text>
+                <text x="74" y="54" text-anchor="middle" class="svg-node-sub">${n.sub}</text>
+              </g>`
+              )
+              .join("")}
+            ${arrowsHtml}
+            ${s1 ? `<line x1="108" y1="140" x2="108" y2="184" stroke="var(--bad)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#his-arr-bad)"/>` : ""}
+            ${bottomPanel}
+          </svg>`;
+      }
+    },
     "stage-1": {
       en: {
         caption: "Interactive Architecture · Redirect vs. S2S IPN",
