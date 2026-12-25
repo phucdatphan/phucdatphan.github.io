@@ -386,13 +386,14 @@ window.PORTFOLIO_CONFIG = {
     works: {
       en: {
         metaTitle: "System Works — Phan Phuc Dat",
-        metaDescription: "DineSync end-to-end group dining product and the three-stage E-Wallet Payment System architecture, UX/UAT verification and SQL reconciliation.",
+        metaDescription: "DineSync group dining product, anonymized Enterprise HIS 4-department reverse workflow & Go-Live transition UX note, and the three-stage E-Wallet Payment System architecture, UX/UAT verification and SQL reconciliation.",
         overline: "Works",
         title: "Selected system architectures & product case studies.",
-        description: "End-to-end systems and product initiatives: DineSync (zero-login group dining picker, interactive self-claim bill & VietQR settlement) alongside the three-stage E-Wallet payment suite from core specification through SQL reconciliation.",
+        description: "End-to-end systems and product initiatives: DineSync (zero-login group dining picker & VietQR settlement), an anonymized Enterprise HIS field note on 4-department reverse workflows & Go-Live transition UX, and the three-stage E-Wallet payment suite from core specification through SQL reconciliation.",
         filters: {
           all: "All Works",
           product: "Product & UX",
+          enterprise: "Enterprise & HIS",
           architecture: "Architecture & Spec",
           "ux-uat": "Checkout UX & UAT",
           analytics: "SQL & Risk BI"
@@ -400,19 +401,22 @@ window.PORTFOLIO_CONFIG = {
         groups: {
           productTitle: "End-to-End Consumer Product",
           productSub: "01 · Product & UX",
+          enterpriseTitle: "Enterprise Systems & Go-Live Adoption",
+          enterpriseSub: "02 · Enterprise HIS",
           ewalletTitle: "E-Wallet Payment & Reconciliation Suite",
-          ewalletSub: "02 · Stages I – III"
+          ewalletSub: "03 · Stages I – III"
         }
       },
       vi: {
         metaTitle: "Dự Án Hệ Thống — Phan Phúc Đạt",
-        metaDescription: "Sản phẩm DineSync và chuỗi dự án Hệ thống Thanh toán Ví điện tử đầu-cuối: Kiến trúc lõi, Thiết kế UX/UAT và Đối soát SQL.",
+        metaDescription: "Sản phẩm DineSync, ghi chép ẩn danh Enterprise HIS (quy trình đi ngược 4 khoa & trải nghiệm chuyển đổi Go-Live) và chuỗi Hệ thống Thanh toán Ví điện tử đầu-cuối: Kiến trúc lõi, UX/UAT và Đối soát SQL.",
         overline: "Dự án",
         title: "Các kiến trúc hệ thống & nghiên cứu sản phẩm chọn lọc.",
-        description: "Tổng hợp các dự án hệ thống và sản phẩm end-to-end: sản phẩm DineSync (chọn quán 60 giây, tự chạm hóa đơn & chốt tiền VietQR) cùng chuỗi dự án Ví điện tử từ đặc tả kiến trúc, UX/UAT đến phân tích đối soát tài chính ba bên.",
+        description: "Tổng hợp các dự án hệ thống và sản phẩm end-to-end: DineSync (chọn quán 60 giây & chốt VietQR), ghi chép ẩn danh Enterprise HIS về quy trình đi ngược 4 khoa & trải nghiệm chuyển đổi Go-Live, cùng chuỗi dự án Ví điện tử từ đặc tả kiến trúc, UX/UAT đến đối soát tài chính ba bên.",
         filters: {
           all: "Tất cả dự án",
           product: "Sản phẩm & UX",
+          enterprise: "Hệ thống & HIS",
           architecture: "Kiến trúc & Đặc tả",
           "ux-uat": "Checkout UX & UAT",
           analytics: "Đối soát SQL & BI"
@@ -420,8 +424,10 @@ window.PORTFOLIO_CONFIG = {
         groups: {
           productTitle: "Sản phẩm hoàn chỉnh",
           productSub: "01 · Sản phẩm & UX",
+          enterpriseTitle: "Hệ Thống Doanh Nghiệp & Go-Live UX",
+          enterpriseSub: "02 · HIS Doanh nghiệp",
           ewalletTitle: "Chuỗi Hệ thống Thanh toán Ví điện tử",
-          ewalletSub: "02 · Giai đoạn I – III"
+          ewalletSub: "03 · Giai đoạn I – III"
         }
       }
     },
@@ -596,6 +602,27 @@ window.PORTFOLIO_CONFIG = {
           { id: "S3", label: "Ra mắt", state: "next" }
         ],
         ctaLabel: "Xem câu chuyện & Trải nghiệm"
+      }
+    },
+    {
+      id: "his-rollback",
+      category: "enterprise",
+      domain: "Enterprise HIS · BA · Product UX",
+      codeUrl: "",
+      tags: ["HIS Workflow", "Process Mapping", "Go-Live Training", "UX Suggestion"],
+      en: {
+        stage: "Case Study",
+        status: "Anonymized Field Note",
+        title: "Enterprise HIS — 4-Department Reverse Workflow & Go-Live Transition UX",
+        abstract: "Anonymized field note spanning Reception → Outpatient → Inpatient → Billing & BHYT — walking through the 4-department reverse flow for medication returns and simple UI wording ideas for smoother Go-Live transition.",
+        mechanism: "Documents the forward/reverse handoff order across BHYT, Finance, Pharmacy, and Doctors, paired with plain-language message ideas and a 1-page role guide (observation & suggestion only, no code built)."
+      },
+      vi: {
+        stage: "Case Study",
+        status: "Ghi chép ẩn danh thực địa",
+        title: "Enterprise HIS — Quy Trình Đi Ngược 4 Khoa & Trải Nghiệm Chuyển Đổi Go-Live",
+        abstract: "Ghi chép ẩn danh trên mạch Tiếp nhận → Ngoại trú → Nội trú → Thanh toán & BHYT — mô tả ngắn gọn quy trình đi ngược 4 khoa khi trả/đổi thuốc và gợi ý cách hiển thị thông báo dễ hiểu hơn khi Go-Live.",
+        mechanism: "Hệ thống hóa thứ tự phối hợp giữa BHYT, Tài chính, Dược và Bác sĩ kèm gợi ý câu chữ trên màn hình và bảng hướng dẫn nhanh 1 trang (quan sát & đề xuất đơn giản, không triển khai code)."
       }
     },
     {
@@ -984,6 +1011,174 @@ window.PORTFOLIO_CONFIG = {
             }
           ]
         }
+      }
+    },
+
+    "his-rollback": {
+      codeUrl: "",
+      en: {
+        overline: "Field Note · Enterprise HIS Case Study",
+        title: "Enterprise HIS — 4-Department Reverse Workflow & Go-Live Transition UX",
+        lead: "Anonymized field note spanning Reception → Outpatient → Inpatient → Billing & BHYT — walking through the 4-department reverse flow for medication returns and simple UI wording ideas for smoother Go-Live transition.",
+        meta: "Anonymized Field Note · BA & Product UX · Vietnam BHYT Workflow",
+        sections: [
+          {
+            heading: "Context & Hospital Workflow Spine",
+            paragraphs: [
+              "During a Hospital Information System (HIS) rollout aligned with Vietnam BHYT workflows, business analysis work covered the end-to-end flow from Reception → Outpatient → Inpatient → Billing & BHYT Verification — writing requirements, recording cross-department meeting minutes, and guiding frontline staff on how to use the new system."
+            ],
+            callout: {
+              title: "Transparency Note",
+              text: "All employer identities, hospital names, and internal data are completely anonymized. This case study describes real workflow observations and simple suggestions for UI wording and training — not coded or shipped software."
+            },
+            bullets: [
+              "Reception registers the visit, checks BHYT card and routing eligibility, and opens the initial patient record.",
+              "Outpatient & Inpatient clinicians record exams, lab orders, and prescriptions; open outpatient items wrap up cleanly before inpatient transfer.",
+              "Pharmacy checks stock, approves release tickets, and dispenses medication — preventing direct edits to already-dispensed prescriptions.",
+              "Finance / Cashier collects payments or deposits and issues receipts — holding Pharmacy reversal until the receipt is voided.",
+              "BHYT Verification confirms the reimbursement statement — the outermost checkpoint opened first whenever changes are needed."
+            ]
+          },
+          {
+            heading: "4-Department Reverse Flow & Go-Live Reality",
+            paragraphs: [
+              "When a patient returns or changes medication after billing and BHYT confirmation, no single desk can edit the record on its own. Four departments step backward in exact order to keep stock, cashier totals, and BHYT statements aligned."
+            ],
+            bullets: [
+              "Reverse 4-step order: (1) BHYT cancels confirmation → (2) Finance voids the receipt → (3) Pharmacy reverses approval & restocks → (4) Doctor unlocks and enters the new prescription.",
+              "Legacy interface habits: After years on an older HIS layout, frontline staff need time to adjust; when a step gets paused, it is natural to assume the software itself is acting up.",
+              "Limited context on screen: Generic notices rarely tell users who holds the active step, while specific details sit in technical logs that clinicians and clerks cannot easily read during a shift."
+            ],
+            callout: {
+              title: "Key Observation from Go-Live",
+              text: "The 4-step reverse sequence itself protects data well. Confusion mostly grows when the screen does not say in plain language whether a pause comes from workflow order, unfamiliar UI, or a genuine technical issue."
+            }
+          },
+          {
+            heading: "Simple Suggestions for UI Wording & Role Guidance",
+            paragraphs: [
+              "Rather than adding heavy software features, the lightest improvement is clearer on-screen wording paired with a 1-page quick guide by role — leaving every existing department check unchanged."
+            ],
+            bullets: [
+              "State the active step in plain words: e.g. 'Cannot edit this prescription yet because BHYT confirmation is still active — this is a normal workflow step.'",
+              "Show the 4-step reverse reminder right below so everyone sees immediately which department acts first.",
+              "Separate technical interruptions clearly: when a real connection or server issue occurs, state plainly that it is not a user mistake and ask IT support to check it."
+            ],
+            table: {
+              caption: "1-Page Reverse-Flow Quick Guide by Role",
+              headers: ["Role", "When to Act", "Check First", "Action & Notify Next"],
+              rows: [
+                ["BHYT", "Return/change requested post-confirmation", "Matching visit & adjustment reason", "Step 1: Cancel confirmation → notify Finance."],
+                ["Finance", "Active payment receipt exists", "BHYT finished Step 1", "Step 2: Void receipt for the shift → notify Pharmacy."],
+                ["Pharmacy", "Physical medication returned", "Finance finished Step 2; verify count", "Step 3: Reverse & restock → notify Doctor."],
+                ["Doctor", "Rewriting prescription post-return", "Steps 1–3 cleared", "Step 4: Unlock Rx & enter new medication."],
+                ["Reception", "Updating BHYT card/route mid-visit", "No active receipt or BHYT lock", "Update details → notify clinic to re-check."]
+              ]
+            }
+          },
+          {
+            heading: "Go-Live Support Classification & Key Takeaways",
+            paragraphs: [
+              "Sharing one simple 3-row guide helps support teams and meeting minutes route everyday Go-Live questions calmly from the very first check-in."
+            ],
+            table: {
+              caption: "Quick Classification for Go-Live Support",
+              headers: ["Situation", "How to Recognize It", "Software Issue?", "Next Step"],
+              rows: [
+                ["Still learning new UI", "Unfamiliar layout, skipped field, or wrong tab", "No", "Walk through the 1-page guide; clarify confusing labels."],
+                ["Waiting on another desk", "BHYT, Finance, or Pharmacy still holds a step", "No", "Share the 4-step reverse order & coordinate with that desk."],
+                ["Genuine technical issue", "Frozen screen, disconnect, or wrong total", "Yes", "Save a redacted screenshot & steps, then escalate to IT."]
+              ]
+            },
+            bullets: [
+              "Strict rules work best with plain explanations — multi-department checkpoints protect accuracy only when users understand them immediately.",
+              "Clear UI wording acts as lightweight training — one helpful sentence where a user pauses lowers friction faster than long decks alone.",
+              "Transferable across domains — hospitals, payments, and multi-party service platforms all balance accurate records underneath with calm guidance on top."
+            ]
+          }
+        ]
+      },
+      vi: {
+        overline: "Ghi Chép Thực Địa · Case Study Enterprise HIS",
+        title: "Enterprise HIS — Quy Trình Đi Ngược 4 Khoa & Trải Nghiệm Chuyển Đổi Go-Live",
+        lead: "Ghi chép ẩn danh trên mạch Tiếp nhận → Ngoại trú → Nội trú → Thanh toán & BHYT — mô tả ngắn gọn quy trình đi ngược 4 khoa khi trả/đổi thuốc và gợi ý cách hiển thị thông báo dễ hiểu hơn khi Go-Live.",
+        meta: "Ghi chép ẩn danh thực địa · BA & Product UX · Quy trình BHYT Việt Nam",
+        sections: [
+          {
+            heading: "Bối cảnh & Mạch quy trình bệnh viện",
+            paragraphs: [
+              "Trong đợt triển khai hệ thống thông tin bệnh viện (HIS) theo quy trình BHYT tại Việt Nam, công việc phân tích nghiệp vụ bám sát trọn mạch từ Tiếp nhận → Ngoại trú → Nội trú → Thanh toán & Xác nhận BHYT — gồm viết tài liệu yêu cầu (requirement), ghi biên bản họp liên khoa và trực tiếp hướng dẫn người dùng sử dụng."
+            ],
+            callout: {
+              title: "Ghi chú minh bạch",
+              text: "Toàn bộ tên đơn vị, bệnh viện và dữ liệu nội bộ đều đã ẩn danh hoàn toàn. Bài viết chia sẻ quan sát quy trình thực tế và gợi ý đơn giản về câu chữ giao diện/hướng dẫn vận hành — không phải phần mềm hay mã nguồn được triển khai."
+            },
+            bullets: [
+              "Tiếp nhận đăng ký lượt khám, kiểm tra thẻ và tuyến BHYT, mở hồ sơ ban đầu cho người bệnh.",
+              "Ngoại trú & Nội trú (Bác sĩ / Điều dưỡng) khám bệnh, chỉ định CLS và kê đơn; mục ngoại trú còn mở cần đóng gọn trước khi chuyển nội trú.",
+              "Dược kiểm tra tồn kho, duyệt phiếu xuất và cấp phát thuốc — không cho sửa trực tiếp đơn đã xuất kho.",
+              "Tài chính / Thu ngân thu phí, xử lý tạm ứng và xuất biên lai — giữ thao tác hủy duyệt của Dược cho đến khi hủy biên lai.",
+              "Bộ phận BHYT đối chiếu quyền lợi và xác nhận chốt bảng kê — là chốt ngoài cùng cần mở trước tiên khi có thay đổi."
+            ]
+          },
+          {
+            heading: "Luồng đi ngược 4 khoa & Thực tế khi Go-Live",
+            paragraphs: [
+              "Khi người bệnh trả hoặc đổi thuốc sau khi đã thanh toán và xác nhận BHYT, các khoa không thể sửa trực tiếp mà phải đi ngược lần lượt đúng thứ tự 4 bước để tồn kho, sổ quỹ và bảng kê BHYT luôn khớp nhau."
+            ],
+            bullets: [
+              "Thứ tự 4 bước đi ngược: (1) BHYT hủy xác nhận → (2) Tài chính hủy biên lai → (3) Dược hủy duyệt & nhận lại thuốc → (4) Bác sĩ mở khóa nhập thuốc mới.",
+              "Quen tay với giao diện HIS cũ: Sau nhiều năm dùng hệ thống cũ, nhân viên y tế cần thời gian làm quen bố cục mới; khi gặp bước bị giữ lại dễ nghĩ phần mềm đang trục trặc.",
+              "Màn hình chưa báo rõ đang vướng ở đâu: Thông báo chung chung không chỉ rõ khoa nào giữ chốt, trong khi chi tiết nằm ở log kỹ thuật khó đọc ngay trong ca trực."
+            ],
+            callout: {
+              title: "Quan sát chính khi Go-Live",
+              text: "Thứ tự đi ngược 4 khoa hoàn toàn hợp lý để giữ số liệu chính xác. Điều khiến người dùng lúng túng nằm ở việc màn hình chưa giải thích rõ bằng tiếng Việt bình thường đang chờ bước quy trình, chưa quen giao diện, hay gặp trục trặc kỹ thuật."
+            }
+          },
+          {
+            heading: "Gợi ý đơn giản cho Giao diện & Hướng dẫn theo vai trò",
+            paragraphs: [
+              "Thay vì xây thêm tính năng phức tạp, cách thiết thực nhất là viết lại thông báo màn hình cho dễ hiểu hơn và phát kèm tờ hướng dẫn nhanh 1 trang theo từng vai trò — giữ nguyên toàn bộ quy tắc kiểm soát giữa các khoa."
+            ],
+            bullets: [
+              "Báo rõ đang vướng ở bước nào bằng câu tiếng Việt bình thường: ví dụ 'Chưa thể sửa đơn thuốc vì hồ sơ đang được BHYT xác nhận — đây là bước quy trình bình thường.'",
+              "Liệt kê ngắn 4 bước đi ngược ngay bên dưới để người dùng biết cần phối hợp với khoa nào trước.",
+              "Tách riêng trường hợp gián đoạn kỹ thuật: nếu thực sự mất kết nối hoặc treo màn hình, nói rõ không phải thao tác sai của người dùng và hướng dẫn báo IT."
+            ],
+            table: {
+              caption: "Hướng dẫn nhanh quy trình đi ngược theo vai trò (1 trang)",
+              headers: ["Vai trò", "Khi nào thao tác", "Kiểm tra trước", "Việc cần làm & Báo ai sau đó"],
+              rows: [
+                ["BHYT", "Có yêu cầu trả/đổi thuốc sau chốt BHYT", "Đúng lượt khám & lý do", "Bước 1: Hủy xác nhận BHYT → báo Tài chính."],
+                ["Tài chính", "Đơn cần trả đã có biên lai thu tiền", "BHYT đã xong Bước 1", "Bước 2: Hủy biên lai trong ca → báo Dược."],
+                ["Dược", "Nhận lại thuốc thực tế từ bệnh nhân/khoa", "Tài chính đã xong Bước 2; đếm đủ", "Bước 3: Hủy duyệt & nhập kho → báo Bác sĩ."],
+                ["Bác sĩ", "Cần kê đơn mới sau khi thu hồi thuốc", "Đủ cả 3 bước trên", "Bước 4: Mở khóa đơn & nhập thuốc mới."],
+                ["Tiếp nhận", "Cần sửa thẻ/tuyến BHYT giữa chừng", "Hết biên lai & chốt BHYT", "Cập nhật đối tượng → báo phòng khám kiểm lại."]
+              ]
+            }
+          },
+          {
+            heading: "Phân loại hỗ trợ Go-Live & 3 bài học BA / Product",
+            paragraphs: [
+              "Dùng chung một bảng phân loại 3 nhóm ngắn gọn giúp đội hỗ trợ và biên bản họp Go-Live chuyển đúng đầu mối ngay từ đầu."
+            ],
+            table: {
+              caption: "Phân loại nhanh câu hỏi khi hỗ trợ Go-Live",
+              headers: ["Nhóm tình huống", "Dấu hiệu nhận diện", "Lỗi phần mềm?", "Cách xử lý ngay"],
+              rows: [
+                ["Chưa quen giao diện mới", "Bỡ ngỡ bố cục, sót ô bắt buộc hoặc nhầm tab", "Không", "Chỉ lại bằng tờ tóm tắt 1 trang; ghi nhận nhãn dễ nhầm."],
+                ["Vướng bước của khoa khác", "Chờ BHYT, Tài chính hoặc Dược hủy chốt", "Không", "Giải thích thứ tự 4 bước & nhờ đúng khoa xử lý tiếp."],
+                ["Trục trặc kỹ thuật thật", "Treo màn hình, mất kết nối hoặc sai số", "Có", "Chụp ảnh (che thông tin người bệnh) & báo đội IT."]
+              ]
+            },
+            bullets: [
+              "Quy trình chặt cần lời giải thích rõ — kiểm soát nhiều khoa bảo vệ số liệu tốt nhất khi người dùng hiểu được ngay trên màn hình.",
+              "Viết thông báo rõ là cách đào tạo nhẹ nhàng nhất — một dòng hướng dẫn đúng lúc giúp giảm bỡ ngỡ nhanh hơn tài liệu dài.",
+              "Áp dụng cho nhiều lĩnh vực — từ bệnh viện, thanh toán đến nền tảng dịch vụ đa bên đều cần cân bằng giữa số liệu chuẩn bên dưới và hướng dẫn dễ hiểu bên trên."
+            ]
+          }
+        ]
       }
     },
 

@@ -107,6 +107,7 @@
 
   function stagePillTone(id) {
     if (id === "dinesync") return "mint";
+    if (id === "his-rollback") return "sand";
     if (id === "stage-1") return "green";
     if (id === "stage-2") return "sand";
     return "violet";
@@ -168,7 +169,7 @@
               <div class="tag-list">${tags}</div>
               <div class="work-actions">
                 <a class="btn-pop" href="dossier.html?id=${encodeURIComponent(work.id)}">${escapeHTML(dossierLabel)} ${arrow}</a>
-                <a class="btn-ghost" href="${escapeHTML(work.codeUrl)}" target="_blank" rel="noreferrer">${escapeHTML(codeLabel)} ${arrow}</a>
+                ${work.codeUrl ? `<a class="btn-ghost" href="${escapeHTML(work.codeUrl)}" target="_blank" rel="noreferrer">${escapeHTML(codeLabel)} ${arrow}</a>` : ""}
               </div>
             </div>`;
         } else {
@@ -196,7 +197,7 @@
               <div class="tag-list">${tags}</div>
               <div class="work-actions">
                 <a class="btn-pop" href="dossier.html?id=${encodeURIComponent(work.id)}">${escapeHTML(dossierLabel)} ${arrow}</a>
-                <a class="btn-ghost" href="${escapeHTML(work.codeUrl)}" target="_blank" rel="noreferrer">${escapeHTML(codeLabel)} ${arrow}</a>
+                ${work.codeUrl ? `<a class="btn-ghost" href="${escapeHTML(work.codeUrl)}" target="_blank" rel="noreferrer">${escapeHTML(codeLabel)} ${arrow}</a>` : ""}
               </div>
             </div>`;
         }
@@ -223,7 +224,8 @@
     const g = page.groups || {};
     if (filter === "all") {
       const productWorks = items.filter((w) => w.layout === "product");
-      const systemWorks = items.filter((w) => w.layout !== "product");
+      const enterpriseWorks = items.filter((w) => w.category === "enterprise");
+      const ewalletWorks = items.filter((w) => w.layout !== "product" && w.category !== "enterprise");
       const groups = [];
       if (productWorks.length) {
         groups.push(`
@@ -235,14 +237,24 @@
             <div class="works-stack">${renderWorkCards(productWorks, true)}</div>
           </div>`);
       }
-      if (systemWorks.length) {
+      if (enterpriseWorks.length) {
+        groups.push(`
+          <div class="works-group">
+            <div class="section-head">
+              <h2>${escapeHTML(g.enterpriseTitle || "Enterprise Systems & Go-Live Adoption")}</h2>
+              <span class="section-count">${escapeHTML(g.enterpriseSub || "02 · Enterprise HIS")}</span>
+            </div>
+            <div class="works-stack">${renderWorkCards(enterpriseWorks, true)}</div>
+          </div>`);
+      }
+      if (ewalletWorks.length) {
         groups.push(`
           <div class="works-group">
             <div class="section-head">
               <h2>${escapeHTML(g.ewalletTitle || "E-Wallet Payment Suite")}</h2>
-              <span class="section-count">${escapeHTML(g.ewalletSub || "02")}</span>
+              <span class="section-count">${escapeHTML(g.ewalletSub || "03")}</span>
             </div>
-            <div class="works-stack">${renderWorkCards(systemWorks, true)}</div>
+            <div class="works-stack">${renderWorkCards(ewalletWorks, true)}</div>
           </div>`);
       }
       return groups.join("");
@@ -488,12 +500,12 @@
         ? [
             { label: `${config.works.length} Dự án`, tone: "green" },
             { label: "Sơ đồ tương tác", tone: "violet" },
-            { label: "FinTech & Sản phẩm", tone: "mint" }
+            { label: "Sản phẩm · FinTech · HIS", tone: "mint" }
           ]
         : [
             { label: `${config.works.length} Projects`, tone: "green" },
             { label: "Interactive Diagrams", tone: "violet" },
-            { label: "FinTech & Product", tone: "mint" }
+            { label: "Product · FinTech · HIS", tone: "mint" }
           ];
 
     return `
@@ -502,6 +514,7 @@
         <div class="filter-bar" role="tablist" aria-label="Filter system works">
           <button class="filter-pill is-active" data-filter="all" type="button" role="tab" aria-selected="true">${escapeHTML(f.all || "All Works")}</button>
           <button class="filter-pill" data-filter="product" type="button" role="tab" aria-selected="false">${escapeHTML(f.product || "Product & FinTech")}</button>
+          <button class="filter-pill" data-filter="enterprise" type="button" role="tab" aria-selected="false">${escapeHTML(f.enterprise || "Enterprise & HIS")}</button>
           <button class="filter-pill" data-filter="architecture" type="button" role="tab" aria-selected="false">${escapeHTML(f.architecture || "Architecture & Spec")}</button>
           <button class="filter-pill" data-filter="ux-uat" type="button" role="tab" aria-selected="false">${escapeHTML(f["ux-uat"] || "Checkout UX & UAT")}</button>
           <button class="filter-pill" data-filter="analytics" type="button" role="tab" aria-selected="false">${escapeHTML(f.analytics || "SQL & Risk BI")}</button>
@@ -960,6 +973,25 @@
             const bullets = sec.bullets?.length
               ? `<ul>${sec.bullets.map((b) => `<li>${escapeHTML(b)}</li>`).join("")}</ul>`
               : "";
+            const tableBlock = sec.table
+              ? `<div class="compare-block">
+                  ${sec.table.caption ? `<h3 class="compare-title">${escapeHTML(sec.table.caption)}</h3>` : ""}
+                  <div class="compare-table-wrap">
+                    <table class="compare-table">
+                      <thead>
+                        <tr>${(sec.table.headers || []).map((h) => `<th>${escapeHTML(h)}</th>`).join("")}</tr>
+                      </thead>
+                      <tbody>
+                        ${(sec.table.rows || [])
+                          .map(
+                            (row) => `<tr>${row.map((cell) => `<td>${escapeHTML(cell)}</td>`).join("")}</tr>`
+                          )
+                          .join("")}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>`
+              : "";
             const callout = sec.callout
               ? `<div class="callout">
                   <div class="callout-header">
@@ -978,7 +1010,7 @@
                   <pre><code>${escapeHTML(sec.code)}</code></pre>
                 </div>`
               : "";
-            return `<div class="section-head section-head--article"><h2>${escapeHTML(sec.heading)}</h2><span class="section-count">0${sIdx + 1}</span></div>${paras}${callout}${bullets}${codeBlock}`;
+            return `<div class="section-head section-head--article"><h2>${escapeHTML(sec.heading)}</h2><span class="section-count">0${sIdx + 1}</span></div>${paras}${callout}${bullets}${tableBlock}${codeBlock}`;
           })
           .join("")}</div>`;
 
@@ -988,7 +1020,7 @@
     return `
       <div class="article-toolbar">
         <a class="btn-ghost" href="works.html">← ${lang === "vi" ? "Quay lại dự án" : "Back to works"}</a>
-        <a class="btn-pop" href="${escapeHTML(entry.codeUrl)}" target="_blank" rel="noreferrer">GitHub Repository ${arrow}</a>
+        ${entry.codeUrl ? `<a class="btn-pop" href="${escapeHTML(entry.codeUrl)}" target="_blank" rel="noreferrer">GitHub Repository ${arrow}</a>` : ""}
       </div>
       <article class="article-sheet${isProduct ? " article-sheet--product" : ""}">
         <header class="article-header">
