@@ -3,12 +3,12 @@ window.PORTFOLIO_CONFIG = {
     name: "Phan Phuc Dat",
     shortName: "Phan Phuc Dat",
     role: {
-      en: "IT Business Analyst & System Architecture · UEH",
-      vi: "Phân Tích Nghiệp Vụ CNTT (ITBA) & Kiến Trúc Hệ Thống · UEH"
+      en: "Product Owner · Digital Products & FinTech Systems",
+      vi: "Product Owner · Sản Phẩm Số & Hệ Thống FinTech"
     },
     footerRole: {
-      en: "IT Business Analyst · Digital Transformation & FinTech · UEH",
-      vi: "IT Business Analyst · Chuyển Đổi Số & Hệ Thống FinTech · UEH"
+      en: "Product Owner · Discovery, Systems & FinTech Products",
+      vi: "Product Owner · Tư Duy Sản Phẩm, Hệ Thống & FinTech"
     },
     location: {
       en: "Ho Chi Minh City, Vietnam",
@@ -49,42 +49,42 @@ window.PORTFOLIO_CONFIG = {
   pages: {
     about: {
       en: {
-        metaTitle: "Phan Phuc Dat — IT Business Analyst & System Architecture",
-        metaDescription: "Portfolio of Phan Phuc Dat — IT Business Analyst, Digital Transformation and FinTech System Architecture.",
+        metaTitle: "Phan Phuc Dat — Product Owner · Digital Products & FinTech Systems",
+        metaDescription: "Portfolio of Phan Phuc Dat — Product Owner growing toward Product Management across consumer UX, enterprise workflows, and FinTech systems.",
         overline: "About",
-        heroSummary: "Pairing BABOK-aligned system specifications directly with working FinTech payment prototypes and analytical SQL pipelines.",
+        heroSummary: "Turning everyday user friction and complex multi-party workflows into clear product decisions—backed by hands-on prototypes, system thinking, and post-launch SQL analytics.",
         heroLocation: "UEH · Ho Chi Minh City",
         greeting: "Hi there.",
         introduction: [
-          "I am an Innovation and Technology graduate (**High Distinction**) from the **University of Economics Ho Chi Minh City (UEH)**, based in Vietnam.",
-          "My work sits at the intersection of [specification-driven business analysis](practice.html), FinTech payment workflows and relational data diagnostics. Rather than treating business documentation and software engineering as separate silos, I pair BABOK-aligned specifications directly with working prototypes and analytical SQL pipelines.",
-          "This website is a quiet record of the [system architectures](works.html) I build, the [methods and tools](stack.html) I rely on and the [field notes](notes.html) I write along the way."
+          "I am an Innovation and Technology graduate (**High Distinction**) from the **University of Economics Ho Chi Minh City (UEH)**, based in Vietnam and building my career along the **Product Owner → Product Manager** path.",
+          "My work sits at the intersection of [product discovery & execution](practice.html), user experience, FinTech payment workflows, and SQL analytics. Rather than treating product decisions and technical systems as separate silos, I bridge business goals, real user friction, and engineering clarity with working prototypes and verifiable data.",
+          "This website is a quiet record of the [product & system case studies](works.html) I build, the [product methods & toolkit](stack.html) I rely on, and the [product & FinTech notes](notes.html) I write along the way."
         ],
         introductionLinks: [
-          { label: "Explore system works", href: "works.html" },
-          { label: "Read field notes", href: "notes.html" }
+          { label: "Explore case studies", href: "works.html" },
+          { label: "Read writing", href: "notes.html" }
         ],
         nowTitle: "Now",
         now: [
           {
             label: "Focus",
-            text: "IT Business Analysis, **Enterprise Digital Transformation** and FinTech payment workflows."
+            text: "Growing from **Product Owner → Product Manager** — sharpening problem discovery, roadmap prioritization, and end-to-end outcome ownership."
           },
           {
-            label: "Architecture",
-            text: "Modeling webhook-driven checkout lifecycles, state transition contracts and idempotent payment guards."
+            label: "Building",
+            text: "Iterating on **DineSync** (0→1 zero-login group dining & VietQR product) while studying B2B2C loyalty, payment, and multi-department workflows."
           },
           {
-            label: "Diagnostics",
-            text: "Auditing multi-party settlement ledgers, conversion funnels and payment anomaly rules in **SQL & Python**."
+            label: "Analytics",
+            text: "Using **SQL & Python** to diagnose checkout conversion funnels, reconcile multi-party ledgers, and turn post-launch metrics into backlog priorities."
           },
           {
             label: "Open",
-            text: "Conversations around IT Business Analysis, Product Systems and FinTech engineering in Vietnam."
+            text: "Conversations around **Product Ownership, Product Management, FinTech, and B2B2C platforms** in Vietnam."
           }
         ],
         exploreTitle: "Explore",
-        explore: "Read my [practice & working methodology](practice.html), explore the [DineSync product case study and E-Wallet system suite](works.html), browse the [technical & BA stack](stack.html), or read bilingual [engineering & BA field notes](notes.html).",
+        explore: "Read my [product practice & methodology](practice.html), explore the [DineSync, Enterprise HIS & E-Wallet case studies](works.html), browse the [product & technical toolkit](stack.html), or read bilingual [product & FinTech essays](notes.html).",
         experienceTitle: "Experience",
         experience: [
           {
@@ -94,9 +94,9 @@ window.PORTFOLIO_CONFIG = {
             period: "Mar 2026 – Nov 2026",
             location: "HCMC, VN",
             bullets: [
-              "Worked directly with **40+ enterprise clients** to gather business requirements, map As-Is workflows, and identify operational challenges across business functions.",
-              "Analyzed client needs and recommended tailored digital transformation solutions including **ERP modules (CRM, HRM), SOC, and API e-invoicing systems**.",
-              "Served as primary liaison between clients and technical teams — coordinating project delivery, supporting **UAT**, and driving solution adoption."
+              "Partnered directly with **40+ enterprise clients** to run discovery, map As-Is workflows, and prioritize operational pain points across business functions.",
+              "Scoped and recommended tailored digital solutions including **ERP modules (CRM, HRM), SOC, and API e-invoicing systems** aligned with client outcomes.",
+              "Acted as the bridge between business stakeholders and engineering teams — aligning delivery scope, running **UAT**, and driving user adoption."
             ]
           },
           {
@@ -106,9 +106,9 @@ window.PORTFOLIO_CONFIG = {
             period: "Aug 2025 – Oct 2025",
             location: "HCMC, VN",
             bullets: [
-              "Analyzed and mapped the As-Is content approval workflow across Account, Creative, Media, and Client stakeholders to isolate bottlenecks and version-control gaps.",
+              "Mapped the end-to-end content approval workflow across Account, Creative, Media, and Client stakeholders to isolate bottlenecks and version-control gaps.",
               "Analyzed survey data from **12 respondents across 4 projects**, quantifying a **54.5-hour** average approval turnaround and a **41.7%** content version mismatch rate.",
-              "Designed a To-Be workflow and proposed an **Airtable No-Code** system with automated notifications and feedback forms to streamline cross-team handoffs."
+              "Designed a streamlined To-Be workflow and proposed an **Airtable No-Code** solution with automated notifications and feedback forms to improve cross-team handoffs."
             ]
           },
           {
@@ -176,42 +176,42 @@ window.PORTFOLIO_CONFIG = {
         ]
       },
       vi: {
-        metaTitle: "Phan Phúc Đạt — IT Business Analyst & Kiến Trúc Hệ Thống",
-        metaDescription: "Hồ sơ năng lực của Phan Phúc Đạt — Phân tích nghiệp vụ CNTT (ITBA), Chuyển đổi số và Kiến trúc hệ thống FinTech.",
+        metaTitle: "Phan Phúc Đạt — Product Owner · Sản Phẩm Số & Hệ Thống FinTech",
+        metaDescription: "Hồ sơ năng lực của Phan Phúc Đạt — Product Owner định hướng phát triển lên Product Manager trong mảng sản phẩm số, quy trình doanh nghiệp và FinTech.",
         overline: "Giới thiệu",
-        heroSummary: "Kết hợp đặc tả hệ thống chuẩn BABOK trực tiếp với bản mẫu thanh toán FinTech chạy thực tế và truy vấn đối soát SQL.",
+        heroSummary: "Chuyển hóa các nút thắt đời thường và quy trình đa bên phức tạp thành quyết định sản phẩm rõ ràng — kết hợp bản mẫu UX, tư duy hệ thống và phân tích dữ liệu SQL sau ra mắt.",
         heroLocation: "UEH · TP. Hồ Chí Minh",
         greeting: "Xin chào.",
         introduction: [
-          "Tôi tốt nghiệp loại **Xuất sắc (High Distinction)** ngành Công nghệ và Đổi mới sáng tạo tại **Đại học Kinh tế TP. Hồ Chí Minh (UEH)**.",
-          "Công việc của tôi nằm ở giao điểm giữa [phân tích nghiệp vụ hướng đặc tả](practice.html), luồng thanh toán FinTech và chẩn đoán dữ liệu quan hệ. Thay vì tách rời tài liệu nghiệp vụ khỏi kỹ thuật phần mềm, tôi kết hợp đặc tả chuẩn BABOK trực tiếp với các bản mẫu hệ thống chạy thực tế và truy vấn phân tích SQL.",
-          "Trang web này là nơi lưu giữ có hệ thống các [kiến trúc dự án](works.html) tôi xây dựng, [phương pháp và bộ công cụ](stack.html) tôi sử dụng, cùng những [ghi chép chuyên môn](notes.html) đúc kết trong quá trình làm việc."
+          "Tôi tốt nghiệp loại **Xuất sắc (High Distinction)** ngành Công nghệ và Đổi mới sáng tạo tại **Đại học Kinh tế TP. Hồ Chí Minh (UEH)**, đang phát triển sự nghiệp theo lộ trình **Product Owner → Product Manager**.",
+          "Công việc của tôi nằm ở giao điểm giữa [khám phá & thực thi sản phẩm](practice.html), trải nghiệm người dùng, hệ thống thanh toán FinTech và phân tích dữ liệu SQL. Thay vì tách rời quyết định sản phẩm khỏi thiết kế kỹ thuật, tôi kết nối mục tiêu kinh doanh, vấn đề thật của người dùng và tính rõ ràng cho đội kỹ thuật thông qua bản mẫu thực tế và dữ liệu kiểm chứng được.",
+          "Trang web này là nơi lưu giữ các [case study sản phẩm & hệ thống](works.html) tôi xây dựng, [phương pháp & bộ công cụ sản phẩm](stack.html) tôi sử dụng, cùng những [bài viết chuyên môn](notes.html) đúc kết trong quá trình làm việc."
         ],
         introductionLinks: [
-          { label: "Xem hồ sơ các dự án", href: "works.html" },
-          { label: "Đọc ghi chép chuyên môn", href: "notes.html" }
+          { label: "Xem các Case Study", href: "works.html" },
+          { label: "Đọc bài viết", href: "notes.html" }
         ],
         nowTitle: "Hiện tại",
         now: [
           {
-            label: "Trọng tâm",
-            text: "Phân tích nghiệp vụ CNTT (ITBA), **Chuyển đổi số doanh nghiệp** và kiến trúc luồng thanh toán FinTech."
+            label: "Định hướng",
+            text: "Phát triển theo lộ trình **Product Owner → Product Manager** — rèn sâu kỹ năng khám phá vấn đề, ưu tiên roadmap và làm chủ kết quả đầu-cuối."
           },
           {
-            label: "Kiến trúc",
-            text: "Mô hình hóa vòng đời thanh toán bất đồng bộ (Webhook/IPN), máy trạng thái đơn hàng và cơ chế chống xử lý trùng (Idempotency)."
+            label: "Sản phẩm",
+            text: "Tiếp tục hoàn thiện **DineSync** (sản phẩm 0→1 chọn quán & chia hóa đơn VietQR) song song nghiên cứu nền tảng B2B2C loyalty, thanh toán và quy trình đa phòng ban."
           },
           {
             label: "Dữ liệu",
-            text: "Kiểm toán sổ cái đối soát đa bên, phân tích phễu chuyển đổi và thiết kế quy tắc phát hiện giao dịch bất thường bằng **SQL & Python**."
+            text: "Dùng **SQL & Python** để chẩn đoán điểm rơi phễu thanh toán, đối soát sổ cái đa bên và biến số liệu sau ra mắt thành đầu việc ưu tiên trong backlog."
           },
           {
             label: "Kết nối",
-            text: "Sẵn sàng trao đổi về cơ hội hợp tác trong mảng IT Business Analysis, Product Systems và FinTech tại Việt Nam."
+            text: "Sẵn sàng trao đổi về **Product Ownership, Product Management, FinTech và nền tảng B2B2C** tại Việt Nam."
           }
         ],
         exploreTitle: "Khám phá",
-        explore: "Tìm hiểu [phương pháp làm việc & tư duy đặc tả](practice.html), xem chi tiết [sản phẩm DineSync và chuỗi dự án hệ thống Ví điện tử](works.html), danh mục [kỹ năng & công cụ](stack.html) hoặc đọc các [bài viết phân tích song ngữ](notes.html).",
+        explore: "Tìm hiểu [phương pháp làm sản phẩm](practice.html), xem chi tiết [các case study DineSync, Enterprise HIS & Ví điện tử](works.html), danh mục [công cụ sản phẩm & kỹ thuật](stack.html) hoặc đọc các [bài viết phân tích song ngữ về Product & FinTech](notes.html).",
         experienceTitle: "Kinh nghiệm làm việc",
         experience: [
           {
@@ -221,9 +221,9 @@ window.PORTFOLIO_CONFIG = {
             period: "03/2026 – 11/2026",
             location: "TP. HCM",
             bullets: [
-              "Làm việc trực tiếp với **hơn 40 khách hàng doanh nghiệp** để khảo sát nhu cầu nghiệp vụ, mô hình hóa quy trình hiện trạng (As-Is) và xác định điểm nghẽn vận hành.",
-              "Phân tích bài toán và đề xuất giải pháp chuyển đổi số phù hợp gồm **các phân hệ ERP (CRM, HRM), trung tâm điều hành SOC và hệ thống hóa đơn điện tử tích hợp API**.",
-              "Làm đầu mối phối hợp giữa khách hàng và đội kỹ thuật — theo dõi tiến độ triển khai, hỗ trợ kiểm thử nghiệm thu (**UAT**) và thúc đẩy người dùng ứng dụng hệ thống."
+              "Đồng hành trực tiếp cùng **hơn 40 khách hàng doanh nghiệp** để khảo sát nhu cầu, lập bản đồ quy trình hiện trạng (As-Is) và ưu tiên các điểm nghẽn vận hành.",
+              "Định phạm vi và đề xuất giải pháp số phù hợp mục tiêu doanh nghiệp gồm **các phân hệ ERP (CRM, HRM), trung tâm điều hành SOC và hệ thống hóa đơn điện tử tích hợp API**.",
+              "Làm cầu nối giữa bài toán kinh doanh và đội kỹ thuật — đồng bộ phạm vi triển khai, hỗ trợ kiểm thử nghiệm thu (**UAT**) và thúc đẩy người dùng ứng dụng hệ thống."
             ]
           },
           {
@@ -233,9 +233,9 @@ window.PORTFOLIO_CONFIG = {
             period: "08/2025 – 10/2025",
             location: "TP. HCM",
             bullets: [
-              "Phân tích và lập bản đồ quy trình duyệt nội dung hiện trạng giữa các nhóm Account, Creative, Media và Khách hàng để khoanh vùng điểm nghẽn và lỗi kiểm soát phiên bản.",
+              "Lập bản đồ quy trình duyệt nội dung đầu-cuối giữa các nhóm Account, Creative, Media và Khách hàng để khoanh vùng điểm nghẽn và lỗ hổng quản lý phiên bản.",
               "Phân tích dữ liệu khảo sát từ **12 thành viên trên 4 dự án**, chỉ ra thời gian duyệt trung bình kéo dài **54,5 giờ** và tỷ lệ sai lệch phiên bản nội dung lên tới **41,7%**.",
-              "Thiết kế quy trình cải tiến (To-Be) và đề xuất hệ thống **Airtable No-Code** có thông báo tự động cùng biểu mẫu phản hồi nhằm đồng bộ phối hợp liên phòng ban."
+              "Thiết kế quy trình cải tiến (To-Be) và đề xuất giải pháp **Airtable No-Code** có thông báo tự động cùng biểu mẫu phản hồi nhằm cải thiện phối hợp liên phòng ban."
             ]
           },
           {
@@ -306,78 +306,78 @@ window.PORTFOLIO_CONFIG = {
 
     practice: {
       en: {
-        metaTitle: "Practice & Methodology — Phan Phuc Dat",
-        metaDescription: "Core IT Business Analysis directions, FinTech system invariants and analytical methodology.",
+        metaTitle: "Product Practice & Method — Phan Phuc Dat",
+        metaDescription: "Full-loop Product Ownership methodology: user discovery, backlog and technical alignment, and post-launch SQL product analytics.",
         overline: "Practice",
-        title: "Specification-driven business analysis & deterministic system design.",
-        description: "Good specifications eliminate ambiguity before code is written; good data diagnostics close the loop after launch. My practice connects both ends of the software lifecycle.",
+        title: "Product ownership connecting user discovery, clear delivery & post-launch data.",
+        description: "Strong product work solves the right problem before engineering begins and measures real behavior after launch. My practice connects both ends of the product lifecycle.",
         listTitle: "Core directions",
         directions: [
           {
             number: "I",
-            title: "Specification & Domain Modeling",
-            question: "How do we translate ambiguous stakeholder requirements into deterministic engineering contracts?",
-            detail: "Applying BABOK frameworks to structure stakeholder matrices, Business & Software Requirements Specifications (BRD/SRS), explicit order state machines and Gherkin (Given-When-Then) acceptance criteria."
+            title: "Problem Discovery & Product Scoping",
+            question: "Which user friction actually matters—and what is the smallest valuable version worth shipping first?",
+            detail: "Applying 5 Whys, competitive positioning, As-Is/To-Be workflow mapping, and pragmatic MVP scoping to validate real needs before jumping to features—across DineSync, hospital Go-Live workflows, and 40+ enterprise client engagements."
           },
           {
             number: "II",
-            title: "Payment & Webhook Reliability",
-            question: "What architectural invariants prevent lost orders, payload tampering, or duplicate fulfillment?",
-            detail: "Decoupling untrusted browser Redirect URLs from authoritative server-to-server IPN callbacks, backed by canonical HMAC-SHA256 verification, constant-time checks, inventory locks and idempotency guards."
+            title: "Backlog Ownership, UX & Technical Alignment",
+            question: "How do we turn product strategy into crystal-clear flows and specs that Design, Engineering, and QA ship confidently?",
+            detail: "Translating priorities into crisp PRDs, interactive Figma journeys, explicit state rules, and Given-When-Then acceptance criteria—even on tricky async payment callbacks and multi-department handoffs."
           },
           {
             number: "III",
-            title: "Settlement Reconciliation & Risk BI",
-            question: "How do post-launch SQL diagnostics uncover silent financial drift and inform product UX?",
-            detail: "Writing relational SQL pipelines (CTEs, Window Functions) and Python anomaly models to reconcile Merchant, Gateway and Bank ledgers while isolating checkout friction and card-testing patterns."
+            title: "Post-Launch Analytics & Product Iteration",
+            question: "What does live data tell us about funnel drop-offs, operational health, and where to invest the next sprint?",
+            detail: "Writing relational SQL queries (CTEs, Window Functions) and Python scripts to diagnose checkout friction, audit multi-party financial/operational integrity, and feed concrete evidence straight back into the roadmap."
           }
         ],
-        worksTitle: "Flagship System Initiative",
+        worksTitle: "Selected Product & System Case Studies",
         methodTitle: "Working method",
         method: [
-          "Every case study begins from first principles: mapping every actor's incentives and failure modes before drawing a single wireframe or endpoint.",
-          "Whenever possible, I validate specifications by building zero-dependency sandboxes, executable Postman suites and reproducible SQLite warehouses so edge cases are observed rather than assumed."
+          "Every case study starts from first principles: understanding each user's real context, incentives, and edge cases before sketching a single screen or spec.",
+          "Whenever possible, I validate product hypotheses with clickable prototypes, working sandboxes, and reproducible SQL analysis rather than stopping at slide-only proposals."
         ],
         methodLinks: [
-          { label: "Browse all system stages", href: "works.html" },
+          { label: "Explore all case studies", href: "works.html" },
           { label: "View GitHub profile", href: "https://github.com/phucdatphan", external: true }
         ]
       },
       vi: {
-        metaTitle: "Phương Pháp & Tư Duy Hệ Thống — Phan Phúc Đạt",
-        metaDescription: "Các hướng tiếp cận cốt lõi trong Phân tích nghiệp vụ CNTT, thiết kế hệ thống thanh toán và phân tích dữ liệu đối soát.",
+        metaTitle: "Phương Pháp Làm Sản Phẩm — Phan Phúc Đạt",
+        metaDescription: "Phương pháp làm sản phẩm đầu-cuối: khám phá vấn đề người dùng, quản trị backlog đồng bộ kỹ thuật và tối ưu bằng dữ liệu SQL sau ra mắt.",
         overline: "Phương pháp",
-        title: "Phân tích nghiệp vụ hướng đặc tả & thiết kế hệ thống tất định.",
-        description: "Một bản đặc tả tốt triệt tiêu sự mơ hồ trước khi viết dòng code đầu tiên; một hệ thống chẩn đoán dữ liệu tốt khép kín vòng lặp cải tiến sau khi sản phẩm ra mắt. Phương pháp của tôi kết nối chặt chẽ cả hai đầu vòng đời đó.",
-        listTitle: "Ba trụ cột chuyên môn",
+        title: "Làm sản phẩm xuyên suốt từ khám phá vấn đề, triển khai rõ ràng đến dữ liệu sau ra mắt.",
+        description: "Làm sản phẩm tốt bắt đầu từ việc chọn đúng bài toán trước khi viết code và đo lường hành vi thật sau khi phát hành. Phương pháp của tôi kết nối chặt cả hai đầu của vòng đời sản phẩm.",
+        listTitle: "Ba trụ cột làm sản phẩm",
         directions: [
           {
             number: "I",
-            title: "Đặc Tả Nghiệp Vụ & Mô Hình Hóa Miền",
-            question: "Làm thế nào chuyển hóa yêu cầu đa chiều từ các bên liên quan thành bản hợp đồng kỹ thuật không mơ hồ?",
-            detail: "Ứng dụng khung chuẩn BABOK để xây dựng ma trận Stakeholder, tài liệu BRD/SRS, máy trạng thái (State Machine) tường minh và tiêu chí nghiệm thu Gherkin (Given-When-Then) có thể kiểm thử trực tiếp."
+            title: "Khám Phá Vấn Đề & Định Phạm Vi Sản Phẩm",
+            question: "Điểm nghẽn nào thực sự đáng giải quyết — và phiên bản gọn nhất mang lại giá trị ngay là gì?",
+            detail: "Ứng dụng 5 Whys, so sánh giải pháp thay thế, lập bản đồ quy trình As-Is/To-Be và cắt phạm vi MVP thực tế trước khi lao vào tính năng — thể hiện qua DineSync, quy trình Go-Live bệnh viện và hơn 40 doanh nghiệp."
           },
           {
             number: "II",
-            title: "Độ Tin Cậy Thanh Toán & Webhook Bất Đồng Bộ",
-            question: "Những chốt chặn kiến trúc nào giúp ngăn chặn mất đơn, giả mạo gói tin hoặc xuất kho trùng lặp?",
-            detail: "Tách biệt hoàn toàn luồng chuyển hướng trình duyệt (Redirect URL) khỏi luồng gọi ngầm giữa hai máy chủ (IPN Webhook), kết hợp chữ ký chuẩn hóa HMAC-SHA256, chống Timing Attack, khóa tồn kho tạm thời và khóa lũy thừa Idempotency."
+            title: "Quản Trị Backlog, UX & Đồng Bộ Kỹ Thuật",
+            question: "Làm thế nào chuyển chiến lược sản phẩm thành luồng trải nghiệm và tiêu chí rõ ràng để Design, Dev và QA cùng chạy mượt?",
+            detail: "Chuyển hóa ưu tiên thành tài liệu PRD súc tích, luồng Figma, quy tắc trạng thái tường minh và tiêu chí Given-When-Then — kể cả trên luồng thanh toán bất đồng bộ và phối hợp liên phòng ban phức tạp."
           },
           {
             number: "III",
-            title: "Đối Soát Quyết Toán & Phân Tích Rủi Ro",
-            question: "Làm sao dùng truy vấn SQL sau ra mắt để phát hiện sai lệch dòng tiền ngầm và dẫn dắt cải tiến UX?",
-            detail: "Thiết kế truy vấn SQL nâng cao (CTE, Window Functions) và kịch bản Python EDA để đối chiếu ba bên giữa Sổ đơn hàng, Log cổng ví và Sao kê ngân hàng, đồng thời bóc tách điểm nghẽn phễu thanh toán."
+            title: "Phân Tích Sau Ra Mắt & Tối Ưu Sản Phẩm",
+            question: "Dữ liệu thực tế nói gì về điểm rơi phễu, sức khỏe vận hành và ưu tiên nên đưa vào sprint kế tiếp?",
+            detail: "Dùng SQL nâng cao (CTE, Window Functions) và Python để tìm điểm rời bỏ phễu thanh toán, kiểm tra độ khớp dữ liệu đa bên và biến bằng chứng định lượng thành quyết định ưu tiên trên roadmap."
           }
         ],
-        worksTitle: "Dự Án Hệ Thống Trọng Điểm",
+        worksTitle: "Các Case Study Sản Phẩm & Hệ Thống",
         methodTitle: "Nguyên tắc thực thi",
         method: [
-          "Mọi nghiên cứu tình huống đều bắt đầu từ gốc rễ: lập bản đồ quyền lợi, rủi ro và kịch bản lỗi biên của từng tác nhân trước khi vẽ wireframe hay thiết kế API.",
-          "Thay vì chỉ dừng ở tài liệu lý thuyết, tôi kiểm chứng đặc tả bằng cách dựng môi trường sandbox chạy thực tế, bộ kiểm thử tự động trên Postman và kho dữ liệu SQLite tái lập được."
+          "Mọi case study đều bắt đầu từ gốc rễ: hiểu rõ bối cảnh sử dụng, động cơ và tình huống biên của từng nhóm người dùng trước khi phác màn hình hay viết yêu cầu.",
+          "Thay vì chỉ dừng ở slide lý thuyết, tôi kiểm chứng giả thuyết sản phẩm bằng prototype tương tác, môi trường chạy mẫu và truy vấn SQL tái lập được."
         ],
         methodLinks: [
-          { label: "Xem toàn bộ các giai đoạn dự án", href: "works.html" },
+          { label: "Xem toàn bộ Case Study", href: "works.html" },
           { label: "Xem hồ sơ GitHub", href: "https://github.com/phucdatphan", external: true }
         ]
       }
@@ -385,48 +385,48 @@ window.PORTFOLIO_CONFIG = {
 
     works: {
       en: {
-        metaTitle: "System Works — Phan Phuc Dat",
-        metaDescription: "DineSync group dining product, anonymized Enterprise HIS 4-department reverse workflow & Go-Live transition UX note, and the three-stage E-Wallet Payment System architecture, UX/UAT verification and SQL reconciliation.",
+        metaTitle: "Product Works & Case Studies — Phan Phuc Dat",
+        metaDescription: "DineSync 0→1 consumer product, anonymized Enterprise HIS workflow UX note, and the E-Wallet FinTech payment product lifecycle.",
         overline: "Works",
-        title: "Selected system architectures & product case studies.",
-        description: "End-to-end systems and product initiatives: DineSync (zero-login group dining picker & VietQR settlement), an anonymized Enterprise HIS field note on 4-department reverse workflows & Go-Live transition UX, and the three-stage E-Wallet payment suite from core specification through SQL reconciliation.",
+        title: "Selected product builds & system case studies.",
+        description: "An end-to-end Product Owner portfolio spanning a 0→1 consumer product (DineSync), enterprise workflow adoption UX (Enterprise HIS), and the full three-stage FinTech payment product lifecycle (E-Wallet).",
         filters: {
           all: "All Works",
           product: "Product & UX",
           enterprise: "Enterprise & HIS",
-          architecture: "Architecture & Spec",
+          architecture: "Core Rules & Spec",
           "ux-uat": "Checkout UX & UAT",
-          analytics: "SQL & Risk BI"
+          analytics: "SQL & Metrics"
         },
         groups: {
-          productTitle: "End-to-End Consumer Product",
+          productTitle: "0→1 Consumer Product",
           productSub: "01 · Product & UX",
-          enterpriseTitle: "Enterprise Systems & Go-Live Adoption",
+          enterpriseTitle: "Enterprise Workflow & Adoption UX",
           enterpriseSub: "02 · Enterprise HIS",
-          ewalletTitle: "E-Wallet Payment & Reconciliation Suite",
+          ewalletTitle: "FinTech Payment Product Lifecycle",
           ewalletSub: "03 · Stages I – III"
         }
       },
       vi: {
-        metaTitle: "Dự Án Hệ Thống — Phan Phúc Đạt",
-        metaDescription: "Sản phẩm DineSync, ghi chép ẩn danh Enterprise HIS (quy trình đi ngược 4 khoa & trải nghiệm chuyển đổi Go-Live) và chuỗi Hệ thống Thanh toán Ví điện tử đầu-cuối: Kiến trúc lõi, UX/UAT và Đối soát SQL.",
+        metaTitle: "Case Study & Dự Án Sản Phẩm — Phan Phúc Đạt",
+        metaDescription: "Sản phẩm tiêu dùng DineSync (0→1), ghi chép quy trình Enterprise HIS và vòng đời sản phẩm Thanh toán Ví điện tử 3 giai đoạn.",
         overline: "Dự án",
-        title: "Các kiến trúc hệ thống & nghiên cứu sản phẩm chọn lọc.",
-        description: "Tổng hợp các dự án hệ thống và sản phẩm end-to-end: DineSync (chọn quán 60 giây & chốt VietQR), ghi chép ẩn danh Enterprise HIS về quy trình đi ngược 4 khoa & trải nghiệm chuyển đổi Go-Live, cùng chuỗi dự án Ví điện tử từ đặc tả kiến trúc, UX/UAT đến đối soát tài chính ba bên.",
+        title: "Các sản phẩm & Case Study hệ thống chọn lọc.",
+        description: "Bộ portfolio Product Owner đầu-cuối từ sản phẩm tiêu dùng 0→1 (DineSync), ghi chép quy trình & trải nghiệm chuyển đổi doanh nghiệp (Enterprise HIS) đến trọn vòng đời sản phẩm thanh toán Ví điện tử.",
         filters: {
           all: "Tất cả dự án",
           product: "Sản phẩm & UX",
           enterprise: "Hệ thống & HIS",
-          architecture: "Kiến trúc & Đặc tả",
+          architecture: "Luật lõi & Đặc tả",
           "ux-uat": "Checkout UX & UAT",
-          analytics: "Đối soát SQL & BI"
+          analytics: "SQL & Chỉ số"
         },
         groups: {
-          productTitle: "Sản phẩm hoàn chỉnh",
+          productTitle: "Sản phẩm tiêu dùng (0→1)",
           productSub: "01 · Sản phẩm & UX",
-          enterpriseTitle: "Hệ Thống Doanh Nghiệp & Go-Live UX",
+          enterpriseTitle: "Quy trình Doanh nghiệp & Go-Live UX",
           enterpriseSub: "02 · HIS Doanh nghiệp",
-          ewalletTitle: "Chuỗi Hệ thống Thanh toán Ví điện tử",
+          ewalletTitle: "Vòng Đời Sản Phẩm Thanh Toán Ví Điện Tử",
           ewalletSub: "03 · Giai đoạn I – III"
         }
       }
@@ -434,24 +434,24 @@ window.PORTFOLIO_CONFIG = {
 
     notes: {
       en: {
-        metaTitle: "Blog & Field Notes — Phan Phuc Dat",
-        metaDescription: "In-depth blog essays and bilingual engineering notes on product design, IT Business Analysis, FinTech payment invariants and applied AI in production.",
-        overline: "Blog & Field Notes",
-        title: "Blog essays & field notes on product design, payment systems and applied AI.",
-        description: "In-depth blog essays and concise engineering notes distilled from product builds, system specs and FinTech analysis.",
+        metaTitle: "Writing & Product Notes — Phan Phuc Dat",
+        metaDescription: "In-depth essays and concise notes on Product Management, UX, FinTech payment systems, and applied AI in production.",
+        overline: "Writing & Notes",
+        title: "Essays & notes on product decisions, payment systems, and applied AI.",
+        description: "Deep-dive essays and concise notes distilled from building products, collaborating with engineering, and analyzing FinTech flows.",
         archiveTitle: "Writing Archive",
         filters: {
           all: "All Writing",
           blog: "Blog Essays",
-          note: "Field Notes"
+          note: "Short Notes"
         }
       },
       vi: {
-        metaTitle: "Blog & Ghi Chép — Phan Phúc Đạt",
-        metaDescription: "Các bài blog phân tích chuyên sâu và ghi chép kỹ thuật song ngữ về thiết kế sản phẩm, ITBA, kiến trúc thanh toán FinTech và AI trong thực tế.",
-        overline: "Blog & Ghi chép",
-        title: "Blog chuyên sâu và ghi chép ngắn về sản phẩm, thanh toán và AI trong FinTech.",
-        description: "Các bài blog phân tích chuyên sâu cùng ghi chép kỹ thuật ngắn đúc kết từ dự án thực tế và bài toán ngành tài chính.",
+        metaTitle: "Bài Viết & Ghi Chép Sản Phẩm — Phan Phúc Đạt",
+        metaDescription: "Các bài viết chuyên sâu và ghi chép ngắn song ngữ về quản trị sản phẩm, UX, hệ thống FinTech và AI ứng dụng trong thực tế.",
+        overline: "Bài viết & Ghi chép",
+        title: "Bài viết chuyên sâu và ghi chép ngắn về sản phẩm, thanh toán và AI trong FinTech.",
+        description: "Góc nhìn thực tế đúc kết từ quá trình làm sản phẩm, phối hợp kỹ thuật và phân tích luồng nghiệp vụ FinTech.",
         archiveTitle: "Danh mục bài viết",
         filters: {
           all: "Tất cả",
@@ -463,70 +463,70 @@ window.PORTFOLIO_CONFIG = {
 
     stack: {
       en: {
-        metaTitle: "Stack & Tooling — Phan Phuc Dat",
-        metaDescription: "Business analysis frameworks, backend prototyping languages, analytical SQL and product tooling.",
+        metaTitle: "Product Stack & Toolkit — Phan Phuc Dat",
+        metaDescription: "Product discovery, roadmapping, SQL product analytics, UX prototyping, and technical fluency toolkit.",
         overline: "Stack",
-        title: "Methods, languages and working tools.",
-        description: "A curated set of analysis standards, query languages and engineering tools used across my system specifications and prototypes.",
+        title: "Product toolkit, analytics, and technical fluency.",
+        description: "The discovery methods, prioritization habits, data queries, and hands-on tools I rely on as a Product Owner growing toward Product Management.",
         sectionTitle: "Domains & Tooling",
         categories: [
           {
-            code: "BA · Specs",
-            title: "Business Analysis & Domain Modeling",
-            description: "Frameworks and notations for eliciting requirements, mapping workflows and defining unambiguous state transitions.",
-            items: ["BABOK", "BRD / SRS", "Agile / Scrum", "Gherkin (Given-When-Then)", "State Machines", "BPMN Workflows", "Stakeholder Matrix"]
+            code: "Product · Delivery",
+            title: "Product Discovery, Roadmapping & Backlog Ownership",
+            description: "Frameworks for framing real user problems, prioritizing pragmatic MVPs, and aligning stakeholders around clear delivery outcomes.",
+            items: ["Product Discovery", "PRD / BRD", "Prioritization & Roadmapping", "Agile / Scrum", "User Stories & Gherkin AC", "Design Thinking", "Process & State Modeling", "Stakeholder Alignment", "BABOK"]
           },
           {
-            code: "Data · SQL",
-            title: "Relational Diagnostics & Analytics",
-            description: "Querying multi-table operational warehouses, modeling conversion funnels and auditing financial settlements.",
-            items: ["SQL (CTEs & Window Functions)", "SQLite", "Python", "Pandas", "NumPy", "Matplotlib", "Anomaly & Funnel EDA"]
+            code: "Data · Metrics",
+            title: "Product Analytics & Relational Diagnostics",
+            description: "Measuring funnel conversion, auditing operational and financial integrity, and turning post-launch signals into roadmap decisions.",
+            items: ["SQL (CTEs & Window Functions)", "Funnel & Conversion Analysis", "SQLite", "Python", "Pandas", "NumPy", "Anomaly & Reconciliation EDA"]
           },
           {
-            code: "Core · Dev",
-            title: "Backend Prototyping & API Architecture",
-            description: "Building lightweight, deterministic sandboxes to validate webhook lifecycles, cryptographic signatures and idempotency.",
-            items: ["Node.js", "FastAPI", "HMAC-SHA256", "REST Webhooks / IPN", "C / C++", "HTML / CSS", "JavaScript"]
+            code: "UX · Quality",
+            title: "User Flows, Prototyping & Release Readiness",
+            description: "Sketching clean interaction flows, verifying edge cases before launch, and keeping sprint documentation transparent across teams.",
+            items: ["Figma", "Wireframing & User Flows", "UAT & Release QA", "Postman", "Mermaid.js", "Jira", "Notion", "Airtable"]
           },
           {
-            code: "UX · QA",
-            title: "Interface Design, Verification & Collaboration",
-            description: "Wireframing interactive user journeys, executing UAT suites and maintaining traceable engineering documentation.",
-            items: ["Figma", "Mermaid.js", "Postman", "UAT Test Matrix", "Jira", "Airtable", "Notion", "Git & GitHub", "Google Cloud Platform", "VS Code"]
+            code: "Tech · Fluency",
+            title: "Technical Fluency & Working Prototypes",
+            description: "Hands-on familiarity with APIs, webhooks, and lightweight sandboxes so trade-off conversations with engineers stay grounded in reality.",
+            items: ["REST APIs & Webhooks / IPN", "Node.js", "FastAPI", "HMAC-SHA256 & Idempotency", "HTML / CSS / JS", "Git & GitHub", "Google Cloud Platform"]
           }
         ]
       },
       vi: {
-        metaTitle: "Phương Pháp & Công Cụ — Phan Phúc Đạt",
-        metaDescription: "Khung phân tích nghiệp vụ BABOK, truy vấn SQL phân tích, ngôn ngữ lập trình mẫu và công cụ thiết kế kiểm thử.",
+        metaTitle: "Bộ Công Cụ Sản Phẩm — Phan Phúc Đạt",
+        metaDescription: "Bộ công cụ khám phá sản phẩm, quản trị backlog, phân tích dữ liệu SQL, thiết kế UX và nền tảng kỹ thuật.",
         overline: "Công cụ",
-        title: "Phương pháp luận, ngôn ngữ truy vấn và bộ công cụ thực thi.",
-        description: "Tập hợp các tiêu chuẩn phân tích nghiệp vụ, ngôn ngữ dữ liệu và công cụ kỹ thuật tôi sử dụng trực tiếp trong các hồ sơ hệ thống.",
+        title: "Bộ công cụ sản phẩm, dữ liệu và nền tảng kỹ thuật.",
+        description: "Các phương pháp khám phá, sắp xếp ưu tiên, truy vấn dữ liệu và công cụ thực thi tôi sử dụng ở vai trò Product Owner hướng tới Product Manager.",
         sectionTitle: "Nhóm Năng Lực & Công Cụ",
         categories: [
           {
-            code: "BA · Đặc tả",
-            title: "Phân Tích Nghiệp Vụ & Mô Hình Hóa Quy Trình",
-            description: "Các khung chuẩn và ký hiệu dùng để khai thác yêu cầu, phân tích luồng As-Is / To-Be và định nghĩa máy trạng thái chặt chẽ.",
-            items: ["BABOK", "BRD / SRS", "Agile / Scrum", "Gherkin (Given-When-Then)", "State Machines", "BPMN Workflows", "Stakeholder Matrix"]
+            code: "Sản phẩm · Thực thi",
+            title: "Khám Phá Sản Phẩm, Lộ Trình & Quản Trị Backlog",
+            description: "Các khung tư duy giúp xác định đúng bài toán người dùng, cắt phạm vi MVP thực tế và đồng bộ các bên liên quan theo mục tiêu chung.",
+            items: ["Product Discovery", "PRD / BRD", "Ưu tiên & Roadmap", "Agile / Scrum", "User Stories & Gherkin AC", "Design Thinking", "Mô hình hóa Quy trình & Trạng thái", "Stakeholder Alignment", "BABOK"]
           },
           {
-            code: "Dữ liệu · SQL",
-            title: "Truy Vấn Dữ Liệu Quan Hệ & Phân Tích Chẩn Đoán",
-            description: "Khai thác kho dữ liệu đa bảng, đo lường phễu chuyển đổi, đối soát tài chính ba bên và phân tích quy luật bất thường.",
-            items: ["SQL (CTEs & Window Functions)", "SQLite", "Python", "Pandas", "NumPy", "Matplotlib", "Phân tích Phễu & Gian lận"]
+            code: "Dữ liệu · Chỉ số",
+            title: "Phân Tích Sản Phẩm & Chẩn Đoán Dữ Liệu",
+            description: "Đo lường chuyển đổi phễu, đối soát độ chính xác vận hành/tài chính và biến số liệu sau ra mắt thành quyết định ưu tiên backlog.",
+            items: ["SQL (CTEs & Window Functions)", "Phân tích Phễu & Chuyển đổi", "SQLite", "Python", "Pandas", "NumPy", "Đối soát & Phát hiện Bất thường"]
           },
           {
-            code: "Lõi · Backend",
-            title: "Xây Dựng Bản Mẫu Kỹ Thuật & Kiến Trúc API",
-            description: "Phát triển các môi trường giả lập độc lập để kiểm chứng luồng Webhook/IPN, bảo mật chữ ký số và khóa chống trùng lặp.",
-            items: ["Node.js", "FastAPI", "HMAC-SHA256", "REST Webhooks / IPN", "C / C++", "HTML / CSS", "JavaScript"]
+            code: "UX · Nghiệm thu",
+            title: "Luồng Trải Nghiệm, Prototype & Kiểm Thử Phát Hành",
+            description: "Phác thảo luồng thao tác gọn gàng, kiểm chứng tình huống biên trước khi phát hành và giữ tài liệu sprint minh bạch giữa các team.",
+            items: ["Figma", "Wireframe & User Flows", "UAT & Release QA", "Postman", "Mermaid.js", "Jira", "Notion", "Airtable"]
           },
           {
-            code: "UX · Kiểm thử",
-            title: "Thiết Kế Giao Diện, Nghiệm Thu UAT & Quản Trị Dự Án",
-            description: "Thiết kế wireframe tương tác, xây dựng kịch bản kiểm thử API/UAT và quản lý tài liệu sản phẩm xuyên suốt các sprint.",
-            items: ["Figma", "Mermaid.js", "Postman", "Ma trận UAT", "Jira", "Airtable", "Notion", "Git & GitHub", "Google Cloud Platform", "VS Code"]
+            code: "Hiểu biết Kỹ thuật",
+            title: "Nền Tảng Kỹ Thuật & Dựng Bản Mẫu Thực Tế",
+            description: "Hiểu sâu cách API, Webhook và sandbox vận hành để trao đổi trade-off sát thực tế với đội kỹ thuật khi thiết kế sản phẩm.",
+            items: ["REST APIs & Webhooks / IPN", "Node.js", "FastAPI", "HMAC-SHA256 & Idempotency", "HTML / CSS / JS", "Git & GitHub", "Google Cloud Platform"]
           }
         ]
       }
@@ -540,7 +540,7 @@ window.PORTFOLIO_CONFIG = {
       layout: "product",
       domain: "Product · UX · VietQR · Agile",
       codeUrl: "https://github.com/phucdatphan/dinesync",
-      tags: ["Design Thinking", "Mobile-First UX", "BRD / SRS", "VietQR", "Agile / Scrum"],
+      tags: ["Design Thinking", "Mobile-First UX", "PRD / Specs", "VietQR", "Agile / Scrum"],
       en: {
         stage: "Consumer Product",
         status: "Sprint 1 / 4",
@@ -607,7 +607,7 @@ window.PORTFOLIO_CONFIG = {
     {
       id: "his-rollback",
       category: "enterprise",
-      domain: "Enterprise HIS · BA · Product UX",
+      domain: "Enterprise HIS · Product & Workflow UX",
       codeUrl: "",
       tags: ["HIS Workflow", "Process Mapping", "Go-Live Training", "UX Suggestion"],
       en: {
@@ -698,7 +698,7 @@ window.PORTFOLIO_CONFIG = {
         overline: "Product Case Study · End-to-End Consumer App",
         title: "DineSync — Group Dining & VietQR Product",
         lead: "Born from a three-act daily loop—indecisive lunch chats, noisy hotpot tables, and awkward parking-lot transfers—DineSync turns picking, claiming dishes, and settling via VietQR into a calm 90-second shared web room with zero sign-up.",
-        meta: "Role: Product Owner & BA · Mobile Web, Zero Login · Sprint 1 / 4",
+        meta: "Role: Product Owner · 0→1 Consumer Product · Sprint 1 / 4",
         storySection: {
           sectionTitle: "Origin Story & Context",
           pill: "01 · Origin",
@@ -857,7 +857,7 @@ window.PORTFOLIO_CONFIG = {
         overline: "Nghiên Cứu Sản Phẩm · Ứng Dụng Tiêu Dùng Đầu-Cuối",
         title: "DineSync — Sản Phẩm Chọn Quán 60s, Tự Chạm Hóa Đơn & VietQR",
         lead: "Xuất phát từ vòng lặp quen thuộc hằng ngày — group chat trôi tin lúc chọn trưa, bàn lẩu ồn ào khó nhập bill và cảnh ngại nhắn đòi tiền lẻ — DineSync gom trọn quy trình từ chọn quán đến chốt tiền VietQR vào một phòng web chung không cần đăng nhập.",
-        meta: "Vai trò: Product Owner & BA · Mobile Web không đăng nhập · Sprint 1 / 4",
+        meta: "Vai trò: Product Owner · Sản phẩm 0→1 · Sprint 1 / 4",
         storySection: {
           sectionTitle: "Câu chuyện khởi nguồn",
           pill: "01 · Bối cảnh",
@@ -1020,7 +1020,7 @@ window.PORTFOLIO_CONFIG = {
         overline: "Field Note · Enterprise HIS Case Study",
         title: "Enterprise HIS — 4-Department Reverse Workflow & Go-Live Transition UX",
         lead: "Anonymized field note spanning Reception → Outpatient → Inpatient → Billing & BHYT — walking through the 4-department reverse flow for medication returns and simple UI wording ideas for smoother Go-Live transition.",
-        meta: "Anonymized Field Note · BA & Product UX · Vietnam BHYT Workflow",
+        meta: "Anonymized Field Note · Product & Workflow UX · Vietnam BHYT Workflow",
         sections: [
           {
             heading: "Context & Hospital Workflow Spine",
@@ -1077,7 +1077,7 @@ window.PORTFOLIO_CONFIG = {
             }
           },
           {
-            heading: "Go-Live Support Classification & Key Takeaways",
+            heading: "Go-Live Support Classification & Product Takeaways",
             paragraphs: [
               "Sharing one simple 3-row guide helps support teams and meeting minutes route everyday Go-Live questions calmly from the very first check-in."
             ],
@@ -1102,7 +1102,7 @@ window.PORTFOLIO_CONFIG = {
         overline: "Ghi Chép Thực Địa · Case Study Enterprise HIS",
         title: "Enterprise HIS — Quy Trình Đi Ngược 4 Khoa & Trải Nghiệm Chuyển Đổi Go-Live",
         lead: "Ghi chép ẩn danh trên mạch Tiếp nhận → Ngoại trú → Nội trú → Thanh toán & BHYT — mô tả ngắn gọn quy trình đi ngược 4 khoa khi trả/đổi thuốc và gợi ý cách hiển thị thông báo dễ hiểu hơn khi Go-Live.",
-        meta: "Ghi chép ẩn danh thực địa · BA & Product UX · Quy trình BHYT Việt Nam",
+        meta: "Ghi chép ẩn danh thực địa · Product & Workflow UX · Quy trình BHYT Việt Nam",
         sections: [
           {
             heading: "Bối cảnh & Mạch quy trình bệnh viện",
@@ -1159,7 +1159,7 @@ window.PORTFOLIO_CONFIG = {
             }
           },
           {
-            heading: "Phân loại hỗ trợ Go-Live & 3 bài học BA / Product",
+            heading: "Phân loại hỗ trợ Go-Live & 3 bài học làm sản phẩm",
             paragraphs: [
               "Dùng chung một bảng phân loại 3 nhóm ngắn gọn giúp đội hỗ trợ và biên bản họp Go-Live chuyển đúng đầu mối ngay từ đầu."
             ],
@@ -1185,7 +1185,7 @@ window.PORTFOLIO_CONFIG = {
     "stage-1": {
       codeUrl: "https://github.com/phucdatphan/e-wallet-payment-simulator",
       en: {
-        overline: "System Dossier · Stage I",
+        overline: "FinTech Case Study · Stage I",
         title: "E-Wallet Payment Simulator & BABOK Architecture",
         lead: "Designing a deterministic Merchant and Payment Gateway sandbox from first principles to prove payment correctness under network drops, replay retries and payload tampering.",
         meta: "Architecture & Security · Node.js & BABOK",
@@ -1229,7 +1229,7 @@ window.PORTFOLIO_CONFIG = {
         ]
       },
       vi: {
-        overline: "Hồ Sơ Hệ Thống · Giai Đoạn I",
+        overline: "Case Study FinTech · Giai Đoạn I",
         title: "Giả Lập Cổng Thanh Toán Ví Điện Tử & Đặc Tả BABOK",
         lead: "Xây dựng môi trường sandbox hai chiều giữa Merchant và Payment Gateway kèm hồ sơ đặc tả BABOK nhằm đảm bảo tính toàn vẹn trạng thái đơn hàng trước lỗi mạng, tấn công giả mạo và gọi lặp Webhook.",
         meta: "Kiến Trúc & Bảo Mật · Node.js & BABOK",
@@ -1277,7 +1277,7 @@ window.PORTFOLIO_CONFIG = {
     "stage-2": {
       codeUrl: "https://github.com/phucdatphan/e-wallet-checkout-ux-uat",
       en: {
-        overline: "System Dossier · Stage II",
+        overline: "FinTech Case Study · Stage II",
         title: "Pre-Launch Checkout UX, Agile Stories & UAT Suite",
         lead: "Bridging backend payment architecture and human interaction through Figma checkout flows, deterministic Given-When-Then stories and rigorous UAT verification.",
         meta: "Checkout UX & Quality Gates · Figma & Postman",
@@ -1313,7 +1313,7 @@ window.PORTFOLIO_CONFIG = {
         ]
       },
       vi: {
-        overline: "Hồ Sơ Hệ Thống · Giai Đoạn II",
+        overline: "Case Study FinTech · Giai Đoạn II",
         title: "Thiết Kế Trải Nghiệm Checkout, User Stories & Bộ Kiểm Thử UAT",
         lead: "Chuyển hóa kiến trúc lõi thành luồng giao diện thân thiện trên Figma, tài liệu Given-When-Then rõ ràng cho lập trình viên và bộ kịch bản nghiệm thu UAT trước giờ vận hành.",
         meta: "UX & Kiểm Thử Nghiệm Thu · Figma & Postman",
@@ -1353,7 +1353,7 @@ window.PORTFOLIO_CONFIG = {
     "stage-3": {
       codeUrl: "https://github.com/phucdatphan/e-wallet-post-launch-analytics",
       en: {
-        overline: "System Dossier · Stage III",
+        overline: "FinTech Case Study · Stage III",
         title: "Post-Launch Funnel, Settlement Reconciliation & Anomaly BI",
         lead: "Auditing operational health after go-live through SQL CTEs, Window Functions, multi-party ledger reconciliation and Python payment anomaly diagnostics.",
         meta: "SQL & Python Diagnostics · Financial Reconciliation",
@@ -1400,7 +1400,7 @@ SELECT * FROM recon_audit WHERE recon_flag <> 'MATCHED';`
         ]
       },
       vi: {
-        overline: "Hồ Sơ Hệ Thống · Giai Đoạn III",
+        overline: "Case Study FinTech · Giai Đoạn III",
         title: "Phân Tích Phễu Sau Ra Mắt, Đối Soát Ba Bên & Phát Hiện Bất Thường",
         lead: "Đo lường sức khỏe vận hành của hệ thống thanh toán bằng SQL (CTE, Window Functions), đối soát tài chính ba bên và phân tích quy luật giao dịch bất thường bằng Python.",
         meta: "Phân Tích SQL & Python · Đối Soát Tài Chính",
@@ -1408,7 +1408,7 @@ SELECT * FROM recon_audit WHERE recon_flag <> 'MATCHED';`
           {
             heading: "Vì Sao Phải Đối Soát Ba Bên?",
             paragraphs: [
-              "Sau khi sản phẩm vận hành thực tế, người làm ITBA cần trả lời chính xác hai câu hỏi cho khối Sản phẩm và Kế toán: khách hàng đang rời bỏ phễu thanh toán ở bước nào, và tiền thực nhận trên sao kê ngân hàng có khớp tuyệt đối với sổ đơn hàng lẫn nhật ký cổng ví hay không?"
+              "Sau khi sản phẩm vận hành thực tế, người làm sản phẩm (PO/PM) cần trả lời chính xác hai câu hỏi cho đội ngũ và Kế toán: khách hàng đang rời bỏ phễu thanh toán ở bước nào, và tiền thực nhận trên sao kê ngân hàng có khớp tuyệt đối với sổ đơn hàng lẫn nhật ký cổng ví hay không?"
             ],
             callout: {
               title: "Đối Soát Tài Chính Ba Bên",
@@ -1482,10 +1482,10 @@ SELECT * FROM recon_audit WHERE recon_flag <> 'MATCHED';`
       number: "02",
       format: "note",
       publishedAt: "2026-11-18",
-      category: { en: "Business Analysis", vi: "Phân Tích Nghiệp Vụ" },
+      category: { en: "Product Delivery", vi: "Thực Thi Sản Phẩm" },
       en: {
         title: "Writing Deterministic Given-When-Then Criteria for Async Workflows",
-        summary: "How structured Gherkin scenarios bridge business analysts, frontend designers, backend engineers and QA testers.",
+        summary: "How structured Gherkin scenarios help product owners align designers, backend engineers and QA testers.",
         meta: "Field Note 02 · Specification Craft",
         paragraphs: [
           "Ambiguity rarely hides in the happy path; it hides in timeouts, duplicate retries and out-of-order events. Prose requirements like 'the system should handle slow callbacks gracefully' leave engineers guessing what exact state transition or UI feedback is expected.",
@@ -1499,7 +1499,7 @@ SELECT * FROM recon_audit WHERE recon_flag <> 'MATCHED';`
         meta: "Ghi Chép 02 · Nghệ Thuật Đặc Tả",
         paragraphs: [
           "Sự mơ hồ trong dự án phần mềm hiếm khi nằm ở luồng thành công; nó luôn ẩn nấp ở các tình huống hết hạn phiên, mạng trễ hoặc gói tin đến lệch thứ tự. Những câu mô tả chung chung như 'hệ thống cần xử lý mượt khi mạng chậm' khiến lập trình viên phải tự suy đoán hành vi.",
-          "Việc viết tiêu chí nghiệm thu theo cấu trúc Given-When-Then buộc người làm BA phải làm rõ từng tiền điều kiện, sự kiện kích hoạt và kết quả đầu ra: đơn đang ở trạng thái nào, kho còn giữ hay đã nhả, giao diện gọi API truy vấn nào và trạng thái nào được ưu tiên nếu tiến trình quét hết hạn chạy song song với callback đến muộn.",
+          "Việc viết tiêu chí nghiệm thu theo cấu trúc Given-When-Then buộc người làm sản phẩm (PO/BA) phải làm rõ từng tiền điều kiện, sự kiện kích hoạt và kết quả đầu ra: đơn đang ở trạng thái nào, kho còn giữ hay đã nhả, giao diện gọi API truy vấn nào và trạng thái nào được ưu tiên nếu tiến trình quét hết hạn chạy song song với callback đến muộn.",
           "Khi đặc tả đạt độ chính xác này, mỗi kịch bản Given-When-Then tự động trở thành cầu nối một-một sang cả code logic lẫn kịch bản kiểm thử UAT."
         ]
       }
@@ -1916,9 +1916,9 @@ SELECT * FROM recon_audit WHERE recon_flag <> 'MATCHED';`
             }
           },
           {
-            heading: "Two operational metrics BA teams should monitor",
+            heading: "Two operational metrics product teams should monitor",
             paragraphs: [
-              "Shipping a review queue is only half the specification; a Business Analyst needs clear health signals to tell whether the human layer actually catches fraud or has quietly turned into rubber-stamping:"
+              "Shipping a review queue is only half the specification; a Product Owner needs clear health signals to tell whether the human layer actually catches fraud or has quietly turned into rubber-stamping:"
             ],
             bullets: [
               "**Override rate:** If ops analysts override 70%+ of alerts in one segment, either the risk threshold is miscalibrated or a rule no longer reflects real user habits (for example, late-night legitimate utility top-ups).",
@@ -1968,9 +1968,9 @@ SELECT * FROM recon_audit WHERE recon_flag <> 'MATCHED';`
             }
           },
           {
-            heading: "Hai chỉ số vận hành BA cần theo dõi sau khi go-live",
+            heading: "Hai chỉ số vận hành nhóm sản phẩm cần theo dõi sau khi go-live",
             paragraphs: [
-              "Thiết kế xong màn hình duyệt mới chỉ là nửa đầu của bài toán. Sau khi vận hành, BA cần theo dõi hai chỉ số sức khỏe để nhận biết sớm dấu hiệu quá tải hoặc lệch ngưỡng:"
+              "Thiết kế xong màn hình duyệt mới chỉ là nửa đầu của bài toán. Sau khi vận hành, Product Owner cần theo dõi hai chỉ số sức khỏe để nhận biết sớm dấu hiệu quá tải hoặc lệch ngưỡng:"
             ],
             bullets: [
               "**Tỷ lệ ghi đè (`Override rate`):** Nếu nhân viên vận hành bỏ qua trên 70% cảnh báo ở một nhóm điều kiện, ngưỡng cảnh báo đang đặt quá nhạy hoặc quy tắc đã lệch khỏi thói quen người dùng thật (ví dụ giao dịch nạp tiền hợp lệ vào khung giờ khuya).",
