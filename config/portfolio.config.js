@@ -50,14 +50,14 @@ window.PORTFOLIO_CONFIG = {
     about: {
       en: {
         metaTitle: "Phan Phuc Dat — Product Owner · Digital Products & FinTech Systems",
-        metaDescription: "Phan Phuc Dat's corner on the web — curious builder passionate about digital products, clean UX, real-world workflows, and FinTech.",
+        metaDescription: "Portfolio of Phan Phuc Dat — passionate about building thoughtful digital products, intuitive UX, and FinTech systems.",
         overline: "About",
-        heroSummary: "Passionate about technology and building digital products — focused on turning everyday friction into clean, intuitive experiences that deliver real value for people.",
+        heroSummary: "Passionate about technology and building digital products — focused on turning everyday user friction into thoughtful, intuitive experiences that deliver lasting value.",
         heroLocation: "UEH · Ho Chi Minh City",
         greeting: "Hi there.",
         introduction: [
-          "I'm Dat — a **High Distinction** graduate in Innovation and Technology from **UEH**. I'm building my career in digital products because I genuinely love solving real user problems and watching a thoughtful idea take shape into something people rely on.",
-          "To me, great product work comes from genuine curiosity about people, clear thinking, and steady growth through real-world projects. Here you'll find [how I approach product work](practice.html), selected [case studies](works.html), my [toolkit](stack.html), and [writing](notes.html) along the way."
+          "I'm Dat — a **High Distinction** graduate in Innovation and Technology from **UEH**. I'm building my career in digital products because I genuinely care about solving meaningful user problems and helping strong ideas grow into products people trust and use every day.",
+          "To me, great products start with deep empathy for users, clear decision-making, and continuous learning through real-world delivery. Here you'll find [my product approach](practice.html), selected [case studies](works.html), my [toolkit](stack.html), and [writing](notes.html) documenting that journey."
         ],
         introductionLinks: [
           { label: "Explore case studies", href: "works.html" },
@@ -71,7 +71,7 @@ window.PORTFOLIO_CONFIG = {
           },
           {
             label: "Building",
-            text: "Continuing to refine **DineSync** (a lightweight group dining & VietQR app) while diving deeper into B2B2C loyalty products and payment experiences."
+            text: "Continuing to evolve **DineSync** (a lightweight group dining & VietQR app) while exploring B2B2C loyalty products and seamless payment experiences."
           },
           {
             label: "Analytics",
@@ -79,11 +79,11 @@ window.PORTFOLIO_CONFIG = {
           },
           {
             label: "Open",
-            text: "Always open to connecting, learning, and talking shop about **digital products, UX, FinTech payments, and B2B2C platforms** in Vietnam."
+            text: "Always open to connecting, exchanging ideas, and learning alongside peers in **digital products, UX, FinTech payments, and B2B2C platforms** in Vietnam."
           }
         ],
         exploreTitle: "Explore",
-        explore: "Explore [how I approach product work](practice.html), browse the [DineSync, Enterprise HIS & E-Wallet case studies](works.html), view my [everyday toolkit](stack.html), or read bilingual [product & FinTech notes](notes.html).",
+        explore: "Feel free to explore [my product approach](practice.html), review the [DineSync, Enterprise HIS & E-Wallet case studies](works.html), browse my [everyday toolkit](stack.html), or read bilingual [product & FinTech notes](notes.html).",
         experienceTitle: "Experience",
         experience: [
           {
@@ -168,7 +168,7 @@ window.PORTFOLIO_CONFIG = {
           }
         ],
         reachTitle: "Reach me through",
-        reachNote: "If you'd like to talk product, explore an idea together, or simply connect, feel free to reach out on whichever channel works best:",
+        reachNote: "If you'd like to discuss digital products, explore potential collaborations, or simply connect, I'd be glad to hear from you via whichever channel works best:",
         reachLinks: [
           { label: "Email", href: "mailto:phucdat.work@gmail.com" },
           { label: "LinkedIn", href: "https://linkedin.com/in/phucdatphan", external: true },
@@ -177,14 +177,14 @@ window.PORTFOLIO_CONFIG = {
       },
       vi: {
         metaTitle: "Phan Phúc Đạt — Product Owner · Sản Phẩm Số & Hệ Thống FinTech",
-        metaDescription: "Góc nhỏ của Phan Phúc Đạt — người trẻ thích công nghệ, mê làm sản phẩm số, trải nghiệm người dùng gọn gàng và hệ thống FinTech.",
+        metaDescription: "Portfolio của Phan Phúc Đạt — đam mê xây dựng sản phẩm số, trải nghiệm người dùng chỉn chu và hệ thống FinTech tại Việt Nam.",
         overline: "Giới thiệu",
-        heroSummary: "Yêu thích công nghệ và xây dựng sản phẩm số — tập trung biến những bài toán quen thuộc hằng ngày thành trải nghiệm gọn gàng, dễ dùng và mang lại giá trị thật cho người dùng.",
+        heroSummary: "Đam mê công nghệ và xây dựng sản phẩm số — tập trung biến những bài toán quen thuộc hằng ngày thành trải nghiệm gọn gàng, chỉn chu và mang lại giá trị rõ ràng cho người dùng.",
         heroLocation: "UEH · TP. Hồ Chí Minh",
         greeting: "Xin chào.",
         introduction: [
-          "Mình là Đạt — tốt nghiệp loại **Xuất sắc** ngành Công nghệ & Đổi mới sáng tạo tại **UEH**. Mình chọn theo đuổi sự nghiệp làm sản phẩm số vì thực sự yêu cảm giác giải quyết đúng vấn đề cho người dùng và nhìn một ý tưởng tốt thành hình từng ngày.",
-          "Với mình, làm sản phẩm hay nhất là khi hiểu sâu người dùng, giữ tư duy rõ ràng và luôn sẵn sàng học hỏi từ thực tế. Ở đây có [cách mình tiếp cận sản phẩm](practice.html), các [dự án chọn lọc](works.html), [bộ công cụ](stack.html) và vài [bài viết](notes.html) ghi lại hành trình đó."
+          "Mình là Đạt — tốt nghiệp loại **Xuất sắc** ngành Công nghệ & Đổi mới sáng tạo tại **UEH**. Mình chọn theo đuổi sự nghiệp xây dựng sản phẩm số vì thực sự yêu thích việc giải quyết đúng bài toán người dùng và đồng hành đưa một ý tưởng tốt thành sản phẩm có giá trị thực tế.",
+          "Với mình, một sản phẩm tốt bắt đầu từ việc hiểu rõ người dùng, giữ tư duy mạch lạc và không ngừng hoàn thiện qua trải nghiệm thực tế. Trang này tổng hợp [phương pháp làm sản phẩm](practice.html), các [dự án chọn lọc](works.html), [bộ công cụ](stack.html) và những [bài viết](notes.html) ghi lại hành trình của mình."
         ],
         introductionLinks: [
           { label: "Xem các Case Study", href: "works.html" },
@@ -198,7 +198,7 @@ window.PORTFOLIO_CONFIG = {
           },
           {
             label: "Sản phẩm",
-            text: "Tiếp tục hoàn thiện **DineSync** (ứng dụng chọn quán & chia hóa đơn VietQR cho nhóm bạn) song song tìm hiểu sâu hơn về sản phẩm B2B2C loyalty và luồng thanh toán."
+            text: "Tiếp tục hoàn thiện **DineSync** (ứng dụng chọn quán & chia hóa đơn VietQR cho nhóm) song song nghiên cứu sâu hơn về sản phẩm B2B2C loyalty và trải nghiệm thanh toán."
           },
           {
             label: "Dữ liệu",
@@ -206,11 +206,11 @@ window.PORTFOLIO_CONFIG = {
           },
           {
             label: "Kết nối",
-            text: "Luôn sẵn sàng kết nối, học hỏi và trao đổi về **sản phẩm số, UX, thanh toán FinTech và nền tảng B2B2C** cùng cộng đồng công nghệ tại Việt Nam."
+            text: "Luôn cởi mở kết nối, học hỏi và trao đổi về **sản phẩm số, UX, thanh toán FinTech và nền tảng B2B2C** cùng cộng đồng sản phẩm & công nghệ tại Việt Nam."
           }
         ],
         exploreTitle: "Khám phá",
-        explore: "Bạn có thể xem [cách mình làm sản phẩm](practice.html), khám phá [các dự án DineSync, Enterprise HIS & Ví điện tử](works.html), xem [bộ công cụ hằng ngày](stack.html) hoặc đọc các [bài viết song ngữ](notes.html).",
+        explore: "Mời bạn xem qua [phương pháp làm sản phẩm](practice.html), khám phá [các dự án DineSync, Enterprise HIS & Ví điện tử](works.html), [bộ công cụ hằng ngày](stack.html) hoặc đọc các [bài viết song ngữ](notes.html).",
         experienceTitle: "Kinh nghiệm làm việc",
         experience: [
           {
@@ -295,7 +295,7 @@ window.PORTFOLIO_CONFIG = {
           }
         ],
         reachTitle: "Liên hệ trực tiếp",
-        reachNote: "Nếu bạn muốn trao đổi về sản phẩm, cơ hội hợp tác hay đơn giản là kết nối làm quen, cứ nhắn mình qua kênh thuận tiện nhất nhé:",
+        reachNote: "Nếu bạn muốn trao đổi về sản phẩm, cơ hội đồng hành hay đơn giản là kết nối trò chuyện, rất vui được nhận tin nhắn của bạn qua kênh thuận tiện nhất:",
         reachLinks: [
           { label: "Email", href: "mailto:phucdat.work@gmail.com" },
           { label: "LinkedIn", href: "https://linkedin.com/in/phucdatphan", external: true },
@@ -310,7 +310,7 @@ window.PORTFOLIO_CONFIG = {
         metaDescription: "Full-loop product craft: user discovery, backlog and technical alignment, and post-launch SQL diagnostics.",
         overline: "Practice",
         title: "Product craft connecting user discovery, clear delivery & post-launch data.",
-        description: "Strong product work solves the right problem before engineering begins and measures real user behavior after launch. My practice connects discovery research, pragmatic scoping, UX clarity, and post-launch SQL diagnostics across both ends of the product lifecycle.",
+        description: "Strong product work starts by solving the right problem before building and learning from real behavior after launch. My approach connects user discovery, pragmatic scoping, clear UX flows, and post-launch SQL diagnostics across the full product lifecycle.",
         listTitle: "Core directions",
         directions: [
           {
@@ -335,8 +335,8 @@ window.PORTFOLIO_CONFIG = {
         worksTitle: "Selected Product & System Case Studies",
         methodTitle: "Working method",
         method: [
-          "Every case study starts from first principles: understanding each user's real operating context, incentives, friction points, and edge cases before sketching a single screen, prioritizing a backlog, or writing clear acceptance criteria for engineering and QA teams to ship.",
-          "Whenever possible, I validate product hypotheses with clickable Figma or web prototypes, working API sandboxes, and reproducible SQL queries instead of stopping at slide-only proposals — keeping design, business, and engineering decisions grounded in evidence."
+          "Every case study starts from first principles: understanding each user's real context, incentives, and edge cases before sketching screens, prioritizing a backlog, or writing acceptance criteria for engineering and QA.",
+          "Whenever possible, I validate product hypotheses with interactive prototypes, working sandboxes, and reproducible SQL queries instead of stopping at slide decks — keeping product, design, and engineering aligned around clear evidence."
         ],
         methodLinks: [
           { label: "Explore all case studies", href: "works.html" },
@@ -348,33 +348,33 @@ window.PORTFOLIO_CONFIG = {
         metaDescription: "Phương pháp làm sản phẩm đầu-cuối: khám phá vấn đề người dùng, quản trị backlog đồng bộ kỹ thuật và tối ưu bằng dữ liệu SQL sau ra mắt.",
         overline: "Phương pháp",
         title: "Làm sản phẩm xuyên suốt từ khám phá vấn đề, triển khai rõ ràng đến dữ liệu sau ra mắt.",
-        description: "Làm sản phẩm tốt bắt đầu từ việc chọn đúng bài toán trước khi viết code và đo lường hành vi thật sau khi phát hành. Phương pháp của tôi kết nối chặt khám phá người dùng, cắt phạm vi MVP, thiết kế UX rõ ràng và phân tích SQL thực tế xuyên suốt cả hai đầu vòng đời sản phẩm.",
+        description: "Làm sản phẩm tốt bắt đầu từ việc chọn đúng bài toán trước khi triển khai và lắng nghe dữ liệu thật sau khi ra mắt. Cách làm của mình kết nối liền mạch từ khám phá nhu cầu người dùng, định phạm vi gọn gàng, thiết kế UX rõ ràng đến tối ưu bằng SQL xuyên suốt vòng đời sản phẩm.",
         listTitle: "Ba trụ cột làm sản phẩm",
         directions: [
           {
             number: "I",
             title: "Khám Phá Vấn Đề & Định Phạm Vi Sản Phẩm",
             question: "Điểm nghẽn nào thực sự đáng giải quyết — và phiên bản gọn nhất mang lại giá trị ngay là gì?",
-            detail: "Ứng dụng 5 Whys, so sánh giải pháp thay thế, lập bản đồ quy trình As-Is/To-Be và cắt phạm vi MVP thực tế trước khi lao vào tính năng — thể hiện qua DineSync, quy trình Go-Live bệnh viện và hơn 40 doanh nghiệp."
+            detail: "Ứng dụng 5 Whys, so sánh giải pháp thay thế, lập bản đồ quy trình As-Is/To-Be và cắt phạm vi MVP thực tế trước khi bắt tay vào xây dựng tính năng — thể hiện qua DineSync, quy trình Go-Live bệnh viện và hơn 40 doanh nghiệp."
           },
           {
             number: "II",
             title: "Quản Trị Backlog, UX & Đồng Bộ Kỹ Thuật",
-            question: "Làm thế nào chuyển chiến lược sản phẩm thành luồng trải nghiệm và tiêu chí rõ ràng để Design, Dev và QA cùng chạy mượt?",
-            detail: "Chuyển hóa ưu tiên thành tài liệu PRD súc tích, luồng Figma, quy tắc trạng thái tường minh và tiêu chí Given-When-Then — kể cả trên luồng thanh toán bất đồng bộ và phối hợp liên phòng ban phức tạp."
+            question: "Làm thế nào chuyển mục tiêu sản phẩm thành luồng trải nghiệm và tiêu chí rõ ràng để Design, Dev và QA cùng phối hợp nhịp nhàng?",
+            detail: "Cụ thể hóa mục tiêu ưu tiên thành tài liệu PRD gọn rõ, luồng Figma, quy tắc trạng thái tường minh và tiêu chí Given-When-Then — kể cả trên các luồng thanh toán bất đồng bộ và phối hợp liên phòng ban."
           },
           {
             number: "III",
             title: "Phân Tích Sau Ra Mắt & Tối Ưu Sản Phẩm",
             question: "Dữ liệu thực tế nói gì về điểm rơi phễu, sức khỏe vận hành và ưu tiên nên đưa vào sprint kế tiếp?",
-            detail: "Dùng SQL nâng cao (CTE, Window Functions) và Python để tìm điểm rời bỏ phễu thanh toán, kiểm tra độ khớp dữ liệu đa bên và biến bằng chứng định lượng thành quyết định ưu tiên trên roadmap."
+            detail: "Sử dụng SQL (CTE, Window Functions) và Python để tìm điểm rời bỏ trong phễu thanh toán, đối soát độ khớp dữ liệu đa bên và đưa bằng chứng định lượng quay lại phục vụ ưu tiên roadmap."
           }
         ],
         worksTitle: "Các Case Study Sản Phẩm & Hệ Thống",
         methodTitle: "Nguyên tắc thực thi",
         method: [
-          "Mọi case study đều bắt đầu từ gốc rễ: hiểu rõ bối cảnh vận hành thực tế, động cơ, điểm nghẽn và các tình huống biên của từng nhóm người dùng trước khi phác màn hình đầu tiên, sắp xếp thứ tự ưu tiên backlog hay viết tiêu chí nghiệm thu rõ ràng cho đội kỹ thuật và QA cùng thực thi.",
-          "Thay vì chỉ dừng ở slide lý thuyết, tôi kiểm chứng giả thuyết sản phẩm bằng prototype tương tác, môi trường API chạy mẫu và truy vấn SQL tái lập được — giúp mọi quyết định giữa kinh doanh, thiết kế và kỹ thuật luôn dựa trên bằng chứng cụ thể thay vì cảm tính thiếu kiểm chứng."
+          "Mọi case study của mình đều bắt đầu từ câu hỏi gốc: hiểu rõ bối cảnh sử dụng, động cơ và các tình huống biên của từng nhóm người dùng trước khi phác màn hình đầu tiên, sắp xếp backlog hay viết tiêu chí nghiệm thu cho đội kỹ thuật.",
+          "Thay vì chỉ dừng ở slide lý thuyết, mình ưu tiên kiểm chứng giả thuyết sản phẩm bằng bản mẫu tương tác, môi trường chạy thử và truy vấn SQL tái lập được — để mọi trao đổi giữa kinh doanh, thiết kế và kỹ thuật đều có cơ sở rõ ràng."
         ],
         methodLinks: [
           { label: "Xem toàn bộ Case Study", href: "works.html" },
@@ -389,7 +389,7 @@ window.PORTFOLIO_CONFIG = {
         metaDescription: "DineSync 0→1 consumer product, anonymized Enterprise HIS workflow UX note, and the E-Wallet FinTech payment product lifecycle.",
         overline: "Works",
         title: "Selected product builds & system case studies.",
-        description: "A hands-on portfolio of product builds and system case studies spanning a 0→1 consumer app (DineSync), enterprise workflow adoption UX (Enterprise HIS), and the E-Wallet payment lifecycle — each documented with interactive diagrams, trade-offs, and verifiable SQL.",
+        description: "A curated set of product builds and case studies I've worked on — spanning a 0→1 consumer app (DineSync), enterprise workflow adoption (Enterprise HIS), and the E-Wallet payment lifecycle, complete with interactive diagrams, key trade-offs, and verifiable SQL.",
         filters: {
           all: "All Works",
           product: "Product & UX",
@@ -412,7 +412,7 @@ window.PORTFOLIO_CONFIG = {
         metaDescription: "Sản phẩm tiêu dùng DineSync (0→1), ghi chép quy trình Enterprise HIS và vòng đời sản phẩm Thanh toán Ví điện tử 3 giai đoạn.",
         overline: "Dự án",
         title: "Các sản phẩm & Case Study hệ thống chọn lọc.",
-        description: "Bộ dự án và case study làm sản phẩm trải dài từ ứng dụng tiêu dùng 0→1 (DineSync), ghi chép quy trình & trải nghiệm chuyển đổi doanh nghiệp (Enterprise HIS) đến trọn vòng đời thanh toán Ví điện tử — đi kèm sơ đồ tương tác, quyết định trade-off và truy vấn SQL kiểm chứng.",
+        description: "Tổng hợp các dự án và case study mình thực hiện — từ ứng dụng tiêu dùng 0→1 (DineSync), ghi chép quy trình chuyển đổi doanh nghiệp (Enterprise HIS) đến trọn vòng đời thanh toán Ví điện tử, kèm sơ đồ tương tác, góc nhìn sản phẩm và truy vấn SQL.",
         filters: {
           all: "Tất cả dự án",
           product: "Sản phẩm & UX",
@@ -438,7 +438,7 @@ window.PORTFOLIO_CONFIG = {
         metaDescription: "In-depth essays and concise notes on product thinking, UX, FinTech payment systems, and applied AI in production.",
         overline: "Writing & Notes",
         title: "Essays & notes on product decisions, payment systems, and applied AI.",
-        description: "Deep-dive essays and concise field notes distilled from shipping products, aligning with engineering teams, and analyzing FinTech payment flows — covering problem discovery, UX trade-offs, system architecture, metrics diagnostics, and applied AI in real-world operations.",
+        description: "Essays and concise notes from building products, collaborating closely with engineering teams, and exploring FinTech systems — covering problem discovery, UX trade-offs, data reconciliation, and applied AI in real-world operations.",
         archiveTitle: "Writing Archive",
         filters: {
           all: "All Writing",
@@ -451,7 +451,7 @@ window.PORTFOLIO_CONFIG = {
         metaDescription: "Các bài viết chuyên sâu và ghi chép ngắn song ngữ về tư duy làm sản phẩm, UX, hệ thống FinTech và AI ứng dụng trong thực tế.",
         overline: "Bài viết & Ghi chép",
         title: "Bài viết chuyên sâu và ghi chép ngắn về sản phẩm, thanh toán và AI trong FinTech.",
-        description: "Góc nhìn thực tế đúc kết từ quá trình làm sản phẩm, phối hợp liên phòng ban cùng đội kỹ thuật và phân tích luồng nghiệp vụ FinTech — đi sâu vào khám phá vấn đề, quyết định UX, kiến trúc hệ thống, chỉ số đo lường, đối soát dữ liệu và ứng dụng AI trong vận hành thực tế.",
+        description: "Những ghi chép và bài viết mình tổng hợp từ quá trình làm sản phẩm, phối hợp cùng đội kỹ thuật và tìm hiểu nghiệp vụ FinTech — xoay quanh cách khám phá vấn đề, thiết kế trải nghiệm UX, đối soát dữ liệu và ứng dụng AI trong vận hành.",
         archiveTitle: "Danh mục bài viết",
         filters: {
           all: "Tất cả",
@@ -467,7 +467,7 @@ window.PORTFOLIO_CONFIG = {
         metaDescription: "Product discovery, roadmapping, SQL product analytics, UX prototyping, and technical fluency toolkit.",
         overline: "Stack",
         title: "Product toolkit, analytics, and technical fluency.",
-        description: "The discovery habits, prioritization frameworks, relational SQL queries, UX prototyping tools, and technical sandboxes I enjoy working with every day — helping turn messy user friction into clean, thoughtful product releases that teams can confidently ship and measure.",
+        description: "The discovery habits, prioritization frameworks, UX prototyping tools, and SQL diagnostics I practice every day — helping turn complex requirements into clean, thoughtful product releases that teams can ship and measure.",
         sectionTitle: "Domains & Tooling",
         categories: [
           {
@@ -501,7 +501,7 @@ window.PORTFOLIO_CONFIG = {
         metaDescription: "Bộ công cụ khám phá sản phẩm, quản trị backlog, phân tích dữ liệu SQL, thiết kế UX và nền tảng kỹ thuật.",
         overline: "Công cụ",
         title: "Bộ công cụ sản phẩm, dữ liệu và nền tảng kỹ thuật.",
-        description: "Những khung tư duy khám phá, cách sắp xếp ưu tiên, truy vấn dữ liệu SQL, công cụ thiết kế UX và môi trường kỹ thuật tôi yêu thích và rèn luyện mỗi ngày — giúp biến các nút thắt phức tạp thành trải nghiệm gọn gàng, dễ dùng, thân thiện hơn và đo lường được sau mỗi lần phát hành.",
+        description: "Những phương pháp khám phá vấn đề, cách ưu tiên công việc, công cụ thiết kế UX và truy vấn SQL mình thực hành mỗi ngày — giúp chuyển hóa yêu cầu phức tạp thành trải nghiệm gọn gàng và có thể đo lường rõ ràng sau khi ra mắt.",
         sectionTitle: "Nhóm Năng Lực & Công Cụ",
         categories: [
           {
@@ -519,13 +519,13 @@ window.PORTFOLIO_CONFIG = {
           {
             code: "UX · Nghiệm thu",
             title: "Luồng Trải Nghiệm, Prototype & Kiểm Thử Phát Hành",
-            description: "Phác thảo luồng thao tác gọn gàng, kiểm chứng tình huống biên trước khi phát hành và giữ tài liệu sprint minh bạch giữa các team.",
+            description: "Phác thảo luồng thao tác gọn gàng, kiểm chứng tình huống biên trước khi phát hành và giữ tài liệu sprint minh bạch giữa các nhóm.",
             items: ["Figma", "Wireframe & User Flows", "UAT & Release QA", "Postman", "Mermaid.js", "Jira", "Notion", "Airtable"]
           },
           {
             code: "Hiểu biết Kỹ thuật",
             title: "Nền Tảng Kỹ Thuật & Dựng Bản Mẫu Thực Tế",
-            description: "Hiểu sâu cách API, Webhook và sandbox vận hành để trao đổi trade-off sát thực tế với đội kỹ thuật khi thiết kế sản phẩm.",
+            description: "Nắm vững cách API, Webhook và môi trường sandbox vận hành để trao đổi phương án kỹ thuật sát thực tế cùng đội ngũ phát triển.",
             items: ["REST APIs & Webhooks / IPN", "Node.js", "FastAPI", "HMAC-SHA256 & Idempotency", "HTML / CSS / JS", "Git & GitHub", "Google Cloud Platform"]
           }
         ]
@@ -643,7 +643,7 @@ window.PORTFOLIO_CONFIG = {
         status: "Kiến trúc lõi & Đặc tả bảo mật",
         title: "Hệ Thống Giả Lập Cổng Thanh Toán Ví Điện Tử & Hồ Sơ Đặc Tả BABOK",
         abstract: "Môi trường sandbox hai máy chủ độc lập (Merchant & Payment Gateway) đi kèm bộ tài liệu đặc tả chuẩn BABOK nhằm mô hình hóa tính toàn vẹn trạng thái thanh toán, xác thực chữ ký mật mã và xử lý bất đồng bộ.",
-        mechanism: "Tách biệt hoàn toàn Return URL trên trình duyệt khỏi luồng gọi ngầm IPN giữa hai máy chủ; áp dụng chuẩn hóa chuỗi ký HMAC-SHA256, so sánh thời gian hằng số, khóa giữ tồn kho và cơ chế lũy thừa Idempotency chống xử lý trùng."
+        mechanism: "Tách biệt hoàn toàn Return URL trên trình duyệt khỏi luồng gọi ngầm IPN giữa hai máy chủ; áp dụng chuẩn hóa chuỗi ký HMAC-SHA256, so sánh thời gian hằng số, khóa giữ tồn kho và cơ chế Idempotency chống xử lý trùng."
       }
     },
     {
@@ -1331,7 +1331,7 @@ window.PORTFOLIO_CONFIG = {
           {
             heading: "Đặc Tả Agile & Nghiệm Thu UAT",
             paragraphs: [
-              "Toàn bộ yêu cầu nghiệp vụ được cụ thể hóa thành bộ tài liệu thực thi đồng bộ giữa BA, Designer, Dev và QA:"
+              "Toàn bộ yêu cầu nghiệp vụ được cụ thể hóa thành bộ tài liệu thực thi đồng bộ giữa đội sản phẩm, Designer, Dev và QA:"
             ],
             bullets: [
               "Luồng Wireframes trên Figma: Bao phủ trọn vẹn từ giỏ hàng, chọn ví, quét mã QR đếm ngược, chờ xác nhận mạng trễ đến màn hình biên lai hoặc thử lại.",
@@ -1495,7 +1495,7 @@ SELECT * FROM recon_audit WHERE recon_flag <> 'MATCHED';`
       },
       vi: {
         title: "Viết Tiêu Chí Nghiệm Thu Given-When-Then Cho Luồng Bất Đồng Bộ",
-        summary: "Cách đặc tả kịch bản Gherkin giúp xóa bỏ khoảng trống hiểu lầm giữa BA, Thiết kế, Lập trình viên và Kiểm thử.",
+        summary: "Cách đặc tả kịch bản Gherkin giúp đội sản phẩm đồng bộ rõ ràng hơn với Thiết kế, Lập trình viên và Kiểm thử.",
         meta: "Ghi Chép 02 · Nghệ Thuật Đặc Tả",
         paragraphs: [
           "Sự mơ hồ trong dự án phần mềm hiếm khi nằm ở luồng thành công; nó luôn ẩn nấp ở các tình huống hết hạn phiên, mạng trễ hoặc gói tin đến lệch thứ tự. Những câu mô tả chung chung như 'hệ thống cần xử lý mượt khi mạng chậm' khiến lập trình viên phải tự suy đoán hành vi.",
