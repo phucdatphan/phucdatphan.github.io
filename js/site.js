@@ -84,8 +84,9 @@
       .join("")}</div>`;
   }
 
-  function renderParagraphs(paragraphs) {
-    return `<div class="prose">${(paragraphs || [])
+  function renderParagraphs(paragraphs, extraClass = "") {
+    const cls = extraClass ? `prose ${extraClass}` : "prose";
+    return `<div class="${cls}">${(paragraphs || [])
       .map((p) => `<p>${richText(p)}</p>`)
       .join("")}</div>`;
   }
@@ -380,7 +381,7 @@
           <h2>${escapeHTML(page.greeting)}</h2>
           <span class="section-count">01 · ${lang === "vi" ? "Hồ sơ" : "Profile"}</span>
         </div>
-        ${renderParagraphs(page.introduction)}
+        ${renderParagraphs(page.introduction, "prose--greeting")}
       </section>
 
       <section class="paper-sheet">

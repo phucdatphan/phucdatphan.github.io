@@ -1071,6 +1071,10 @@ img, svg { display: block; max-width: 100%; }
   text-justify: inter-word;
   text-wrap: pretty;
 }
+.prose--greeting {
+  font-size: 16px;
+  line-height: 1.78;
+}
 .prose p { margin: 0 0 14px; }
 .prose p:last-child { margin-bottom: 0; }
 .prose strong {
@@ -2816,6 +2820,7 @@ input:focus-visible {
   .avatar { width: 76px; height: 76px; border-radius: 11px; }
   .avatar-meta { text-align: left; font-size: 11px; white-space: normal; }
   .hero-summary { font-size: 14.5px; }
+  .prose--greeting { font-size: 15px; line-height: 1.72; }
   .hero-actions { margin-top: 18px; }
   .hero-actions .btn-pop,
   .hero-actions .btn-ghost { min-height: 44px; flex: 1 1 auto; }
