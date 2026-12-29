@@ -50,15 +50,15 @@ window.PORTFOLIO_CONFIG = {
     about: {
       en: {
         metaTitle: "Phan Phuc Dat — Product Owner · Digital Products & FinTech Systems",
-        metaDescription: "Portfolio of Phan Phuc Dat — passionate about building digital products, intuitive UX, enterprise workflows, and FinTech systems.",
+        metaDescription: "Phan Phuc Dat's corner on the web — curious builder passionate about digital products, clean UX, real-world workflows, and FinTech.",
         overline: "About",
-        heroSummary: "Passionate about technology, digital products, and making everyday tasks and messy multi-team workflows simpler and more intuitive — through close user listening, clickable UX prototypes, and SQL.",
+        heroSummary: "Hey, I'm Dat — a curious builder who loves tech, digital products, and turning everyday hassles and messy workflows into something calmer, cleaner, lighter, and genuinely nicer to use every day.",
         heroLocation: "UEH · Ho Chi Minh City",
         greeting: "Hi there.",
         introduction: [
-          "I graduated with **High Distinction** in Innovation and Technology from **UEH** in Ho Chi Minh City. What excites me most is observing how people interact with software every day, spotting quiet moments of friction, and turning messy workflows into products that feel effortless.",
-          "I love working at the intersection of [product discovery & execution](practice.html), UX prototyping, workflow modeling, and post-launch SQL diagnostics — translating real user pain points and business constraints into crisp system rules, clickable prototypes, and thoughtful builds.",
-          "This small corner of the web gathers the [product & system case studies](works.html) I have explored and built — from a 0→1 consumer app and enterprise workflows to E-Wallet payments — alongside the [methods and toolkit](stack.html) I learn with daily and bilingual [essays](notes.html) from practice."
+          "I studied Innovation and Technology at **UEH** in Ho Chi Minh City, and what genuinely gets me excited is paying attention to small everyday annoyances — from chaotic lunch-group chats to multi-step work flows — and figuring out how to make them feel noticeably lighter and easier.",
+          "I enjoy staying hands-on across [discovery and product building](practice.html) — sketching quick screens, testing clickable prototypes, and digging into SQL to see what real data is actually trying to say — so conversations with design and engineering always stay clear and grounded.",
+          "This little corner of the web is where I keep the [projects and case studies](works.html) I've tinkered with — from a 0→1 dining app and hospital workflows to E-Wallet payments — along with the [tools I use daily](stack.html) and bilingual [notes](notes.html) sharing honestly what I'm learning along the way."
         ],
         introductionLinks: [
           { label: "Explore case studies", href: "works.html" },
@@ -68,23 +68,23 @@ window.PORTFOLIO_CONFIG = {
         now: [
           {
             label: "Focus",
-            text: "Continuously learning and sharpening my **product craft** — digging deeper into real user problems, scoping pragmatic releases, and staying close to outcomes after launch."
+            text: "Spending my energy learning and sharpening my **product craft** every day — listening more closely, asking better questions, and focusing on small changes that genuinely help users."
           },
           {
             label: "Building",
-            text: "Iterating on **DineSync** (0→1 zero-login group dining & VietQR product) while studying B2B2C loyalty, payment, and multi-department workflows."
+            text: "Tinkering further with **DineSync** (a lightweight group dining & VietQR app) while learning more about B2B2C loyalty, payment flows, and real-world multi-team workflows."
           },
           {
             label: "Analytics",
-            text: "Using **SQL & Python** to diagnose checkout conversion funnels, reconcile multi-party ledgers, and turn post-launch metrics into backlog priorities."
+            text: "Practicing **SQL & Python** to explore checkout drop-offs, reconcile multi-party data, and build the habit of backing product decisions with real evidence rather than guesswork."
           },
           {
             label: "Open",
-            text: "Always glad to connect, learn, and swap notes on **building digital products, user experience, FinTech payments, and B2B2C platforms** — as well as real-world workflow challenges in Vietnam."
+            text: "Always happy to meet new people, grab a coffee, and chat about **digital products, UX, FinTech payments, or B2B2C platforms** — feel free to say hi anytime."
           }
         ],
         exploreTitle: "Explore",
-        explore: "Read my [product practice & methodology](practice.html), explore the [DineSync, Enterprise HIS & E-Wallet case studies](works.html), browse the [product & technical toolkit](stack.html), or read bilingual [product & FinTech essays](notes.html).",
+        explore: "Feel free to browse [how I approach product work](practice.html), check out the [DineSync, Enterprise HIS & E-Wallet case studies](works.html), peek at my [everyday toolkit](stack.html), or read bilingual [notes on Product & FinTech](notes.html).",
         experienceTitle: "Experience",
         experience: [
           {
@@ -129,7 +129,6 @@ window.PORTFOLIO_CONFIG = {
             degree: "Bachelor of Innovation and Technology",
             period: "Aug 2022 – Apr 2026",
             location: "HCMC, VN",
-            badge: "GPA 3.7 / 4.0 · High Distinction",
             primary: true,
             coursework: ["Innovation Management", "Data Science", "HCI", "AI4Biz", "Digital Transformation"]
           },
@@ -169,7 +168,7 @@ window.PORTFOLIO_CONFIG = {
           }
         ],
         reachTitle: "Reach me through",
-        reachNote: "If you'd like to talk product craft, trade ideas on a build, or swap FinTech notes, feel free to reach out through any channel below:",
+        reachNote: "Want to chat about products, bounce around a side-project idea, or just say hello? Drop me a line on whichever channel feels easiest:",
         reachLinks: [
           { label: "Email", href: "mailto:phucdat.work@gmail.com" },
           { label: "LinkedIn", href: "https://linkedin.com/in/phucdatphan", external: true },
@@ -178,15 +177,15 @@ window.PORTFOLIO_CONFIG = {
       },
       vi: {
         metaTitle: "Phan Phúc Đạt — Product Owner · Sản Phẩm Số & Hệ Thống FinTech",
-        metaDescription: "Hồ sơ năng lực của Phan Phúc Đạt — đam mê xây dựng sản phẩm số, trải nghiệm người dùng, quy trình doanh nghiệp và hệ thống FinTech.",
+        metaDescription: "Góc nhỏ của Phan Phúc Đạt — người trẻ thích công nghệ, mê làm sản phẩm số, trải nghiệm người dùng gọn gàng và hệ thống FinTech.",
         overline: "Giới thiệu",
-        heroSummary: "Đam mê công nghệ, sản phẩm số và cách làm cho những việc quen thuộc hằng ngày lẫn quy trình đa phòng ban trở nên gọn gàng, dễ dùng hơn — qua lắng nghe người dùng, dựng bản mẫu UX và dữ liệu SQL.",
+        heroSummary: "Chào bạn, mình là Đạt — thích công nghệ, mê làm sản phẩm và luôn tò mò cách biến những việc quen thuộc hằng ngày lẫn quy trình rối rắm thành trải nghiệm gọn gàng, nhẹ đầu, thân thiện và thật dễ dùng.",
         heroLocation: "UEH · TP. Hồ Chí Minh",
         greeting: "Xin chào.",
         introduction: [
-          "Tôi tốt nghiệp loại **Xuất sắc** ngành Công nghệ & Đổi mới sáng tạo tại **UEH** (TP. HCM). Điều khiến tôi say mê nhất là quan sát cách con người dùng sản phẩm mỗi ngày, tìm ra những điểm khựng nhỏ nhất và từng bước biến các quy trình rườm rà trở nên gọn gàng, mạch lạc hơn.",
-          "Tôi đặc biệt thích khoảng giao giữa [khám phá & thực thi sản phẩm](practice.html), phác thảo luồng UX, mô hình hóa quy trình và phân tích dữ liệu SQL — nơi những câu chuyện thực tế của người dùng được chuyển thành quy tắc rõ ràng, bản mẫu chạm thử được và giải pháp dễ triển khai.",
-          "Trang web nhỏ này lưu giữ các [case study sản phẩm & hệ thống](works.html) tôi tự tay tìm hiểu và xây dựng — từ ứng dụng 0→1, quy trình doanh nghiệp đến thanh toán Ví điện tử — cùng [bộ công cụ & phương pháp](stack.html) tôi học mỗi ngày và những [bài viết song ngữ](notes.html) đúc kết từ thực tế vận hành."
+          "Mình học Công nghệ & Đổi mới sáng tạo tại **UEH** (TP. HCM), và thứ khiến mình hào hứng nhất mỗi ngày là ngồi để ý những chuyện rất đời thường — từ chuyện nhóm bạn loay hoay chọn quán ăn trưa cho đến các quy trình nhiều bước — rồi tìm cách gỡ rối cho mọi thứ nhẹ nhàng hơn.",
+          "Mình thích vừa [lắng nghe vấn đề và làm sản phẩm](practice.html), vừa tự tay vẽ màn hình thử, chạm vào bản mẫu chạy được và mở SQL lên xem dữ liệu thực tế đang kể chuyện gì — để khi ngồi nói chuyện cùng team thiết kế hay kỹ thuật, tụi mình luôn hiểu nhau nhanh, làm việc vui và rõ ràng nhất.",
+          "Góc nhỏ này lưu lại vài [dự án và case study](works.html) mình tự mày mò làm từ con số 0 đến các luồng thanh toán Ví điện tử, cùng [những công cụ nhỏ](stack.html) mình hay dùng mỗi ngày và vài [bài viết song ngữ](notes.html) chia sẻ chân thật những gì mình học được trên hành trình làm sản phẩm này."
         ],
         introductionLinks: [
           { label: "Xem các Case Study", href: "works.html" },
@@ -196,23 +195,23 @@ window.PORTFOLIO_CONFIG = {
         now: [
           {
             label: "Định hướng",
-            text: "Kiên trì học hỏi và rèn giũa **nghề làm sản phẩm** mỗi ngày — từ đào sâu đúng vấn đề người dùng, cắt phạm vi gọn gàng đến đồng hành cùng đội ngũ sau mỗi lần phát hành."
+            text: "Mình đang dành nhiều thời gian học hỏi và rèn giũa **nghề làm sản phẩm** mỗi ngày — lắng nghe kỹ hơn, hỏi đúng câu hỏi hơn và tập trung vào những thay đổi thật sự có ích cho người dùng."
           },
           {
             label: "Sản phẩm",
-            text: "Tiếp tục hoàn thiện **DineSync** (sản phẩm 0→1 chọn quán & chia hóa đơn VietQR) song song nghiên cứu nền tảng B2B2C loyalty, thanh toán và quy trình đa phòng ban."
+            text: "Tiếp tục chăm chút cho **DineSync** (ứng dụng nhỏ giúp nhóm bạn chọn quán & chia hóa đơn VietQR đỡ rối) song song tìm hiểu thêm về loyalty B2B2C, thanh toán và quy trình nhiều phòng ban."
           },
           {
             label: "Dữ liệu",
-            text: "Dùng **SQL & Python** để chẩn đoán điểm rơi phễu thanh toán, đối soát sổ cái đa bên và biến số liệu sau ra mắt thành đầu việc ưu tiên trong backlog."
+            text: "Chăm chỉ cày **SQL & Python** để tự mình đọc hành vi phễu thanh toán, đối soát số liệu đa bên và tập thói quen ra quyết định sản phẩm dựa trên bằng chứng thật thay vì đoán mò."
           },
           {
             label: "Kết nối",
-            text: "Luôn cởi mở kết nối, học hỏi và trao đổi về **làm sản phẩm số, trải nghiệm người dùng, thanh toán FinTech và nền tảng B2B2C** — cũng như những bài toán vận hành thực tế tại Việt Nam."
+            text: "Rất vui được làm quen, cà phê và trò chuyện về **làm sản phẩm số, UX, thanh toán FinTech hay nền tảng B2B2C** — cứ thoải mái nhắn mình nếu tụi mình cùng chung mối quan tâm nhé."
           }
         ],
         exploreTitle: "Khám phá",
-        explore: "Tìm hiểu [phương pháp làm sản phẩm](practice.html), xem chi tiết [các case study DineSync, Enterprise HIS & Ví điện tử](works.html), danh mục [công cụ sản phẩm & kỹ thuật](stack.html) hoặc đọc các [bài viết phân tích song ngữ về Product & FinTech](notes.html).",
+        explore: "Bạn có thể ghé xem [cách mình làm sản phẩm](practice.html), nghía qua [mấy dự án DineSync, Enterprise HIS & Ví điện tử](works.html), xem [bộ đồ nghề hằng ngày](stack.html) hoặc đọc vài [bài viết song ngữ về Product & FinTech](notes.html).",
         experienceTitle: "Kinh nghiệm làm việc",
         experience: [
           {
@@ -257,7 +256,6 @@ window.PORTFOLIO_CONFIG = {
             degree: "Cử nhân Công nghệ & Đổi mới sáng tạo",
             period: "08/2022 – 04/2026",
             location: "TP. HCM",
-            badge: "GPA 3.7 / 4.0 · Loại Xuất sắc",
             primary: true,
             coursework: ["Quản trị Đổi mới", "Khoa học Dữ liệu", "HCI", "AI4Biz", "Chuyển đổi số"]
           },
@@ -297,7 +295,7 @@ window.PORTFOLIO_CONFIG = {
           }
         ],
         reachTitle: "Liên hệ trực tiếp",
-        reachNote: "Nếu bạn muốn trò chuyện về làm sản phẩm, trao đổi ý tưởng hay chia sẻ góc nhìn FinTech, hãy nhắn mình qua kênh tiện nhất nhé:",
+        reachNote: "Muốn trò chuyện về sản phẩm, rủ cùng làm một ý tưởng hay đơn giản là chào hỏi làm quen? Cứ nhắn mình qua kênh bạn thấy tiện nhất nhé:",
         reachLinks: [
           { label: "Email", href: "mailto:phucdat.work@gmail.com" },
           { label: "LinkedIn", href: "https://linkedin.com/in/phucdatphan", external: true },
