@@ -871,7 +871,7 @@ img, svg { display: block; max-width: 100%; }
   border: 1.4px solid var(--ink);
   border-radius: var(--radius-sheet);
   box-shadow: inset 0 1px 0 var(--specular), var(--pop-shadow-lg);
-  padding: 34px 36px;
+  padding: 34px 34px;
   margin-bottom: 22px;
 }
 .intro-main {
@@ -893,6 +893,8 @@ img, svg { display: block; max-width: 100%; }
   font-family: var(--sans);
   font-size: 15.5px;
   line-height: 1.66;
+  text-align: justify;
+  text-justify: inter-word;
   text-wrap: pretty;
 }
 .hero-actions {
@@ -1059,6 +1061,8 @@ img, svg { display: block; max-width: 100%; }
   font-size: 15px;
   line-height: 1.75;
   color: var(--ink-2);
+  text-align: justify;
+  text-justify: inter-word;
   text-wrap: pretty;
 }
 .prose p { margin: 0 0 14px; }
@@ -2738,7 +2742,7 @@ input:focus-visible {
    ============================ */
 @media (min-width: 1200px) {
   .intro-sheet {
-    padding: 36px 40px;
+    padding: 36px 38px;
     gap: 40px;
   }
   .paper-sheet,
