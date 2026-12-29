@@ -281,13 +281,13 @@
     const heroPills =
       lang === "vi"
         ? [
-            { label: "Product Owner → PM", tone: "green" },
+            { label: "Xây dựng Sản phẩm số", tone: "green" },
             { label: "Khám phá & Bản mẫu UX", tone: "violet" },
             { label: "Thanh toán & Hệ thống FinTech", tone: "sand" },
             { label: "Phân tích SQL & Dữ liệu", tone: "mint" }
           ]
         : [
-            { label: "Product Owner → PM", tone: "green" },
+            { label: "Building Products", tone: "green" },
             { label: "Discovery & UX Prototyping", tone: "violet" },
             { label: "FinTech & Payment Systems", tone: "sand" },
             { label: "SQL & Product Analytics", tone: "mint" }
@@ -709,13 +709,13 @@
         ? [
             { label: `${blogCount} Blog · ${noteCount} Ghi chép`, tone: "violet" },
             { label: "Song ngữ EN / VI", tone: "mint" },
-            { label: "Product Management · UX", tone: "green" },
+            { label: "Tư duy Sản phẩm · UX", tone: "green" },
             { label: "FinTech · Applied AI", tone: "sand" }
           ]
         : [
             { label: `${blogCount} Blog · ${noteCount} Notes`, tone: "violet" },
             { label: "Bilingual EN / VI", tone: "mint" },
-            { label: "Product Management · UX", tone: "green" },
+            { label: "Product Thinking · UX", tone: "green" },
             { label: "FinTech · Applied AI", tone: "sand" }
           ];
 
