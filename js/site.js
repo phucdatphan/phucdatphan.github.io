@@ -281,14 +281,16 @@
     const heroPills =
       lang === "vi"
         ? [
-            { label: "Sản phẩm · Discovery", tone: "green" },
-            { label: "Hệ thống · FinTech", tone: "violet" },
-            { label: "SQL · Dữ liệu", tone: "sand" }
+            { label: "Product Owner → PM", tone: "green" },
+            { label: "Khám phá & Bản mẫu UX", tone: "violet" },
+            { label: "Thanh toán & Hệ thống FinTech", tone: "sand" },
+            { label: "Phân tích SQL & Dữ liệu", tone: "mint" }
           ]
         : [
-            { label: "Product · Discovery", tone: "green" },
-            { label: "Systems · FinTech", tone: "violet" },
-            { label: "SQL · Analytics", tone: "sand" }
+            { label: "Product Owner → PM", tone: "green" },
+            { label: "Discovery & UX Prototyping", tone: "violet" },
+            { label: "FinTech & Payment Systems", tone: "sand" },
+            { label: "SQL & Product Analytics", tone: "mint" }
           ];
 
     const heroActions = (page.introductionLinks || [])
@@ -367,7 +369,7 @@
         </div>
         <div class="intro-aside">
           <div class="avatar-frame">
-            <img class="avatar" src="${escapeHTML(site.profileImage)}" width="120" height="120" alt="${escapeHTML(site.name)}">
+            <img class="avatar" src="${escapeHTML(site.profileImage)}" width="176" height="176" alt="${escapeHTML(site.name)}">
           </div>
           <p class="avatar-meta">${escapeHTML(page.heroLocation || pick(site.location, lang))}</p>
         </div>
@@ -426,6 +428,7 @@
             <h2>${escapeHTML(page.reachTitle)}</h2>
             <span class="section-count">06 · ${lang === "vi" ? "Trực tiếp" : "Direct"}</span>
           </div>
+          ${page.reachNote ? `<p class="prose">${richText(page.reachNote)}</p>` : ""}
           ${renderLinks(page.reachLinks, true)}
         </section>
       </div>
@@ -455,11 +458,15 @@
       lang === "vi"
         ? [
             { label: "3 trụ cột", tone: "green" },
-            { label: "Discovery → Delivery → Data", tone: "violet" }
+            { label: "Discovery → Delivery → Data", tone: "violet" },
+            { label: "PRD · Figma · Gherkin AC", tone: "sand" },
+            { label: "SQL · Python Analytics", tone: "mint" }
           ]
         : [
-            { label: "3 pillars", tone: "green" },
-            { label: "Discovery → Delivery → Data", tone: "violet" }
+            { label: "3 core pillars", tone: "green" },
+            { label: "Discovery → Delivery → Data", tone: "violet" },
+            { label: "PRD · Figma · Gherkin AC", tone: "sand" },
+            { label: "SQL · Python Analytics", tone: "mint" }
           ];
 
     return `
@@ -498,14 +505,16 @@
     const pills =
       lang === "vi"
         ? [
-            { label: `${config.works.length} Dự án`, tone: "green" },
+            { label: `${config.works.length} Dự án chọn lọc`, tone: "green" },
             { label: "Sơ đồ tương tác", tone: "violet" },
-            { label: "Sản phẩm · FinTech · HIS", tone: "mint" }
+            { label: "Sản phẩm 0→1 · FinTech · HIS", tone: "mint" },
+            { label: "PRD · UX Flow · SQL", tone: "sand" }
           ]
         : [
-            { label: `${config.works.length} Projects`, tone: "green" },
+            { label: `${config.works.length} Selected Works`, tone: "green" },
             { label: "Interactive Diagrams", tone: "violet" },
-            { label: "Product · FinTech · HIS", tone: "mint" }
+            { label: "0→1 Product · FinTech · HIS", tone: "mint" },
+            { label: "PRD · UX Flow · SQL", tone: "sand" }
           ];
 
     return `
@@ -699,11 +708,15 @@
       lang === "vi"
         ? [
             { label: `${blogCount} Blog · ${noteCount} Ghi chép`, tone: "violet" },
-            { label: "Song ngữ EN / VI", tone: "mint" }
+            { label: "Song ngữ EN / VI", tone: "mint" },
+            { label: "Product Management · UX", tone: "green" },
+            { label: "FinTech · Applied AI", tone: "sand" }
           ]
         : [
             { label: `${blogCount} Blog · ${noteCount} Notes`, tone: "violet" },
-            { label: "Bilingual EN / VI", tone: "mint" }
+            { label: "Bilingual EN / VI", tone: "mint" },
+            { label: "Product Management · UX", tone: "green" },
+            { label: "FinTech · Applied AI", tone: "sand" }
           ];
 
     const filterBtns = [
@@ -755,11 +768,15 @@
       lang === "vi"
         ? [
             { label: `${(page.categories || []).length} nhóm năng lực`, tone: "green" },
-            { label: `${totalTools} công cụ & chuẩn`, tone: "sand" }
+            { label: `${totalTools} công cụ & chuẩn`, tone: "sand" },
+            { label: "Product · UX · QA", tone: "violet" },
+            { label: "SQL · Python · APIs", tone: "mint" }
           ]
         : [
-            { label: `${(page.categories || []).length} domains`, tone: "green" },
-            { label: `${totalTools} tools & standards`, tone: "sand" }
+            { label: `${(page.categories || []).length} core domains`, tone: "green" },
+            { label: `${totalTools} tools & standards`, tone: "sand" },
+            { label: "Product · UX · QA", tone: "violet" },
+            { label: "SQL · Python · APIs", tone: "mint" }
           ];
 
     return `

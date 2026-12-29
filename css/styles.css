@@ -866,7 +866,7 @@ img, svg { display: block; max-width: 100%; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 32px;
+  gap: 36px;
   background: var(--sheet);
   border: 1.4px solid var(--ink);
   border-radius: var(--radius-sheet);
@@ -877,7 +877,7 @@ img, svg { display: block; max-width: 100%; }
 .intro-main {
   flex: 1 1 auto;
   min-width: 0;
-  max-width: 760px;
+  max-width: none;
 }
 .intro-aside {
   flex: 0 0 auto;
@@ -911,7 +911,7 @@ img, svg { display: block; max-width: 100%; }
 .avatar-meta {
   margin: 0;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.03em;
   color: var(--muted);
@@ -974,20 +974,23 @@ img, svg { display: block; max-width: 100%; }
   gap: 8px;
   margin-top: 16px;
 }
+.intro-pills .meta-pill {
+  padding: 4.5px 11px;
+}
 
 .avatar-frame {
   position: relative;
   flex: 0 0 auto;
-  padding: 4px;
-  border-radius: 16px;
+  padding: 5px;
+  border-radius: 18px;
   border: 1.5px solid var(--ink);
   background: var(--paper-2);
   box-shadow: var(--pop-shadow);
 }
 .avatar {
-  width: 120px;
-  height: 120px;
-  border-radius: 11px;
+  width: 148px;
+  height: 148px;
+  border-radius: 12px;
   object-fit: cover;
   object-position: center 15%;
   background: var(--paper);
@@ -1002,11 +1005,14 @@ img, svg { display: block; max-width: 100%; }
   margin-bottom: 22px;
 }
 .page-intro-desc {
-  max-width: 76ch;
+  max-width: none;
   margin: 14px 0 0;
   color: var(--muted);
   font-size: 15px;
   line-height: 1.72;
+  text-align: justify;
+  text-justify: inter-word;
+  text-wrap: pretty;
 }
 
 /* Section Headers & Prose */
@@ -1140,6 +1146,9 @@ a:hover .arrow { transform: translate(2px, -2px); }
   font-size: 14px;
   line-height: 1.65;
   color: var(--ink-2);
+  text-align: justify;
+  text-justify: inter-word;
+  text-wrap: pretty;
 }
 .now-tile strong { color: var(--ink); font-weight: 700; }
 
@@ -1151,6 +1160,8 @@ a:hover .arrow { transform: translate(2px, -2px); }
   margin-bottom: 22px;
 }
 .about-split .paper-sheet { margin-bottom: 0; }
+.about-split .prose + .inline-links { margin-top: 16px; }
+.about-split .section-head + .inline-links { margin-top: 6px; }
 
 /* ============================
    Practice Directions & Notes
@@ -2743,7 +2754,7 @@ input:focus-visible {
 @media (min-width: 1200px) {
   .intro-sheet {
     padding: 36px 38px;
-    gap: 40px;
+    gap: 44px;
   }
   .paper-sheet,
   .page-intro,
@@ -2754,8 +2765,9 @@ input:focus-visible {
     padding: 26px 30px;
   }
   .avatar {
-    width: 128px;
-    height: 128px;
+    width: 176px;
+    height: 176px;
+    border-radius: 13px;
   }
 }
 
@@ -2800,7 +2812,8 @@ input:focus-visible {
 
   .intro-sheet { flex-direction: column-reverse; align-items: stretch; gap: 18px; }
   .intro-aside { flex-direction: row; align-items: center; gap: 14px; }
-  .avatar { width: 72px; height: 72px; }
+  .avatar-frame { padding: 4px; border-radius: 15px; }
+  .avatar { width: 76px; height: 76px; border-radius: 11px; }
   .avatar-meta { text-align: left; font-size: 11px; white-space: normal; }
   .hero-summary { font-size: 14.5px; }
   .hero-actions { margin-top: 18px; }

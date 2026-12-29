@@ -52,13 +52,13 @@ window.PORTFOLIO_CONFIG = {
         metaTitle: "Phan Phuc Dat — Product Owner · Digital Products & FinTech Systems",
         metaDescription: "Portfolio of Phan Phuc Dat — Product Owner growing toward Product Management across consumer UX, enterprise workflows, and FinTech systems.",
         overline: "About",
-        heroSummary: "Turning everyday user friction and multi-party workflows into clear product decisions—backed by UX prototypes, system thinking, and SQL data.",
+        heroSummary: "Turning everyday user friction and multi-department workflows into clear product decisions — uniting discovery, UX prototypes, system thinking, and SQL on the Product Owner → Product Manager path.",
         heroLocation: "UEH · Ho Chi Minh City",
         greeting: "Hi there.",
         introduction: [
-          "I graduated with **High Distinction** in Innovation and Technology from **UEH** in Ho Chi Minh City, building my career along the **Product Owner → Product Manager** track across consumer products, enterprise workflows, and FinTech.",
-          "My work connects [product discovery & execution](practice.html), UX prototyping, and post-launch SQL analytics—bridging business goals and everyday user friction with clear system rules and verifiable data engineering teams can ship.",
-          "This portfolio collects the [product & system case studies](works.html) I have built, the [methods and toolkit](stack.html) I rely on day to day, and the bilingual [product & FinTech essays](notes.html) written along the way."
+          "I graduated with **High Distinction** in Innovation and Technology from **UEH** in Ho Chi Minh City, building my career along the **Product Owner → Product Manager** path across consumer digital products, multi-department enterprise workflows, and FinTech payment platforms in Vietnam.",
+          "My strength sits at the intersection of [product discovery & execution](practice.html), UX prototyping, workflow modeling, and post-launch SQL analytics — bridging business goals and everyday user friction with explicit system rules, clickable prototypes, and shippable engineering backlogs.",
+          "This portfolio collects selected [product & system case studies](works.html) spanning a 0→1 consumer app, enterprise Go-Live workflow adoption, and the E-Wallet payment lifecycle, alongside the [methods and toolkit](stack.html) I rely on daily and bilingual [product & FinTech essays](notes.html) from practice."
         ],
         introductionLinks: [
           { label: "Explore case studies", href: "works.html" },
@@ -80,7 +80,7 @@ window.PORTFOLIO_CONFIG = {
           },
           {
             label: "Open",
-            text: "Conversations around **Product Ownership, Product Management, FinTech, and B2B2C platforms** in Vietnam."
+            text: "Conversations around **Product Ownership, Product Management, FinTech payments, and B2B2C platforms** — as well as real-world workflow and user-adoption challenges in Vietnam."
           }
         ],
         exploreTitle: "Explore",
@@ -169,6 +169,7 @@ window.PORTFOLIO_CONFIG = {
           }
         ],
         reachTitle: "Reach me through",
+        reachNote: "Reach out directly regarding Product Owner / PM roles, product builds, or FinTech conversations via your preferred channel:",
         reachLinks: [
           { label: "Email", href: "mailto:phucdat.work@gmail.com" },
           { label: "LinkedIn", href: "https://linkedin.com/in/phucdatphan", external: true },
@@ -179,13 +180,13 @@ window.PORTFOLIO_CONFIG = {
         metaTitle: "Phan Phúc Đạt — Product Owner · Sản Phẩm Số & Hệ Thống FinTech",
         metaDescription: "Hồ sơ năng lực của Phan Phúc Đạt — Product Owner định hướng phát triển lên Product Manager trong mảng sản phẩm số, quy trình doanh nghiệp và FinTech.",
         overline: "Giới thiệu",
-        heroSummary: "Chuyển hóa các nút thắt đời thường và quy trình đa bên thành quyết định sản phẩm rõ ràng — kết hợp bản mẫu UX, tư duy hệ thống và dữ liệu SQL.",
+        heroSummary: "Chuyển hóa các nút thắt đời thường và quy trình đa phòng ban thành quyết định sản phẩm rõ ràng — kết nối khám phá, bản mẫu UX, tư duy hệ thống và SQL trên lộ trình Product Owner → Product Manager.",
         heroLocation: "UEH · TP. Hồ Chí Minh",
         greeting: "Xin chào.",
         introduction: [
-          "Tôi tốt nghiệp loại **Xuất sắc** ngành Công nghệ & Đổi mới sáng tạo tại **UEH**, hiện định hướng phát triển sự nghiệp theo lộ trình **Product Owner → Product Manager** cho các sản phẩm số, trải nghiệm người dùng và hệ thống FinTech.",
-          "Thế mạnh của tôi nằm ở giao điểm giữa [khám phá & thực thi sản phẩm](practice.html), luồng thanh toán và phân tích SQL — nối liền mục tiêu kinh doanh, vấn đề thật của người dùng với bản mẫu chạy được để đội kỹ thuật dễ triển khai.",
-          "Trang web này tổng hợp có chọn lọc các [case study sản phẩm & hệ thống](works.html) tôi xây dựng, [bộ công cụ & phương pháp](stack.html) sử dụng hằng ngày cùng những [bài viết chuyên môn](notes.html) đúc kết từ thực tế vận hành."
+          "Tôi tốt nghiệp loại **Xuất sắc** ngành Công nghệ & Đổi mới sáng tạo tại **UEH** (TP. HCM), hiện định hướng phát triển sự nghiệp theo lộ trình **Product Owner → Product Manager** cho các sản phẩm tiêu dùng số, quy trình doanh nghiệp đa phòng ban và nền tảng thanh toán FinTech tại Việt Nam.",
+          "Thế mạnh của tôi nằm ở giao điểm giữa [khám phá & thực thi sản phẩm](practice.html), thiết kế luồng UX, mô hình hóa quy trình và phân tích dữ liệu SQL — nối liền mục tiêu kinh doanh với vấn đề thật của người dùng thành quy tắc rõ ràng, bản mẫu chạy được và backlog ưu tiên dễ triển khai.",
+          "Trang web này tổng hợp có chọn lọc các [case study sản phẩm & hệ thống](works.html) trải dài từ sản phẩm tiêu dùng 0→1, quy trình chuyển đổi doanh nghiệp đến thanh toán Ví điện tử, cùng [bộ công cụ & phương pháp](stack.html) sử dụng hằng ngày và các [bài viết song ngữ](notes.html) đúc kết từ thực tế vận hành."
         ],
         introductionLinks: [
           { label: "Xem các Case Study", href: "works.html" },
@@ -207,7 +208,7 @@ window.PORTFOLIO_CONFIG = {
           },
           {
             label: "Kết nối",
-            text: "Sẵn sàng trao đổi về **Product Ownership, Product Management, FinTech và nền tảng B2B2C** tại Việt Nam."
+            text: "Sẵn sàng trao đổi về **Product Ownership, Product Management, thanh toán FinTech và nền tảng B2B2C** — cũng như các bài toán quy trình và trải nghiệm người dùng tại Việt Nam."
           }
         ],
         exploreTitle: "Khám phá",
@@ -296,6 +297,7 @@ window.PORTFOLIO_CONFIG = {
           }
         ],
         reachTitle: "Liên hệ trực tiếp",
+        reachNote: "Trao đổi trực tiếp về cơ hội Product Owner / PM, dự án sản phẩm hoặc góc nhìn FinTech qua kênh thuận tiện nhất:",
         reachLinks: [
           { label: "Email", href: "mailto:phucdat.work@gmail.com" },
           { label: "LinkedIn", href: "https://linkedin.com/in/phucdatphan", external: true },
@@ -310,7 +312,7 @@ window.PORTFOLIO_CONFIG = {
         metaDescription: "Full-loop Product Ownership methodology: user discovery, backlog and technical alignment, and post-launch SQL product analytics.",
         overline: "Practice",
         title: "Product ownership connecting user discovery, clear delivery & post-launch data.",
-        description: "Strong product work solves the right problem before engineering begins and measures real behavior after launch. My practice connects both ends of the product lifecycle.",
+        description: "Strong product work solves the right problem before engineering begins and measures real user behavior after launch. My practice connects discovery research, pragmatic scoping, UX clarity, and post-launch SQL diagnostics across both ends of the product lifecycle.",
         listTitle: "Core directions",
         directions: [
           {
@@ -335,8 +337,8 @@ window.PORTFOLIO_CONFIG = {
         worksTitle: "Selected Product & System Case Studies",
         methodTitle: "Working method",
         method: [
-          "Every case study starts from first principles: understanding each user's real context, incentives, and edge cases before sketching a single screen or spec.",
-          "Whenever possible, I validate product hypotheses with clickable prototypes, working sandboxes, and reproducible SQL analysis rather than stopping at slide-only proposals."
+          "Every case study starts from first principles: understanding each user's real operating context, incentives, friction points, and edge cases before sketching a single screen, prioritizing a backlog, or writing clear acceptance criteria for engineering and QA teams to ship.",
+          "Whenever possible, I validate product hypotheses with clickable Figma or web prototypes, working API sandboxes, and reproducible SQL queries instead of stopping at slide-only proposals — keeping design, business, and engineering decisions grounded in evidence."
         ],
         methodLinks: [
           { label: "Explore all case studies", href: "works.html" },
@@ -348,7 +350,7 @@ window.PORTFOLIO_CONFIG = {
         metaDescription: "Phương pháp làm sản phẩm đầu-cuối: khám phá vấn đề người dùng, quản trị backlog đồng bộ kỹ thuật và tối ưu bằng dữ liệu SQL sau ra mắt.",
         overline: "Phương pháp",
         title: "Làm sản phẩm xuyên suốt từ khám phá vấn đề, triển khai rõ ràng đến dữ liệu sau ra mắt.",
-        description: "Làm sản phẩm tốt bắt đầu từ việc chọn đúng bài toán trước khi viết code và đo lường hành vi thật sau khi phát hành. Phương pháp của tôi kết nối chặt cả hai đầu của vòng đời sản phẩm.",
+        description: "Làm sản phẩm tốt bắt đầu từ việc chọn đúng bài toán trước khi viết code và đo lường hành vi thật sau khi phát hành. Phương pháp của tôi kết nối chặt khám phá người dùng, cắt phạm vi MVP, thiết kế UX rõ ràng và phân tích SQL thực tế xuyên suốt cả hai đầu vòng đời sản phẩm.",
         listTitle: "Ba trụ cột làm sản phẩm",
         directions: [
           {
@@ -373,8 +375,8 @@ window.PORTFOLIO_CONFIG = {
         worksTitle: "Các Case Study Sản Phẩm & Hệ Thống",
         methodTitle: "Nguyên tắc thực thi",
         method: [
-          "Mọi case study đều bắt đầu từ gốc rễ: hiểu rõ bối cảnh sử dụng, động cơ và tình huống biên của từng nhóm người dùng trước khi phác màn hình hay viết yêu cầu.",
-          "Thay vì chỉ dừng ở slide lý thuyết, tôi kiểm chứng giả thuyết sản phẩm bằng prototype tương tác, môi trường chạy mẫu và truy vấn SQL tái lập được."
+          "Mọi case study đều bắt đầu từ gốc rễ: hiểu rõ bối cảnh vận hành thực tế, động cơ, điểm nghẽn và các tình huống biên của từng nhóm người dùng trước khi phác màn hình đầu tiên, sắp xếp thứ tự ưu tiên backlog hay viết tiêu chí nghiệm thu rõ ràng cho đội kỹ thuật và QA cùng thực thi.",
+          "Thay vì chỉ dừng ở slide lý thuyết, tôi kiểm chứng giả thuyết sản phẩm bằng prototype tương tác, môi trường API chạy mẫu và truy vấn SQL tái lập được — giúp mọi quyết định giữa kinh doanh, thiết kế và kỹ thuật luôn dựa trên bằng chứng cụ thể thay vì cảm tính thiếu kiểm chứng."
         ],
         methodLinks: [
           { label: "Xem toàn bộ Case Study", href: "works.html" },
@@ -389,7 +391,7 @@ window.PORTFOLIO_CONFIG = {
         metaDescription: "DineSync 0→1 consumer product, anonymized Enterprise HIS workflow UX note, and the E-Wallet FinTech payment product lifecycle.",
         overline: "Works",
         title: "Selected product builds & system case studies.",
-        description: "An end-to-end Product Owner portfolio spanning a 0→1 consumer product (DineSync), enterprise workflow adoption UX (Enterprise HIS), and the full three-stage FinTech payment product lifecycle (E-Wallet).",
+        description: "An end-to-end Product Owner portfolio spanning a 0→1 consumer product (DineSync), enterprise workflow adoption UX (Enterprise HIS), and the three-stage FinTech payment product lifecycle (E-Wallet) — each documented with interactive diagrams, trade-offs, and verifiable SQL.",
         filters: {
           all: "All Works",
           product: "Product & UX",
@@ -412,7 +414,7 @@ window.PORTFOLIO_CONFIG = {
         metaDescription: "Sản phẩm tiêu dùng DineSync (0→1), ghi chép quy trình Enterprise HIS và vòng đời sản phẩm Thanh toán Ví điện tử 3 giai đoạn.",
         overline: "Dự án",
         title: "Các sản phẩm & Case Study hệ thống chọn lọc.",
-        description: "Bộ portfolio Product Owner đầu-cuối từ sản phẩm tiêu dùng 0→1 (DineSync), ghi chép quy trình & trải nghiệm chuyển đổi doanh nghiệp (Enterprise HIS) đến trọn vòng đời sản phẩm thanh toán Ví điện tử.",
+        description: "Bộ portfolio Product Owner đầu-cuối từ sản phẩm tiêu dùng 0→1 (DineSync), ghi chép quy trình & trải nghiệm chuyển đổi doanh nghiệp (Enterprise HIS) đến trọn vòng đời sản phẩm thanh toán Ví điện tử — đi kèm sơ đồ tương tác, quyết định trade-off và truy vấn SQL kiểm chứng.",
         filters: {
           all: "Tất cả dự án",
           product: "Sản phẩm & UX",
@@ -438,7 +440,7 @@ window.PORTFOLIO_CONFIG = {
         metaDescription: "In-depth essays and concise notes on Product Management, UX, FinTech payment systems, and applied AI in production.",
         overline: "Writing & Notes",
         title: "Essays & notes on product decisions, payment systems, and applied AI.",
-        description: "Deep-dive essays and concise notes distilled from building products, collaborating with engineering, and analyzing FinTech flows.",
+        description: "Deep-dive essays and concise field notes distilled from shipping products, aligning with engineering teams, and analyzing FinTech payment flows — covering problem discovery, UX trade-offs, system architecture, metrics diagnostics, and applied AI in real-world operations.",
         archiveTitle: "Writing Archive",
         filters: {
           all: "All Writing",
@@ -451,7 +453,7 @@ window.PORTFOLIO_CONFIG = {
         metaDescription: "Các bài viết chuyên sâu và ghi chép ngắn song ngữ về quản trị sản phẩm, UX, hệ thống FinTech và AI ứng dụng trong thực tế.",
         overline: "Bài viết & Ghi chép",
         title: "Bài viết chuyên sâu và ghi chép ngắn về sản phẩm, thanh toán và AI trong FinTech.",
-        description: "Góc nhìn thực tế đúc kết từ quá trình làm sản phẩm, phối hợp kỹ thuật và phân tích luồng nghiệp vụ FinTech.",
+        description: "Góc nhìn thực tế đúc kết từ quá trình làm sản phẩm, phối hợp liên phòng ban cùng đội kỹ thuật và phân tích luồng nghiệp vụ FinTech — đi sâu vào khám phá vấn đề, quyết định UX, kiến trúc hệ thống, chỉ số đo lường, đối soát dữ liệu và ứng dụng AI trong vận hành thực tế.",
         archiveTitle: "Danh mục bài viết",
         filters: {
           all: "Tất cả",
@@ -467,7 +469,7 @@ window.PORTFOLIO_CONFIG = {
         metaDescription: "Product discovery, roadmapping, SQL product analytics, UX prototyping, and technical fluency toolkit.",
         overline: "Stack",
         title: "Product toolkit, analytics, and technical fluency.",
-        description: "The discovery methods, prioritization habits, data queries, and hands-on tools I rely on as a Product Owner growing toward Product Management.",
+        description: "The discovery frameworks, prioritization habits, relational SQL queries, UX prototyping tools, and technical sandboxes I rely on daily as a Product Owner growing toward Product Management — built to move ideas smoothly from raw user friction to measurable delivery.",
         sectionTitle: "Domains & Tooling",
         categories: [
           {
@@ -501,7 +503,7 @@ window.PORTFOLIO_CONFIG = {
         metaDescription: "Bộ công cụ khám phá sản phẩm, quản trị backlog, phân tích dữ liệu SQL, thiết kế UX và nền tảng kỹ thuật.",
         overline: "Công cụ",
         title: "Bộ công cụ sản phẩm, dữ liệu và nền tảng kỹ thuật.",
-        description: "Các phương pháp khám phá, sắp xếp ưu tiên, truy vấn dữ liệu và công cụ thực thi tôi sử dụng ở vai trò Product Owner hướng tới Product Manager.",
+        description: "Các phương pháp khám phá, sắp xếp ưu tiên, truy vấn dữ liệu SQL, công cụ thiết kế UX và môi trường kỹ thuật tôi sử dụng hằng ngày ở vai trò Product Owner hướng tới Product Manager — kết nối mạch lạc từ vấn đề người dùng đến kết quả phát hành rõ ràng và đo lường được.",
         sectionTitle: "Nhóm Năng Lực & Công Cụ",
         categories: [
           {
