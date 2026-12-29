@@ -877,7 +877,7 @@ img, svg { display: block; max-width: 100%; }
 .intro-main {
   flex: 1 1 auto;
   min-width: 0;
-  max-width: 720px;
+  max-width: 760px;
 }
 .intro-aside {
   flex: 0 0 auto;
@@ -888,11 +888,12 @@ img, svg { display: block; max-width: 100%; }
 }
 .hero-summary {
   margin: 14px 0 0;
-  max-width: 62ch;
+  max-width: 100%;
   color: var(--ink-2);
   font-family: var(--sans);
   font-size: 15.5px;
   line-height: 1.66;
+  text-wrap: pretty;
 }
 .hero-actions {
   display: flex;
@@ -1052,12 +1053,13 @@ img, svg { display: block; max-width: 100%; }
 }
 
 .prose {
-  max-width: 78ch;
+  max-width: none;
   margin: 0;
   font-family: var(--sans);
   font-size: 15px;
-  line-height: 1.78;
+  line-height: 1.75;
   color: var(--ink-2);
+  text-wrap: pretty;
 }
 .prose p { margin: 0 0 14px; }
 .prose p:last-child { margin-bottom: 0; }
@@ -1071,6 +1073,8 @@ img, svg { display: block; max-width: 100%; }
   background: linear-gradient(transparent 60%, var(--hl-green) 60%);
   padding: 0 2px;
   border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
   transition: background 140ms ease;
 }
 .prose a:hover {

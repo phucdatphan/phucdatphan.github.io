@@ -52,13 +52,13 @@ window.PORTFOLIO_CONFIG = {
         metaTitle: "Phan Phuc Dat — Product Owner · Digital Products & FinTech Systems",
         metaDescription: "Portfolio of Phan Phuc Dat — Product Owner growing toward Product Management across consumer UX, enterprise workflows, and FinTech systems.",
         overline: "About",
-        heroSummary: "Turning everyday user friction and complex multi-party workflows into clear product decisions—backed by hands-on prototypes, system thinking, and post-launch SQL analytics.",
+        heroSummary: "Turning everyday user friction and multi-party workflows into clear product decisions—backed by UX prototypes, system thinking, and SQL data.",
         heroLocation: "UEH · Ho Chi Minh City",
         greeting: "Hi there.",
         introduction: [
-          "I am an Innovation and Technology graduate (**High Distinction**) from the **University of Economics Ho Chi Minh City (UEH)**, based in Vietnam and building my career along the **Product Owner → Product Manager** path.",
-          "My work sits at the intersection of [product discovery & execution](practice.html), user experience, FinTech payment workflows, and SQL analytics. Rather than treating product decisions and technical systems as separate silos, I bridge business goals, real user friction, and engineering clarity with working prototypes and verifiable data.",
-          "This website is a quiet record of the [product & system case studies](works.html) I build, the [product methods & toolkit](stack.html) I rely on, and the [product & FinTech notes](notes.html) I write along the way."
+          "I graduated with **High Distinction** in Innovation and Technology from **UEH** in Ho Chi Minh City, building my career along the **Product Owner → Product Manager** track across consumer products, enterprise workflows, and FinTech.",
+          "My work connects [product discovery & execution](practice.html), UX prototyping, and post-launch SQL analytics—bridging business goals and everyday user friction with clear system rules and verifiable data engineering teams can ship.",
+          "This portfolio collects the [product & system case studies](works.html) I have built, the [methods and toolkit](stack.html) I rely on day to day, and the bilingual [product & FinTech essays](notes.html) written along the way."
         ],
         introductionLinks: [
           { label: "Explore case studies", href: "works.html" },
@@ -179,13 +179,13 @@ window.PORTFOLIO_CONFIG = {
         metaTitle: "Phan Phúc Đạt — Product Owner · Sản Phẩm Số & Hệ Thống FinTech",
         metaDescription: "Hồ sơ năng lực của Phan Phúc Đạt — Product Owner định hướng phát triển lên Product Manager trong mảng sản phẩm số, quy trình doanh nghiệp và FinTech.",
         overline: "Giới thiệu",
-        heroSummary: "Chuyển hóa các nút thắt đời thường và quy trình đa bên phức tạp thành quyết định sản phẩm rõ ràng — kết hợp bản mẫu UX, tư duy hệ thống và phân tích dữ liệu SQL sau ra mắt.",
+        heroSummary: "Chuyển hóa các nút thắt đời thường và quy trình đa bên thành quyết định sản phẩm rõ ràng — kết hợp bản mẫu UX, tư duy hệ thống và dữ liệu SQL.",
         heroLocation: "UEH · TP. Hồ Chí Minh",
         greeting: "Xin chào.",
         introduction: [
-          "Tôi tốt nghiệp loại **Xuất sắc (High Distinction)** ngành Công nghệ và Đổi mới sáng tạo tại **Đại học Kinh tế TP. Hồ Chí Minh (UEH)**, đang phát triển sự nghiệp theo lộ trình **Product Owner → Product Manager**.",
-          "Công việc của tôi nằm ở giao điểm giữa [khám phá & thực thi sản phẩm](practice.html), trải nghiệm người dùng, hệ thống thanh toán FinTech và phân tích dữ liệu SQL. Thay vì tách rời quyết định sản phẩm khỏi thiết kế kỹ thuật, tôi kết nối mục tiêu kinh doanh, vấn đề thật của người dùng và tính rõ ràng cho đội kỹ thuật thông qua bản mẫu thực tế và dữ liệu kiểm chứng được.",
-          "Trang web này là nơi lưu giữ các [case study sản phẩm & hệ thống](works.html) tôi xây dựng, [phương pháp & bộ công cụ sản phẩm](stack.html) tôi sử dụng, cùng những [bài viết chuyên môn](notes.html) đúc kết trong quá trình làm việc."
+          "Tôi tốt nghiệp loại **Xuất sắc** ngành Công nghệ & Đổi mới sáng tạo tại **UEH**, hiện định hướng phát triển sự nghiệp theo lộ trình **Product Owner → Product Manager** cho các sản phẩm số, trải nghiệm người dùng và hệ thống FinTech.",
+          "Thế mạnh của tôi nằm ở giao điểm giữa [khám phá & thực thi sản phẩm](practice.html), luồng thanh toán và phân tích SQL — nối liền mục tiêu kinh doanh, vấn đề thật của người dùng với bản mẫu chạy được để đội kỹ thuật dễ triển khai.",
+          "Trang web này tổng hợp có chọn lọc các [case study sản phẩm & hệ thống](works.html) tôi xây dựng, [bộ công cụ & phương pháp](stack.html) sử dụng hằng ngày cùng những [bài viết chuyên môn](notes.html) đúc kết từ thực tế vận hành."
         ],
         introductionLinks: [
           { label: "Xem các Case Study", href: "works.html" },
