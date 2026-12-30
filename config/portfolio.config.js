@@ -56,8 +56,8 @@ window.PORTFOLIO_CONFIG = {
         heroLocation: "UEH · Ho Chi Minh City",
         greeting: "Hi there.",
         introduction: [
-          "I'm Dat — a **High Distinction** graduate in Innovation and Technology from **UEH**. I'm building my career in digital products because I genuinely care about solving meaningful user problems and helping strong ideas grow into products people trust and use every day.",
-          "To me, great products start with deep empathy for users, clear decision-making, and continuous learning through real-world delivery. Here you'll find [my product approach](practice.html), selected [case studies](works.html), my [toolkit](stack.html), and [writing](notes.html) documenting that journey."
+          "I'm Dat — a **High Distinction** graduate in Innovation and Technology from **UEH**. What inspires me about building products is watching an early idea take shape into something clear, intuitive, and genuinely helpful in people's everyday work.",
+          "To me, great products start with understanding users well, clear decision-making, and continuous learning through real-world delivery. Here you'll find [my product approach](practice.html), selected [case studies](works.html), my [toolkit](stack.html), and [writing](notes.html) documenting that journey."
         ],
         introductionLinks: [
           { label: "Explore case studies", href: "works.html" },
@@ -183,7 +183,7 @@ window.PORTFOLIO_CONFIG = {
         heroLocation: "UEH · TP. Hồ Chí Minh",
         greeting: "Xin chào.",
         introduction: [
-          "Mình là Đạt — tốt nghiệp loại **Xuất sắc** ngành Công nghệ & Đổi mới sáng tạo tại **UEH**. Mình chọn theo đuổi sự nghiệp xây dựng sản phẩm số vì thực sự yêu thích việc giải quyết đúng bài toán người dùng và đồng hành đưa một ý tưởng tốt thành sản phẩm có giá trị thực tế.",
+          "Mình là Đạt — tốt nghiệp loại **Xuất sắc** ngành Công nghệ & Đổi mới sáng tạo tại **UEH**. Điều tạo cảm hứng cho mình khi làm sản phẩm là nhìn một ý tưởng ban đầu dần thành hình, gọn gàng, dễ dùng và mang lại giá trị thật trong công việc hằng ngày.",
           "Với mình, một sản phẩm tốt bắt đầu từ việc hiểu rõ người dùng, giữ tư duy mạch lạc và không ngừng hoàn thiện qua trải nghiệm thực tế. Trang này tổng hợp [phương pháp làm sản phẩm](practice.html), các [dự án chọn lọc](works.html), [bộ công cụ](stack.html) và những [bài viết](notes.html) ghi lại hành trình của mình."
         ],
         introductionLinks: [
