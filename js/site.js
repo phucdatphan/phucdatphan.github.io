@@ -84,8 +84,9 @@
       .join("")}</div>`;
   }
 
-  function renderParagraphs(paragraphs) {
-    return `<div class="prose">${(paragraphs || [])
+  function renderParagraphs(paragraphs, extraClass = "") {
+    const cls = extraClass ? `prose ${extraClass}` : "prose";
+    return `<div class="${cls}">${(paragraphs || [])
       .map((p) => `<p>${richText(p)}</p>`)
       .join("")}</div>`;
   }
@@ -122,7 +123,7 @@
           .map((t) => `<span class="tag-badge">${escapeHTML(t)}</span>`)
           .join("");
         const mechLabel = lang === "vi" ? "Cơ chế cốt lõi" : "Core Mechanism";
-        const dossierLabel = loc.ctaLabel || (lang === "vi" ? "Hồ sơ hệ thống" : "System Dossier");
+        const dossierLabel = loc.ctaLabel || (lang === "vi" ? "Xem Case Study" : "Read Case Study");
         const codeLabel = lang === "vi" ? "Mã nguồn" : "Source Code";
         const diagramHtml =
           includeDiagram && window.PORTFOLIO_DIAGRAMS
@@ -281,14 +282,16 @@
     const heroPills =
       lang === "vi"
         ? [
-            { label: "BABOK · Đặc tả", tone: "green" },
-            { label: "FinTech · IPN", tone: "violet" },
-            { label: "SQL · Đối soát", tone: "sand" }
+            { label: "Xây dựng Sản phẩm số", tone: "green" },
+            { label: "Khám phá & Bản mẫu UX", tone: "violet" },
+            { label: "Thanh toán & Hệ thống FinTech", tone: "sand" },
+            { label: "Phân tích SQL & Dữ liệu", tone: "mint" }
           ]
         : [
-            { label: "BABOK · Specs", tone: "green" },
-            { label: "FinTech · IPN", tone: "violet" },
-            { label: "SQL · Recon", tone: "sand" }
+            { label: "Building Products", tone: "green" },
+            { label: "Discovery & UX Prototyping", tone: "violet" },
+            { label: "FinTech & Payment Systems", tone: "sand" },
+            { label: "SQL & Product Analytics", tone: "mint" }
           ];
 
     const heroActions = (page.introductionLinks || [])
@@ -367,7 +370,7 @@
         </div>
         <div class="intro-aside">
           <div class="avatar-frame">
-            <img class="avatar" src="${escapeHTML(site.profileImage)}" width="120" height="120" alt="${escapeHTML(site.name)}">
+            <img class="avatar" src="${escapeHTML(site.profileImage)}" width="176" height="176" alt="${escapeHTML(site.name)}">
           </div>
           <p class="avatar-meta">${escapeHTML(page.heroLocation || pick(site.location, lang))}</p>
         </div>
@@ -378,7 +381,7 @@
           <h2>${escapeHTML(page.greeting)}</h2>
           <span class="section-count">01 · ${lang === "vi" ? "Hồ sơ" : "Profile"}</span>
         </div>
-        ${renderParagraphs(page.introduction)}
+        ${renderParagraphs(page.introduction, "prose--greeting")}
       </section>
 
       <section class="paper-sheet">
@@ -426,6 +429,7 @@
             <h2>${escapeHTML(page.reachTitle)}</h2>
             <span class="section-count">06 · ${lang === "vi" ? "Trực tiếp" : "Direct"}</span>
           </div>
+          ${page.reachNote ? `<p class="prose">${richText(page.reachNote)}</p>` : ""}
           ${renderLinks(page.reachLinks, true)}
         </section>
       </div>
@@ -455,11 +459,15 @@
       lang === "vi"
         ? [
             { label: "3 trụ cột", tone: "green" },
-            { label: "BABOK → SQL", tone: "violet" }
+            { label: "Discovery → Delivery → Data", tone: "violet" },
+            { label: "PRD · Figma · Gherkin AC", tone: "sand" },
+            { label: "SQL · Python Analytics", tone: "mint" }
           ]
         : [
-            { label: "3 pillars", tone: "green" },
-            { label: "BABOK → SQL", tone: "violet" }
+            { label: "3 core pillars", tone: "green" },
+            { label: "Discovery → Delivery → Data", tone: "violet" },
+            { label: "PRD · Figma · Gherkin AC", tone: "sand" },
+            { label: "SQL · Python Analytics", tone: "mint" }
           ];
 
     return `
@@ -498,14 +506,16 @@
     const pills =
       lang === "vi"
         ? [
-            { label: `${config.works.length} Dự án`, tone: "green" },
+            { label: `${config.works.length} Dự án chọn lọc`, tone: "green" },
             { label: "Sơ đồ tương tác", tone: "violet" },
-            { label: "Sản phẩm · FinTech · HIS", tone: "mint" }
+            { label: "Sản phẩm 0→1 · FinTech · HIS", tone: "mint" },
+            { label: "PRD · UX Flow · SQL", tone: "sand" }
           ]
         : [
-            { label: `${config.works.length} Projects`, tone: "green" },
+            { label: `${config.works.length} Selected Works`, tone: "green" },
             { label: "Interactive Diagrams", tone: "violet" },
-            { label: "Product · FinTech · HIS", tone: "mint" }
+            { label: "0→1 Product · FinTech · HIS", tone: "mint" },
+            { label: "PRD · UX Flow · SQL", tone: "sand" }
           ];
 
     return `
@@ -699,11 +709,15 @@
       lang === "vi"
         ? [
             { label: `${blogCount} Blog · ${noteCount} Ghi chép`, tone: "violet" },
-            { label: "Song ngữ EN / VI", tone: "mint" }
+            { label: "Song ngữ EN / VI", tone: "mint" },
+            { label: "Tư duy Sản phẩm · UX", tone: "green" },
+            { label: "FinTech · Applied AI", tone: "sand" }
           ]
         : [
             { label: `${blogCount} Blog · ${noteCount} Notes`, tone: "violet" },
-            { label: "Bilingual EN / VI", tone: "mint" }
+            { label: "Bilingual EN / VI", tone: "mint" },
+            { label: "Product Thinking · UX", tone: "green" },
+            { label: "FinTech · Applied AI", tone: "sand" }
           ];
 
     const filterBtns = [
@@ -755,11 +769,15 @@
       lang === "vi"
         ? [
             { label: `${(page.categories || []).length} nhóm năng lực`, tone: "green" },
-            { label: `${totalTools} công cụ & chuẩn`, tone: "sand" }
+            { label: `${totalTools} công cụ & chuẩn`, tone: "sand" },
+            { label: "Product · UX · QA", tone: "violet" },
+            { label: "SQL · Python · APIs", tone: "mint" }
           ]
         : [
-            { label: `${(page.categories || []).length} domains`, tone: "green" },
-            { label: `${totalTools} tools & standards`, tone: "sand" }
+            { label: `${(page.categories || []).length} core domains`, tone: "green" },
+            { label: `${totalTools} tools & standards`, tone: "sand" },
+            { label: "Product · UX · QA", tone: "violet" },
+            { label: "SQL · Python · APIs", tone: "mint" }
           ];
 
     return `
@@ -1037,12 +1055,12 @@
         <nav class="article-neighbors" aria-label="Dossier navigation">
           ${
             prevDoc
-              ? `<a class="neighbor-card" href="dossier.html?id=${encodeURIComponent(prevKey)}"><small>← ${lang === "vi" ? "Hồ sơ trước" : "Previous Dossier"}</small><strong>${escapeHTML(prevDoc.title)}</strong></a>`
+              ? `<a class="neighbor-card" href="dossier.html?id=${encodeURIComponent(prevKey)}"><small>← ${lang === "vi" ? "Case Study trước" : "Previous Case Study"}</small><strong>${escapeHTML(prevDoc.title)}</strong></a>`
               : `<div></div>`
           }
           ${
             nextDoc
-              ? `<a class="neighbor-card neighbor-card--next" href="dossier.html?id=${encodeURIComponent(nextKey)}"><small>${lang === "vi" ? "Hồ sơ tiếp theo" : "Next Dossier"} →</small><strong>${escapeHTML(nextDoc.title)}</strong></a>`
+              ? `<a class="neighbor-card neighbor-card--next" href="dossier.html?id=${encodeURIComponent(nextKey)}"><small>${lang === "vi" ? "Case Study tiếp" : "Next Case Study"} →</small><strong>${escapeHTML(nextDoc.title)}</strong></a>`
               : `<div></div>`
           }
         </nav>
@@ -1303,7 +1321,7 @@
 
     const contactLabel = lang === "vi" ? "Liên hệ" : "Contact";
     const tagline =
-      lang === "vi" ? "Đặc tả · Kiến trúc · Dữ liệu" : "Specification · Architecture · Data";
+      lang === "vi" ? "Sản phẩm · Hệ thống · Dữ liệu" : "Product · Systems · Data";
 
     mount.outerHTML = `
       <footer class="site-footer">
@@ -1362,7 +1380,7 @@
         haystack: `${loc.title} ${loc.storyHook || ""} ${loc.abstract} ${loc.mechanism || ""} ${hlText} ${(w.tags || []).join(" ")} ${w.domain}`.toLowerCase()
       };
     });
-    groups.push({ label: lang === "vi" ? "Hồ sơ hệ thống" : "System Dossiers", items: workItems });
+    groups.push({ label: lang === "vi" ? "Case Study & Dự án" : "Case Studies", items: workItems });
 
     const extractNoteSectionsText = (doc) =>
       (doc?.sections || [])
@@ -1457,8 +1475,8 @@
     if (input) {
       input.placeholder =
         lang === "vi"
-          ? "Tìm dự án, khái niệm (BABOK, IPN, SQL, Gherkin)…"
-          : "Search dossiers, notes, concepts (BABOK, IPN, SQL)…";
+          ? "Tìm case study, bài viết, khái niệm (Product, UX, SQL, IPN)…"
+          : "Search case studies, notes, concepts (Product, UX, SQL, IPN)…";
     }
 
     const q = String(query || "").trim().toLowerCase();
@@ -1775,7 +1793,7 @@
       return {
         statusLabel,
         routeChip: `dossier · ${id}`,
-        title: doc?.title || "System Dossier",
+        title: doc?.title || "Case Study",
         subtitle: doc?.meta || ""
       };
     }
@@ -2053,7 +2071,7 @@
     if (subEl) subEl.textContent = meta.subtitle;
     if (sigEl) {
       sigEl.textContent =
-        lang === "vi" ? "Đặc tả · Kiến trúc · Dữ liệu" : "Specification · Architecture · Data";
+        lang === "vi" ? "Sản phẩm · Hệ thống · Dữ liệu" : "Product · Systems · Data";
     }
 
     updateHeaderActiveState(route.key);
@@ -2306,13 +2324,14 @@
         ? `HỒ SƠ NĂNG LỰC · ${config.site.copyrightYear}`
         : `PORTFOLIO · ${config.site.copyrightYear}`;
     const roleText =
-      lang === "vi"
-        ? "Phân Tích Nghiệp Vụ CNTT & Kiến Trúc Hệ Thống"
-        : "IT Business Analyst & System Architecture";
+      pick(config.site.role, lang) ||
+      (lang === "vi"
+        ? "Product Owner · Sản Phẩm Số & Hệ Thống FinTech"
+        : "Product Owner · Digital Products & FinTech Systems");
     const pillars =
       lang === "vi"
-        ? ["Đặc tả", "Kiến trúc", "Dữ liệu"]
-        : ["Specification", "Architecture", "Data"];
+        ? ["Sản phẩm", "Hệ thống", "Dữ liệu"]
+        : ["Product", "Systems", "Data"];
     const skipLabel = lang === "vi" ? "Vào trang →" : "Enter →";
 
     const splash = document.createElement("div");
