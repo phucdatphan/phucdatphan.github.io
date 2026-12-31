@@ -178,7 +178,6 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html {
-  overflow-x: clip;
   scroll-behavior: smooth;
   background-color: var(--paper);
 }
@@ -189,7 +188,6 @@ body {
   max-width: 100%;
   min-height: 100vh;
   margin: 0;
-  overflow-x: clip;
   color: var(--ink);
   background-color: var(--paper);
   background-image: radial-gradient(120% 55% at 50% 0%, var(--top-glow), transparent 62%);
@@ -200,12 +198,12 @@ body {
   transition: color 200ms ease, background-color 200ms ease;
 }
 
-/* Tactile Paper Noise Overlay */
+/* Tactile Paper Noise Overlay (kept non-fixed and under .site-header z-index: 60 so iOS 26/27 Safari samples the opaque header at y=0) */
 body::before {
   content: "";
-  position: fixed;
+  position: absolute;
   inset: 0;
-  z-index: 999;
+  z-index: 50;
   pointer-events: none;
   opacity: 0.045;
   mix-blend-mode: multiply;
@@ -288,6 +286,7 @@ img, svg { display: block; max-width: 100%; }
   flex: 1;
   min-width: 0;
   max-width: 100%;
+  overflow-x: clip;
 }
 .js.is-booting .page-content {
   opacity: 0;
@@ -2863,7 +2862,6 @@ input:focus-visible {
   .work-card,
   .article-sheet { padding: 20px 18px; }
 
-  .hero-summary,
   .page-intro-desc,
   .prose,
   .now-tile p {
@@ -2881,7 +2879,16 @@ input:focus-visible {
   .avatar-meta { text-align: left; font-size: 11px; white-space: normal; }
   .intro-sheet h1 { font-size: clamp(26px, 7.6vw, 32px); line-height: 1.1; }
   .role { font-size: 12.5px; line-height: 1.5; }
-  .hero-summary { font-size: 14.5px; line-height: 1.68; margin-top: 12px; }
+  .hero-summary {
+    font-size: clamp(13px, 3.56vw, 14px);
+    line-height: 1.68;
+    margin-top: 12px;
+    text-align: justify;
+    text-justify: inter-word;
+    text-align-last: center;
+    hyphens: none;
+    -webkit-hyphens: none;
+  }
   .intro-pills { gap: 6px; margin-top: 14px; }
   .intro-pills .meta-pill { font-size: 10.5px; padding: 4px 9.5px; }
   .prose--greeting { font-size: 15px; line-height: 1.72; }
