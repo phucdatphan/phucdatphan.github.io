@@ -2217,19 +2217,19 @@
     );
 
     let resizeTick = false;
-    window.addEventListener(
-      "resize",
-      () => {
-        if (!resizeTick) {
-          requestAnimationFrame(() => {
-            syncHeaderHeight();
-            resizeTick = false;
-          });
-          resizeTick = true;
-        }
-      },
-      { passive: true }
-    );
+    const scheduleHeaderSync = () => {
+      if (!resizeTick) {
+        requestAnimationFrame(() => {
+          syncHeaderHeight();
+          resizeTick = false;
+        });
+        resizeTick = true;
+      }
+    };
+    window.addEventListener("resize", scheduleHeaderSync, { passive: true });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", scheduleHeaderSync, { passive: true });
+    }
     window.addEventListener("load", syncHeaderHeight, { passive: true });
     window.addEventListener("orientationchange", syncHeaderHeight, { passive: true });
     if (document.fonts && document.fonts.ready) {
