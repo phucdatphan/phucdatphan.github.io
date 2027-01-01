@@ -2881,7 +2881,7 @@ input:focus-visible {
     margin-top: 12px;
     text-align: justify;
     text-justify: inter-word;
-    text-align-last: center;
+    text-align-last: left;
     hyphens: none;
     -webkit-hyphens: none;
   }
