@@ -14,7 +14,7 @@ window.PORTFOLIO_CONFIG = {
       en: "Ho Chi Minh City, Vietnam",
       vi: "TP. Hồ Chí Minh, Việt Nam"
     },
-    copyrightYear: "2026",
+    copyrightYear: String(new Date().getFullYear()),
     email: "phucdat.work@gmail.com",
     profileImage: "assets/profile.jpg",
     webIcon: "assets/favicon.svg"
